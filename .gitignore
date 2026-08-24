@@ -17,7 +17,7 @@ __pycache__
 *.pyc
 *.tsbuildinfo
 **/*.egg-info/
-UI/
+/UI/
 services/ai-gateway/.rag-data
 services/ai-gateway/data/*.json
 *.local
