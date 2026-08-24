@@ -1,4 +1,13 @@
-# GitHub Pages Draft
+# GitHub Pages Deployment
+
+## Live status
+
+- Live URL: `https://mjy20021206.github.io/edict-of-the-realm/`
+- Successful deployment: GitHub Actions run `32682177826` on `2026-08-24`, commit `bcc8321`.
+- Published artifact: `github-pages`, 197 MB, SHA-256 `f123f25088b3e9a07e0d2a16e79f74c56dd0a76c903d00a3d2051021eabe96bd`.
+- Browser acceptance: the root path rendered the game opening menu and reported no browser-console errors.
+
+This proves the static client deployment only. The AI Gateway, provider keys and remote embedding/model services remain separate backend deployment work.
 
 ## What this deployment is
 
@@ -17,7 +26,7 @@ Unavailable by design:
 - server-held API keys, remote embedding proxy and server model gateway;
 - the strategy map and sandbox, which are visually marked as not open while the 3D grid implementation is rebuilt.
 
-## Publish procedure after README review
+## Publish procedure for future releases
 
 1. From `sgk-rpg/`, create a new Git repository named `edict-of-the-realm` and add the reviewed files.
 2. Confirm `.env.local`, private reference assets and any unlicensed media remain ignored.

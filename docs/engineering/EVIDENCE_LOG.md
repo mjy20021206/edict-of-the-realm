@@ -194,3 +194,10 @@
 - **证据与下一切片**：云端 `Deploy static game to GitHub Pages #1` 真实失败日志已记录缺失模块，而不是被本地缓存掩盖。补齐 UI 源码后重新触发 Quality Gate 与 Pages；只有两者成功且存在 Pages URL 后才记录线上部署成功。素材来源台账仍有 102 项待 owner 确认，不以此仓库状态宣称素材可再分发。
 - **第二次远端反馈**：补齐 `src/ui/` 后 Pages 已通过 TypeScript 构建、静态产物检查，并在 `actions/configure-pages@v5` 处因仓库尚未启用 Pages 返回 `Get Pages site failed: Not Found`。工作流增加 `enablement: true`，使首次部署显式创建 Pages site；该行为仅配置本仓库的静态站点，不部署 Node/FastAPI 或传递任何密钥。
 - **第三次远端反馈与外部边界**：GitHub Actions 的 `GITHUB_TOKEN` 无法创建 Pages site，`enablement: true` 返回 `Resource not accessible by integration`。这是仓库设置权限边界，不是应用构建错误；需要仓库 owner 在 `Settings -> Pages` 将 Source 设为 `GitHub Actions`。完成一次人工启用后，现有 workflow 可继续部署。`Quality Gate #2` 已在 GitHub-hosted runner 成功，证明独立根仓库能完成真实 CI。
+
+## 2026-08-24 · GitHub Pages 线上验收完成
+
+- **开工三格**：目标是确认已启用 Pages 后的真实静态部署可用；红线是不将 Pages 误称为后端部署、不泄露 provider key、不把未确认素材授权写成已授权；验收是远端 workflow 成功、部署 URL 存在、浏览器首屏渲染并检查控制台。
+- **云端证据**：`Deploy static game to GitHub Pages #4`（run `32682177826`，commit `bcc8321`）成功，deploy job 用时 58 秒，发布 artifact `github-pages` 为 197 MB、SHA-256 `f123f25088b3e9a07e0d2a16e79f74c56dd0a76c903d00a3d2051021eabe96bd`。此前 `Quality Gate #2`、`#3` 成功，证明独立仓库能够在 GitHub-hosted runner 上完成真实检查。
+- **浏览器证据**：访问 `https://mjy20021206.github.io/edict-of-the-realm/`，页面标题为 `Edict Of The Realm`，首屏可见“新局 / 创角开局 / 读档 / 系统设置”等入口，浏览器控制台 error 数为 0。仓库根、子路径静态资源与部署链路闭环。
+- **仍存边界与下一切片**：GitHub Pages 只交付静态客户端；Node/FastAPI AI Gateway、远程模型和 Embedding 仍需独立后端和 Secret Manager。媒体台账仍有 102 项 `needs-owner-confirmation`，素材授权未完成前不得把当前公开仓库表述为素材再分发已获完整授权。下一步应先完成媒体权利审查或替换，再进行性能拆包与独立后端部署。
