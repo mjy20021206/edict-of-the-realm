@@ -68,10 +68,11 @@ const SETTINGS_TABS = [
 
 type SettingsTabId = (typeof SETTINGS_TABS)[number]['id'];
 
-// 各设置 tab 对应的角色立绘（API 页无立绘）
+// 各设置 tab 对应稳定角色资源 ID。设置页不再依赖远程素材。
 const TAB_PORTRAITS: Partial<Record<SettingsTabId, string>> = {
   display: portraitUrl('刘备'),
   audio: portraitUrl('孙权'),
+  api: portraitUrl('丁原'),
   worldbook: portraitUrl('郭嘉'),
   preset: portraitUrl('曹操'),
   image: portraitUrl('李儒'),
@@ -86,19 +87,17 @@ const PROVIDER_PRESETS = [
   { type: 'custom', name: '自定义', baseUrl: '', model: '', icon: Settings, desc: '手动填写所有字段' },
 ] as const;
 
+const COMMON_MODEL_OPTIONS = [
+  'gpt-4o', 'gpt-4o-mini', 'gpt-4.1', 'gpt-4.1-mini',
+  'claude-sonnet-4-6', 'claude-3-7-sonnet-latest',
+  'gemini-2.0-flash', 'gemini-2.5-flash', 'gemini-2.5-pro',
+  'glm-4-flash', 'glm-4-plus', 'deepseek-chat', 'deepseek-reasoner',
+] as const;
+
 // 一个服务商配置的完整字段
 type ProviderItem = {
   id: string; name: string; provider: ApiProviderId; baseUrl: string; apiKey: string; model: string;
   stream: boolean; webSearch: boolean; contextSize: number; maxTokens: number; temperature: number; topP: number;
-};
-
-// 预设的 Prompt 装配条目
-type PresetPrompt = { id: string; name: string; role: string; enabled: boolean; position: string };
-// 一个预设 = 采样参数组 + Prompt 装配方案
-type PresetItem = {
-  id: string; name: string;
-  temperature: number; topP: number; contextSize: number; maxTokens: number;
-  prompts: PresetPrompt[];
 };
 
 function App() {
@@ -323,11 +322,7 @@ function App() {
     if (screen === 'variables') return <><VariableStudioScreen saveId={saveId} state={game.state} onBack={() => setScreen('hub')} onPrompt={() => setScreen('variablePrompt')} />{advisorOrb}</>;
     if (screen === 'memory') return <><MemoryStudioScreen saveId={saveId} onBack={() => setScreen('hub')} />{advisorOrb}</>;
     if (screen === 'mapProbe') return <><Suspense fallback={<GameLoadingScreen />}><Map3DProbeScreen state={game.state} onBack={() => setScreen('hub')} /></Suspense>{advisorOrb}</>;
-    return <><GameScreen
-        game={game}
-        onBack={() => setScreen('hub')}
-        onSettings={() => openSettings('game')}
-      />{advisorOrb}</>;
+    return <><GameScreen state={game.state} messages={game.messages} isGenerating={game.isGenerating} error={game.error} onSend={(text) => void game.send(text)} onStop={game.stop} onBack={() => setScreen('hub')} />{advisorOrb}</>;
   }
 
   if (screen === 'load') {
@@ -491,7 +486,7 @@ function App() {
             <p>登录</p>
           </div>
         </div>
-        <p className="text-xs text-white/50 tracking-wider mt-2 text-center select-none" style={{ fontFamily: "'Cinzel', serif" }}>版本号：v1.0</p>
+        <p className="text-xs text-white/50 tracking-wider mt-2 text-center select-none" style={{ fontFamily: "'Cinzel', serif" }}>版本号：v1.0.1</p>
       </div>
     </div>
   );
@@ -795,6 +790,7 @@ function SettingsScreen({
   const [saveStatus, setSaveStatus] = useState('正在读取本地配置');
   const [connectionStatus, setConnectionStatus] = useState('');
   const [testingConnection, setTestingConnection] = useState(false);
+  const [discoveredModels, setDiscoveredModels] = useState<string[]>([]);
   const gateway = useMemo(() => new BrowserModelGateway(), []);
 
   const { display, audio } = settings;
@@ -807,31 +803,6 @@ function SettingsScreen({
   const [activeLoreId, setActiveLoreId] = useState('');
   const loreImportRef = useRef<HTMLInputElement>(null);
   const activeWorldbook = loreProfile.worldbooks.find((book) => book.id === activeWorldbookId);
-
-  // 预设列表（采样参数 + Prompt 装配，初始一个默认预设）
-  const [presets, setPresets] = useState<PresetItem[]>([
-    {
-      id: 'ps1', name: '默认预设',
-      temperature: 1, topP: 1, contextSize: 128000, maxTokens: 8000,
-      prompts: [
-        { id: 'sys', name: '系统契约', role: 'system', enabled: true, position: '相对' },
-        { id: 'char', name: '角色描述', role: 'system', enabled: true, position: '标记' },
-        { id: 'world', name: '世界观', role: 'system', enabled: true, position: '相对' },
-        { id: 'state', name: '状态投影', role: 'system', enabled: true, position: '相对' },
-        { id: 'hist', name: '聊天历史', role: 'system', enabled: true, position: '标记' },
-      ],
-    },
-  ]);
-  const activePresetId = settings.selection.activePresetId;
-  const setActivePresetId = (value: string) => setSettings((current) => ({ ...current, selection: { ...current.selection, activePresetId: value } }));
-  const activePreset = presets.find((p) => p.id === activePresetId);
-
-  const updatePresetField = (field: 'temperature' | 'topP' | 'contextSize' | 'maxTokens', value: number) => {
-    setPresets((prev) => prev.map((p) => (p.id === activePresetId ? { ...p, [field]: value } : p)));
-  };
-  const togglePrompt = (pid: string) => {
-    setPresets((prev) => prev.map((p) => (p.id === activePresetId ? { ...p, prompts: p.prompts.map((pp) => (pp.id === pid ? { ...pp, enabled: !pp.enabled } : pp)) } : p)));
-  };
 
   // 文生图：引擎 + 出图方式（卡片单选）
   const [imgEngine, setImgEngine] = useState('其他');
@@ -970,6 +941,7 @@ function SettingsScreen({
     try {
       const models = await gateway.fetchModelList(providerConfig(activeProvider));
       if (!models.length) throw new Error('服务商未返回可用模型');
+      setDiscoveredModels(models);
       if (!models.includes(activeProvider.model)) updateField('model', models[0]);
       setConnectionStatus(`已获取 ${models.length} 个模型，当前使用 ${models.includes(activeProvider.model) ? activeProvider.model : models[0]}`);
     } catch (error) {
@@ -1078,7 +1050,7 @@ function SettingsScreen({
   };
 
   return (
-    <div className={cn('settings-screen-root min-h-dvh relative overflow-hidden', tab === 'worldbook' && 'settings-worldbook-mode')} style={{ fontFamily: '"Microsoft YaHei", "微软雅黑", sans-serif' }}>
+    <div className={cn('settings-screen-root min-h-dvh relative overflow-hidden', tab === 'worldbook' && 'settings-worldbook-mode', tab === 'api' && 'settings-api-mode')} style={{ fontFamily: '"Microsoft YaHei", "微软雅黑", sans-serif' }}>
       {/* 背景图虚化 + 降亮 */}
       <div
         className="absolute inset-0"
@@ -1111,7 +1083,7 @@ function SettingsScreen({
         {/* 中间左右双栏 3:7 */}
         <main className="settings-screen-main flex-1 flex gap-8 min-h-0">
           {/* 左侧：滚轮选择器（wheel picker），上下箭头 + 滚轮 + 点击三种切换 */}
-          <div className="settings-screen-nav w-[30%] flex flex-col items-center justify-center gap-6">
+          <div className={cn('settings-screen-nav flex flex-col items-center justify-center gap-6', tab === 'api' ? 'w-[18%] min-w-[9rem] max-w-[13rem]' : 'w-[30%]')}>
             <button
               onClick={goPrev}
               disabled={atStart}
@@ -1152,7 +1124,7 @@ function SettingsScreen({
 
           {/* 中间服务商列表（仅 API tab 显示，Form 模板：暗金面板 + 圆角） */}
           {tab === 'api' && (
-            <div className="w-[22%] flex flex-col bg-san14-panel rounded-lg p-3 shadow-sm border border-san14-gold-dim/20">
+            <div className="w-[14%] min-w-[8.5rem] max-w-[10.5rem] flex flex-col bg-san14-panel rounded-lg p-3 shadow-sm border border-san14-gold-dim/20">
               <div className="flex items-center justify-between pb-2 border-b border-san14-gold-dim/20">
                 <span className="text-base text-san14-gold tracking-wider">服务商</span>
                 <button onClick={() => setShowAddModal(true)} className="text-sm px-2 py-1 border border-san14-gold-dim/50 text-san14-gold rounded hover:border-san14-gold hover:text-san14-gold-bright transition-colors">+ 添加</button>
@@ -1182,7 +1154,7 @@ function SettingsScreen({
 
           {/* 右侧大框（Form 模板：暗金面板 + 圆角 + 阴影） */}
           <section
-            className={cn('settings-screen-panel relative bg-[#e0d4bc] rounded-lg shadow-sm border border-[#c9a951]/40 overflow-y-auto text-[#2e2319]', tab === 'api' || tab === 'worldbook' ? 'flex-1' : 'w-[38%]', tab === 'worldbook' && 'settings-worldbook-panel')}
+            className={cn('settings-screen-panel relative min-w-0 bg-[#e0d4bc] rounded-lg shadow-sm border border-[#c9a951]/40 overflow-y-auto text-[#2e2319]', tab === 'api' ? 'flex-[1.45]' : tab === 'worldbook' ? 'flex-1' : 'w-[38%]', tab === 'worldbook' && 'settings-worldbook-panel')}
           >
             <div className="p-6">
               {/* 当前分类标题 */}
@@ -1284,7 +1256,10 @@ function SettingsScreen({
                   <SettingGroup title="模型设置">
                     <Field label="模型名称">
                       <div className="flex gap-2">
-                        <input type="text" value={activeProvider?.model ?? ''} onChange={(e) => updateField('model', e.target.value)} className="flex-1 bg-[#4a4540] border border-san14-gold-dim/40 rounded px-3 py-2 text-base text-white outline-none focus:border-san14-gold transition-colors" />
+                        <input type="text" list="available-models" value={activeProvider?.model ?? ''} onChange={(e) => updateField('model', e.target.value)} placeholder="选择或输入模型名称" className="flex-1 min-w-0 bg-[#4a4540] border border-san14-gold-dim/40 rounded px-3 py-2 text-base text-white outline-none focus:border-san14-gold transition-colors" />
+                        <datalist id="available-models">
+                          {[...new Set([...discoveredModels, ...providers.map((provider) => provider.model), ...COMMON_MODEL_OPTIONS].filter(Boolean))].map((model) => <option key={model} value={model} />)}
+                        </datalist>
                         <Btn onClick={() => void fetchModels()}>
                           <RefreshCw className="w-3.5 h-3.5" /> 获取
                         </Btn>
@@ -1412,48 +1387,16 @@ function SettingsScreen({
                 </div>
               ) : tab === 'preset' ? (
                 <div className="space-y-6">
-                  {/* 预设选择器 + 新建/复制/删除 */}
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm text-[#2e2319]">当前预设</span>
-                      <select value={activePresetId} onChange={(e) => setActivePresetId(e.target.value)} className="bg-[#4a4540] border border-[#6f5a2c]/40 text-white rounded px-3 py-1 text-base outline-none focus:border-[#c9a951]">
-                        {presets.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-                      </select>
-                    </div>
-                    <div className="flex gap-2">
-                      <Btn onClick={() => {}}>新建</Btn>
-                      <Btn onClick={() => {}}>复制</Btn>
-                      <Btn onClick={() => {}}>删除</Btn>
-                    </div>
-                  </div>
-
-                  {/* 采样参数 */}
-                  <SettingGroup title="采样参数">
-                    <SettingItem title="Temperature" desc="随机性（0-2）">
-                      <RangeBar value={activePreset?.temperature} defaultValue={1} min={0} max={2} step={0.1} onChange={(v) => updatePresetField('temperature', v)} />
-                    </SettingItem>
-                    <SettingItem title="Top P" desc="核采样（0-1）">
-                      <RangeBar value={activePreset?.topP} defaultValue={1} min={0} max={1} step={0.1} onChange={(v) => updatePresetField('topP', v)} />
-                    </SettingItem>
-                    <SettingItem title="上下文大小" desc="max context tokens">
-                      <input type="number" value={activePreset?.contextSize ?? 128000} onChange={(e) => updatePresetField('contextSize', Number(e.target.value))} className="w-full bg-[#4a4540] border border-[#6f5a2c]/40 rounded px-3 py-2 text-base text-white outline-none focus:border-[#c9a951]" />
-                    </SettingItem>
-                    <SettingItem title="最大响应" desc="max tokens">
-                      <input type="number" value={activePreset?.maxTokens ?? 8000} onChange={(e) => updatePresetField('maxTokens', Number(e.target.value))} className="w-full bg-[#4a4540] border border-[#6f5a2c]/40 rounded px-3 py-2 text-base text-white outline-none focus:border-[#c9a951]" />
+                  {/* 说明面板：真实采样参数在 API 配置（服务商），真实 Prompt 装配在每周目提示词编译台；原假配置面已移除（世界书与提示词优化日志 #10）。 */}
+                  <SettingGroup title="采样参数在哪配置">
+                    <SettingItem title="Temperature / Top P / 上下文 / 最大响应" desc="这些参数跟随每个服务商配置，在「API配置」分类选中服务商后即可调整，保存后对所有周目生效。">
+                      <div className="flex w-full justify-end"><Btn onClick={() => onTab('api')}>前往 API 配置</Btn></div>
                     </SettingItem>
                   </SettingGroup>
-
-                  {/* Prompt 装配列表（每项：开关 + 名字 + 位置） */}
-                  <SettingGroup title="Prompt 装配">
-                    <div className="space-y-2">
-                      {activePreset?.prompts.map((pp) => (
-                        <div key={pp.id} className="flex items-center gap-3 bg-[rgba(30,22,16,0.6)] rounded-md px-3 py-2 border border-[#6f5a2c]/30">
-                          <Switch checked={pp.enabled} onChange={() => togglePrompt(pp.id)} />
-                          <span className="text-white flex-1">{pp.name}</span>
-                          <span className="text-xs text-[#6b5d48]">{pp.position}</span>
-                        </div>
-                      ))}
-                    </div>
+                  <SettingGroup title="Prompt 装配在哪配置">
+                    <SettingItem title="系统提示词 / 叙述器 / 变量解析器" desc="提示词按周目配置：进入周目后从周目中枢打开「提示词」即可编辑三段提示词；未定制时，系统按主角身份类型自动装配身份段。">
+                      <p className="text-sm text-[#6b5d48]">周目中枢 · 提示词</p>
+                    </SettingItem>
                   </SettingGroup>
                 </div>
               ) : tab === 'image' ? (
@@ -1534,11 +1477,11 @@ function SettingsScreen({
             </div>
           </section>
 
-          {/* 立绘位（非 API 页右边留空，后续放角色立绘） */}
-          {tab !== 'api' && TAB_PORTRAITS[tab] && (
-            <div className={cn('settings-screen-portrait w-[30%] flex items-end justify-center overflow-hidden relative', tab === 'worldbook' && 'settings-worldbook-portrait')}>
+          {/* 固定尺寸立绘舞台：图片使用绝对定位，不能参与设置页的高度计算。 */}
+          {TAB_PORTRAITS[tab] && (
+            <div className={cn('settings-screen-portrait relative', `settings-screen-portrait--${tab}`, tab === 'worldbook' && 'settings-worldbook-portrait')}>
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(201,169,81,0.28),transparent_65%)] blur-2xl pointer-events-none" />
-              <img src={TAB_PORTRAITS[tab]} alt="立绘" draggable={false} className={cn('relative max-h-full max-w-full object-contain [filter:drop-shadow(0_0_12px_rgba(201,169,81,0.25))]', tab === 'worldbook' ? 'scale-110' : tab === 'audio' ? 'translate-y-6 scale-110' : '')} />
+              <img src={TAB_PORTRAITS[tab]} alt="当前设置分类立绘" draggable={false} />
             </div>
           )}
         </main>
@@ -1552,7 +1495,7 @@ function SettingsScreen({
               <span className="tracking-wider">返回主菜单</span>
               <span className="text-xs text-san14-text-faint">Esc</span>
             </button>
-            <span role="status" className="text-xs text-san14-text-faint tracking-widest">{saveStatus} · SYSTEM_CONFIG v1.0</span>
+            <span role="status" className="text-xs text-san14-text-faint tracking-widest">{saveStatus} · SYSTEM_CONFIG v1.0.1</span>
           </div>
         </footer>
       </div>
@@ -1847,7 +1790,7 @@ function OfficerSelectScreen({ scenarioId, onBack, onStart }: { scenarioId: stri
         武将数: selectedForce?.武将数 ?? 1,
         主义: principle,
         五维: selected.五维,
-        初始危机: scenario.简介,
+        初始危机: scenario.开局危机,
       });
     } catch (error) {
       setStartError(error instanceof Error ? error.message : '武将开局建档失败。');
@@ -1967,7 +1910,7 @@ function CustomOpeningScreen({ scenarioId, onBack, onStart }: { scenarioId: stri
         剧本ID: scenario.id, 姓名: draft.name.trim(), 性别: draft.gender, 年龄: draft.age,
         身份类型: '自定义', 阵营: forceName, 势力领袖: chosenForce?.领袖 ?? draft.name.trim(), 官职: draft.service === '仕官' ? '客将' : '白身',
         所在地域: finalCity, 据点: chosenForce?.据点 ?? [], 武将数: chosenForce?.武将数 ?? 1,
-        主义: draft.ideology, 五维: CUSTOM_ARCHETYPE_STATS[draft.archetype], 初始危机: scenario.简介, 开场正文: openingText,
+        主义: draft.ideology, 五维: CUSTOM_ARCHETYPE_STATS[draft.archetype], 初始危机: scenario.开局危机, 开场正文: openingText,
       });
       await clearCustomOpeningDraft(scenarioId);
     } catch (cause) {
@@ -2072,7 +2015,7 @@ function LordSelectScreen({
         武将数: current.武将数,
         主义: principle,
         五维: archive.五维,
-        初始危机: scenario.简介,
+        初始危机: scenario.开局危机,
       });
     } catch (error) {
       setStartError(error instanceof Error ? error.message : '开局建档失败。');

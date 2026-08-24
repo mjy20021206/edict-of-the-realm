@@ -140,6 +140,7 @@ export function createAdvisorContextBroker(input: AdvisorContextBrokerInput) {
         maxChars: loreBudget,
         contentMode: profile.contentMode,
         target: 'narrative',
+        scenarioId: input.state.基础信息.剧本ID,
       });
       return {
         selection,

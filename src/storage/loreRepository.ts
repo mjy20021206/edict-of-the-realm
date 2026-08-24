@@ -76,6 +76,7 @@ function normalizeEntry(input: unknown, index: number): LoreEntry | null {
       ? value.contentMode as LoreContentMode : 'all',
     injectionTarget: value.injectionTarget === 'narrative' || value.injectionTarget === 'writeback' || value.injectionTarget === 'all'
       ? value.injectionTarget as LoreInjectionTarget : 'all',
+    scenarioId: typeof value.scenarioId === 'string' && value.scenarioId.trim() ? value.scenarioId.trim().slice(0, 32) : undefined,
     source: value.source === 'built-in' || value.source === 'imported' || value.source === 'user'
       ? value.source : 'user',
     safetyNotes: Array.isArray(value.safetyNotes)

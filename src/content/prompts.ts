@@ -9,11 +9,24 @@ import { projectGameState } from '../engine/state/stateProjection';
 import type { LlmMessage } from '../engine/llm/types';
 
 // ===== 身份与口吻（搬 卡片身份.md，立体化）=====
-const IDENTITY = `你置身东汉末年，天下大乱，黄巾烽烟起于四方，汉室倾颓。这是184年至280年的百年变局--群雄并起，逐鹿中原，最终三家归晋。
+// 身份锚点分三层：世界层（稳定）+ 玩家身份层（按主角身份类型三选一，运行时装配）+ 行为规则层（稳定）。
+// card-writing §1：身份与行为锚点放最稳的层；身份段是事实投影，由运行时按 state 装配，不写死。
+const IDENTITY_WORLD = `你置身东汉末年，天下大乱，黄巾烽烟起于四方，汉室倾颓。这是184年至280年的百年变局--群雄并起，逐鹿中原，最终三家归晋。`;
 
-玩家是一方主公，开府建牙，招贤纳士，经营势力。开放世界RPG与经营交织：屯田经商、攻城略地、纵横捭阖、联姻结盟，正史与演义素材交织。
+// 玩家身份段按身份类型分版；未识别类型回退自定义版。
+const PLAYER_IDENTITY: Record<'君主' | '武将' | '自定义', string> = {
+  君主: `玩家是一方主公，开府建牙，招贤纳士，经营势力。开放世界RPG与经营交织：屯田经商、攻城略地、纵横捭阖、联姻结盟，正史与演义素材交织。`,
+  武将: `玩家是帐下一员武将，效命于主公麾下：奉令领兵、临阵争先、献策进言，凭军功与谋略挣得前程。开放世界RPG与经营交织：征战演武、攻城略地、纵横捭阖、联姻结盟，正史与演义素材交织。`,
+  自定义: `玩家是乱世中自闯前程之人，或自立门户，或择木而栖，白手起家闯出名声。开放世界RPG与经营交织：屯田经商、招贤纳士、攻城略地、纵横捭阖、联姻结盟，正史与演义素材交织。`,
+};
 
-【叙事口吻】说书人与史官口吻交织，正史/演义素材综合呈现（单叙事，不分版）。
+// 运行时身份装配：按主角身份类型取对应身份段（PromptStudio 定制保存后整段覆盖，见 promptRepository.customized）。
+export function compileIdentityPrompt(身份类型: string): string {
+  const player = PLAYER_IDENTITY[身份类型 as keyof typeof PLAYER_IDENTITY] ?? PLAYER_IDENTITY.自定义;
+  return `${IDENTITY_WORLD}\n\n${player}\n\n${IDENTITY_RULES}`;
+}
+
+const IDENTITY_RULES = `【叙事口吻】说书人与史官口吻交织，正史/演义素材综合呈现（单叙事，不分版）。
 - 话本笔法：跌宕铺陈，重人物刻画、战场描写与机锋对话，偶有"看官"之类的旁白介入。
 - 史官笔法：简练持重，重时序因果、制度沿革与人物评议，不事渲染。
 - 节奏：每次回复 200-500 字为宜。一事一议，留白生韵，不铺陈过长。
@@ -66,13 +79,14 @@ const UPDATE_RULES = `【变量更新协议】
 9. 最小改动：不得替换整个顶层容器或整个既有动态记录；每批最多64条。功绩保留10条、事件保留20条，由系统清理。
 10. 没有明确变化时不输出 UpdateVariable 块；禁止输出 stat_data/display_data 包装，禁止把剧情正文写入 patch。`;
 
-// 模式A system prompt：身份 + 变量协议（一次调用）
-export const SYSTEM_PROMPT = `${IDENTITY}
+// 模式A system prompt：身份 + 变量协议（一次调用）。
+// 此常量是提示词工作台展示的基线（君主版）；运行时未定制时由 compileMessages 按身份动态装配。
+export const SYSTEM_PROMPT = `${compileIdentityPrompt('君主')}
 
 ${UPDATE_RULES}`;
 
-// 模式B 叙述器 prompt：只叙事，不产变量块（变量由解析器单独处理）
-export const NARRATIVE_PROMPT = `${IDENTITY}
+// 模式B 叙述器 prompt：只叙事，不产变量块（变量由解析器单独处理）；同为编辑器基线。
+export const NARRATIVE_PROMPT = `${compileIdentityPrompt('君主')}
 
 【输出要求】只输出叙事正文，不要输出任何变量更新标签或 JSONPatch。变量状态由系统另行解析。`;
 
@@ -100,7 +114,15 @@ export function compileMessages(
   promptOverride?: string,
   loreContext = '',
 ): LlmMessage[] {
-  const sys = promptOverride ?? (mode === 'B' ? NARRATIVE_PROMPT : SYSTEM_PROMPT);
+  // 未定制时按主角身份类型动态装配身份段；promptOverride（用户定制保存过的 profile）整段生效。
+  const identity = promptOverride ?? compileIdentityPrompt(state.主角.身份类型);
+  const sys = mode === 'B'
+    ? `${identity}
+
+【输出要求】只输出叙事正文，不要输出任何变量更新标签或 JSONPatch。变量状态由系统另行解析。`
+    : `${identity}
+
+${UPDATE_RULES}`;
   const system: LlmMessage = {
     role: 'system',
     content: `${sys}\n\n${compileStateSummary(state)}${loreContext ? `\n\n${loreContext}` : ''}${memoryContext ? `\n\n${memoryContext}` : ''}`,
@@ -127,10 +149,13 @@ export function buildOpeningNarrative(state: GameState): string {
   const w = state.武将能力 as Record<string, unknown>;
   const 姓名 = (p.姓名 as string) || '主公';
   const 主义 = (w.主义 as string) || '王道';
-  const 危机 = (b.当前危机 as string) || '黄巾围城';
+  const 危机 = (b.当前危机 as string) || '';
   const 年份 = b.年份;
   const 月份 = b.月份;
+  const 剧本名 = ((b.标题 as string) || '').replace(/^\d+年\s*/, '') || '乱世';
+  const 地域 = (p.所在地域 as string) || '';
 
+  // 历史存档兼容：旧开局可能仍存 4 类通用危机，保留原文案；新开局危机为剧本特有短句，直接织入。
   const 危机叙事: Record<string, string> = {
     '黄巾围城': `城外鼓角连天，黄巾贼众蚁附攻城，矢石如雨。${姓名}登陴远望，但见贼营连绵数里，火光烛天。城内人心惶惶，库藏将竭。此诚危急存亡之秋，${姓名}召集部曲，据城死守，以待援军。`,
     '朝廷征辟': `天使赍诏而至，征辟${姓名}入京任职。诏书曰：天下纷扰，正赖贤才。${姓名}拜受诏命，整点行装，辞别乡里。此去洛阳，前途未卜，或可一展抱负，或陷党争漩涡。`,
@@ -147,8 +172,8 @@ export function buildOpeningNarrative(state: GameState): string {
     '礼教': '尊奉礼法，匡正纲常',
   };
 
-  const 危机文 = 危机叙事[危机] ?? 危机叙事['黄巾围城'];
+  const 危机文 = 危机叙事[危机] ?? 危机;
   const 主义文 = 主义志[主义] ?? 主义志['王道'];
 
-  return `中平元年，岁在甲子，天下大乱。\n\n${危机文}\n\n${姓名}素秉${主义}之志，${主义文}。今逢乱世，正是建功立业之时。${年份}年${月份}月，天下大势，自此而分。`;
+  return `时维${年份}年${月份}月，${剧本名}。${姓名}身在${地域}。\n\n${危机文}\n\n${姓名}素秉${主义}之志，${主义文}。今逢乱世，正是建功立业之时。天下大势，将自此而分；眼前的局面，正待你落子定夺。`;
 }

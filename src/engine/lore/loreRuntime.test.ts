@@ -52,4 +52,17 @@ const targetFiltered = selectLore({
 assert.equal(targetFiltered.selectedIds.length, 0);
 assert.equal(targetFiltered.trace[0]?.status, 'filtered');
 
+// 扫描深度：只扫最近 N 条消息，旧提及过期不再触发（对齐 ST Scan Depth 语义）
+const longHistory = Array.from({ length: 20 }, (_, index) => ({
+  role: 'assistant' as const,
+  content: index === 0 ? '昔日在洛阳的往事。' : '例行军报。',
+}));
+const staleMention = selectLore({ entries, history: longHistory, playerInput: '继续', maxChars: 200 });
+assert.ok(!staleMention.selectedIds.includes('luoyang'), '窗口外的旧提及不得再触发条目');
+assert.equal(staleMention.trace.find((item) => item.entryId === 'luoyang')?.status, 'not-matched');
+
+const recentHistory = [...longHistory.slice(1), { role: 'assistant' as const, content: '远处可见洛阳城门。' }];
+const freshMention = selectLore({ entries, history: recentHistory, playerInput: '继续', maxChars: 200 });
+assert.ok(freshMention.selectedIds.includes('luoyang'), '窗口内的新提及应触发条目');
+
 console.log('loreRuntime tests passed');

@@ -133,6 +133,8 @@ export function useGame(saveId?: string): UseGameResult {
   const abortRef = useRef<AbortController | null>(null);
   const mutationRef = useRef(false);       // IndexedDB 提交期间阻止第二个状态动作抢写
   const useWritebackRef = useRef(false);   // 镜像 state，避免 send 依赖 state 重建
+  // 自定义开局（dynamic setup 协议）：冻结后待送入正常生成链的 canonical user 消息。
+  const pendingOpeningRef = useRef<string | null>(null);
 
   if (!gwRef.current) gwRef.current = new BrowserModelGateway();
 
@@ -330,9 +332,9 @@ export function useGame(saveId?: string): UseGameResult {
       const memoryContext = memoryConfig ? compileMemoryContext(memoryHits, memoryConfig.maxContextChars) : '';
       const loreProfile = await loadLoreProfile();
       const loreSelection = loreProfile.enabled
-        ? selectLore({ entries: loreProfile.entries, history: historyForLlm, playerInput: trimmed, maxChars: loreProfile.maxContextChars, contentMode: loreProfile.contentMode, target: 'narrative' })
+        ? selectLore({ entries: loreProfile.entries, history: historyForLlm, playerInput: trimmed, maxChars: loreProfile.maxContextChars, contentMode: loreProfile.contentMode, target: 'narrative', scenarioId: state.基础信息.剧本ID })
         : { context: '', selectedIds: [], usedChars: 0, trace: [] };
-      const promptProfile = slot ? await loadPromptProfile(slot.id) : undefined;
+      const promptProfile = slot ? await loadPromptProfile(slot.id) : undefined; // 未定制时传 undefined，让 compileMessages 按身份动态装配
       const mode: 'A' | 'B' = useWritebackRef.current ? 'B' : 'A';
       const writebackRoute = mode === 'B' ? resolveRoute('stateWriteback', routesRef.current) : undefined;
       const result = await runTurn({
@@ -349,7 +351,7 @@ export function useGame(saveId?: string): UseGameResult {
         memoryContext,
         loreContext: compileLoreContext(loreSelection),
         loreTrace: loreSelection.trace,
-        promptProfile,
+        promptProfile: promptProfile?.customized ? promptProfile : undefined,
         onDelta: (delta) => {
           // 流式：更新最后一条 assistant 的 content（累加）
           setMessages((prev) => {
@@ -511,6 +513,16 @@ export function useGame(saveId?: string): UseGameResult {
       mutationRef.current = false;
     }
   }, [blockingError, isGenerating, state]);
+
+  // 自定义开局（dynamic setup）：冻结后把玩家的 canonical user 消息送入正常生成链，
+  // 世界书检索、状态投影与变量回写全部走既有回合协议；失败时沿用 send 的错误恢复语义。
+  useEffect(() => {
+    const pending = pendingOpeningRef.current;
+    if (!pending || !ready || !currentSaveId) return;
+    if (historyRef.current.length > 0 || messagesRef.current.length > 0) return;
+    pendingOpeningRef.current = null;
+    void send(pending);
+  }, [ready, currentSaveId, state, send]);
 
   // 地图内政动作（本地脚本结算，不走 LLM；阶段D-2 铁计算）
   const applyDevAction = useCallback(async (actionId: DevActionId, cityName: string): Promise<string> => {
@@ -844,18 +856,24 @@ export function useGame(saveId?: string): UseGameResult {
   }, [blockingError, stop]);
 
   // 开局创角：用 CharacterSetup 初始化 state.主角 + 武将能力，落档
+  // 开场策略（tavern-card-builder opening-strategies）：
+  //   君主/武将线 = fixed greeting：确定性初始化 + 模板开场（第一条 assistant 消息）；
+  //   自定义线 = dynamic setup：玩家开场正文是唯一 canonical user 消息，
+  //     有可用模型时不在此伪造开场，由 pendingOpening 延迟送入正常生成链
+  //     （世界书/状态投影/变量回写全生效）；无模型时降级为模板开场（离线可玩）。
   const startNewGame = useCallback(async (c: CharacterSetup): Promise<string> => {
     if (mutationRef.current) throw new Error('状态提交中，请稍候。');
     mutationRef.current = true;
     stop();
     const fresh = createNewGameState(c);
     const scn = getScenario(c.剧本ID);
-    // 开场叙事：根据剧本+危机+主角生成首段，注入为第一条 assistant 消息
+    const openingText = c.开场正文?.trim() ?? '';
+    const dynamicOpening = openingText !== '' && configsRef.current.length > 0;
     const opening = buildOpeningNarrative(fresh);
     const openingMsg: LlmMessage = { role: 'assistant', content: opening };
-    const openingHistory: LlmMessage[] = c.开场正文?.trim()
-      ? [{ role: 'user', content: c.开场正文.trim() }, openingMsg]
-      : [openingMsg];
+    const openingHistory: LlmMessage[] = openingText === ''
+      ? [openingMsg]
+      : (dynamicOpening ? [] : [{ role: 'user', content: openingText }, openingMsg]);
     // 创建全新 slot（不复用旧的，避免覆盖已读存档；返回新 id 供 App 同步 saveId）
     const newSlot: SaveSlot = {
       id: genId('save'),
@@ -877,6 +895,7 @@ export function useGame(saveId?: string): UseGameResult {
       setMessages(openingHistory
         .filter((message): message is LlmMessage & { role: 'user' | 'assistant' } => message.role !== 'system')
         .map((message) => ({ role: message.role, content: message.content })));
+      pendingOpeningRef.current = dynamicOpening ? openingText : null;
       setOutcome(null);
       setError(null);
       setBlockingError(null);

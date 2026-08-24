@@ -7,11 +7,31 @@ const outputFile = path.resolve(projectRoot, 'src/content/generated/worldbook.ts
 
 const TOP_RULES = [
   ['世界观', { constant: true, kind: 'world_rules', priority: 900 }],
-  ['剧本', { constant: true, kind: 'topic', priority: 800 }],
-  ['名录', { constant: true, kind: 'topic', priority: 750 }],
-  ['开局', { constant: true, kind: 'system', priority: 950 }],
+  ['剧本', { constant: true, kind: 'topic', priority: 800, scenario: true }],
+  ['名录', { constant: true, kind: 'topic', priority: 750, scenario: true }],
+  // [开局]向导是 ST 卡设计文档（MVU/getwi/冻结事务），与独立端运行时无关，仅保留供审查，不注入。
+  ['开局', { constant: true, kind: 'system', priority: 950, enabled: false }],
+  // [地点]城市条目：关键词触发（城市名+古称），不随剧本路由（地理事实跨剧本稳定，时局用轨迹式表述）。
+  ['地点', { constant: false, kind: 'location', priority: 500 }],
   ['initvar', { constant: false, kind: 'system', priority: 100, enabled: false, injectionTarget: 'writeback' }],
 ];
+
+// 独立端无宏系统：ST 的 {{user}} 统一替换为第二人称「你」。
+function transformMacros(text) {
+  return text.replace(/\{\{user\}\}/g, '你');
+}
+
+// 人物档案的势力归属段写死了 184 剧本；跨剧本注入会给出错误事实，改为按当前剧本/状态判定的指引。
+function stripScenarioAffiliation(text) {
+  return text.split(/(?=^## )/m).map((section) => (/^## 势力归属/.test(section)
+    ? '## 势力归属\n- 依当前剧本与【当前状态】判定，勿假定固定归属。\n\n'
+    : section)).join('');
+}
+
+// 从文件名（如 [剧本]184黄巾起义.md）提取剧本年份作为 scenarioId 路由键。
+function scenarioIdOf(fileName) {
+  return fileName.match(/(\d{3,4})/)?.[1] ?? null;
+}
 
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -106,7 +126,7 @@ for (const item of parsed) {
       constant: false,
       keywords: keys,
       logic: item.meta.logic,
-      content: archive?.body || item.body,
+      content: transformMacros(stripScenarioAffiliation(archive?.body || item.body)),
       priority: 600,
       kind: 'character',
       contentMode: 'all',
@@ -115,35 +135,40 @@ for (const item of parsed) {
       sourceFile: item.relative,
       sourceContent: item.body,
       sourceMetadata: { position: item.meta.position, depth: item.meta.depth, insertionOrder: item.meta.insertionOrder, selective: item.meta.logic === 'all' },
-      safetyNotes: sourceNote(item.relative, archive ? `档案来源：${archive.relative}` : '未找到同名档案，保留控制器正文'),
+      safetyNotes: sourceNote(item.relative, archive ? `档案来源：${archive.relative}；迁移变换：{{user}}->你，势力归属段改为按剧本判定` : '未找到同名档案，保留控制器正文；迁移变换：{{user}}->你，势力归属段改为按剧本判定'),
     });
     if (archive) consumedArchives.add(archive.file);
     continue;
   }
   const rule = item.relative.includes('人物') ? { constant: false, kind: 'character', priority: 50, enabled: false } : topRule(path.basename(item.file));
+  const scenarioId = rule.scenario ? scenarioIdOf(path.basename(item.file)) : null;
+  const extraNote = rule.scenario
+    ? (scenarioId ? `剧本路由：仅 ${scenarioId} 周目注入` : '未识别到剧本年份，条目禁用避免跨剧本误注入')
+    : '';
   entries.push({
     id: item.relative === 'mvu_update.md' ? 'imported.system.mvu-update' : `imported.${item.relative.replaceAll('\\', '/').replace(/\.md$/i, '').replace(/[^\w\u4e00-\u9fff-]+/g, '-').replace(/-+/g, '-')}`,
     name: item.name,
-    enabled: rule.enabled ?? item.meta.enabled,
+    enabled: rule.scenario && !scenarioId ? false : (rule.enabled ?? item.meta.enabled),
     constant: rule.constant ?? item.meta.constant,
     keywords: rule.constant ? [] : item.meta.keys,
     logic: item.meta.logic,
-    content: item.body || item.text.trim(),
+    content: transformMacros(item.body || item.text.trim()),
     priority: rule.priority,
     kind: rule.kind,
     contentMode: 'all',
     injectionTarget: rule.injectionTarget ?? 'narrative',
+    scenarioId: scenarioId ?? undefined,
     source: 'imported',
     sourceFile: item.relative,
     sourceMetadata: { position: item.meta.position, depth: item.meta.depth, insertionOrder: item.meta.insertionOrder, selective: item.meta.logic === 'all' },
-    safetyNotes: sourceNote(item.relative, consumedArchives.has(item.file) ? '档案已由控制器条目按需扁平化，默认禁用避免重复注入' : ''),
+    safetyNotes: sourceNote(item.relative, [consumedArchives.has(item.file) ? '档案已由控制器条目按需扁平化，默认禁用避免重复注入' : '', extraNote].filter(Boolean).join('；')),
   });
 }
 
 const book = {
   id: 'imported-source-worldbook',
   name: '源世界书 · 三国令基本盘',
-  description: `从源/世界书全量编译的独立端世界书（${files.length} 个源文件，${entries.length} 个可审查条目）。人物控制器已将 getwi() 路由转换为关键词条目，原始档案仍以禁用条目保留。`,
+  description: `从源/世界书全量编译的独立端世界书（${files.length} 个源文件，${entries.length} 个可审查条目）。人物控制器已将 getwi() 路由转换为关键词条目，原始档案仍以禁用条目保留；迁移变换：{{user}}->你、人物势力归属段改为按剧本判定、[剧本]/[名录]条目按剧本年份路由、[开局]向导等设计文档默认禁用。`,
   enabled: true,
   exportable: true,
   builtIn: true,

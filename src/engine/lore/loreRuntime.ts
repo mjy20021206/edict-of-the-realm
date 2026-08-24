@@ -21,6 +21,8 @@ export interface LoreEntry {
   contentMode?: LoreContentMode;
   /** Prompt 链路门控；默认 all 保持旧数据行为。 */
   injectionTarget?: LoreInjectionTarget;
+  /** 剧本路由：条目只在该剧本的周目中参与选择（用于 [剧本]/[名录] 类条目按剧本注入）。 */
+  scenarioId?: string;
   /** 来源只用于编辑器、导出和诊断，不会发送给模型。 */
   source?: 'built-in' | 'imported' | 'user';
   safetyNotes?: string[];
@@ -53,17 +55,25 @@ export interface SelectLoreParams {
   maxChars: number;
   contentMode?: LoreContentMode;
   target?: LoreInjectionTarget;
+  /** 当前周目剧本 ID；条目带 scenarioId 且不匹配时被过滤。 */
+  scenarioId?: string;
+  /** 关键词扫描深度：只扫最近 N 条消息（默认 10）；旧提及过期，不再触发。 */
+  scanDepth?: number;
 }
 
 const normalize = (value: string) => value.normalize('NFKC').toLocaleLowerCase('zh-CN');
 
-function scanText(history: LlmMessage[], playerInput: string): string {
-  return normalize([...history.map((message) => message.content), playerInput].join('\n'));
+// 关键词扫描深度：只扫描最近 N 条消息 + 本次输入（对齐 ST Scan Depth 语义）。
+// 旧提及会过期，避免"提过一次就永久注入"；人物持续在场的事实由状态层（人际/部下）承载，不靠 prompt。
+export const DEFAULT_SCAN_DEPTH = 10;
+
+function scanText(history: LlmMessage[], playerInput: string, scanDepth: number): string {
+  return normalize([...history.slice(-scanDepth).map((message) => message.content), playerInput].join('\n'));
 }
 
 // 轻量独立运行时：完整条目选择，绝不把规则截成半段。
-export function selectLore({ entries, history, playerInput, maxChars, contentMode = 'safe', target = 'all' }: SelectLoreParams): LoreSelection {
-  const haystack = scanText(history, playerInput);
+export function selectLore({ entries, history, playerInput, maxChars, contentMode = 'safe', target = 'all', scenarioId, scanDepth }: SelectLoreParams): LoreSelection {
+  const haystack = scanText(history, playerInput, scanDepth ?? DEFAULT_SCAN_DEPTH);
   const budget = Math.max(0, Math.floor(maxChars));
   const candidates: Array<{ entry: LoreEntry; matchedKeywords: string[]; cost: number }> = [];
   const traceById = new Map<string, LoreTraceItem>();
@@ -83,6 +93,7 @@ export function selectLore({ entries, history, playerInput, maxChars, contentMod
       : entryMode !== 'adult';
     const targetAllowed = (entry.injectionTarget ?? 'all') === 'all'
       || (entry.injectionTarget ?? 'all') === target;
+    const scenarioAllowed = !entry.scenarioId || (scenarioId !== undefined && entry.scenarioId === scenarioId);
 
     if (!entry.enabled || !content) {
       traceById.set(entry.id, {
@@ -91,7 +102,7 @@ export function selectLore({ entries, history, playerInput, maxChars, contentMod
       });
       continue;
     }
-    if (!modeAllowed || !targetAllowed) {
+    if (!modeAllowed || !targetAllowed || !scenarioAllowed) {
       traceById.set(entry.id, {
         entryId: entry.id,
         entryName: entry.name,
@@ -100,7 +111,9 @@ export function selectLore({ entries, history, playerInput, maxChars, contentMod
         estimatedChars: cost,
         reason: !modeAllowed
           ? `内容模式 ${contentMode} 不允许 ${entryMode} 条目`
-          : `注入目标 ${target} 与条目目标 ${entry.injectionTarget ?? 'all'} 不匹配`,
+          : !targetAllowed
+            ? `注入目标 ${target} 与条目目标 ${entry.injectionTarget ?? 'all'} 不匹配`
+            : `条目限定剧本 ${entry.scenarioId}，当前剧本 ${scenarioId ?? '未提供'}`,
       });
       continue;
     }
