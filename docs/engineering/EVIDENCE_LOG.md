@@ -193,3 +193,4 @@
 - **修复**：在 `sgk-rpg/` 建立独立 `main`，以精确 lease 修正刚创建的错误远端分支，并把 `v1.0` 指向正确根提交。将忽略规则收窄为 `/UI/`，只排除根目录临时 UI 资料；`src/ui/` 作为正式 React 源码纳入 Git。`.env.local`、`.rag-data/`、`dist/` 与虚拟环境继续被忽略。
 - **证据与下一切片**：云端 `Deploy static game to GitHub Pages #1` 真实失败日志已记录缺失模块，而不是被本地缓存掩盖。补齐 UI 源码后重新触发 Quality Gate 与 Pages；只有两者成功且存在 Pages URL 后才记录线上部署成功。素材来源台账仍有 102 项待 owner 确认，不以此仓库状态宣称素材可再分发。
 - **第二次远端反馈**：补齐 `src/ui/` 后 Pages 已通过 TypeScript 构建、静态产物检查，并在 `actions/configure-pages@v5` 处因仓库尚未启用 Pages 返回 `Get Pages site failed: Not Found`。工作流增加 `enablement: true`，使首次部署显式创建 Pages site；该行为仅配置本仓库的静态站点，不部署 Node/FastAPI 或传递任何密钥。
+- **第三次远端反馈与外部边界**：GitHub Actions 的 `GITHUB_TOKEN` 无法创建 Pages site，`enablement: true` 返回 `Resource not accessible by integration`。这是仓库设置权限边界，不是应用构建错误；需要仓库 owner 在 `Settings -> Pages` 将 Source 设为 `GitHub Actions`。完成一次人工启用后，现有 workflow 可继续部署。`Quality Gate #2` 已在 GitHub-hosted runner 成功，证明独立根仓库能完成真实 CI。
