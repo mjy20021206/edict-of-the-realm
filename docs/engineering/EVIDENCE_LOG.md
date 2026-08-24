@@ -192,3 +192,4 @@
 - **翻车与根因**：首次推送误复用了外层工作区 Git，远端源码落在 `sgk-rpg/` 子目录，GitHub 无法识别工作流。独立根提交后，Pages 云端编译又暴露 `src/ui/` 未被提交；根因是 `.gitignore` 的无前缀 `UI/` 在 Windows 大小写不敏感匹配下同时忽略了 `src/ui/`。
 - **修复**：在 `sgk-rpg/` 建立独立 `main`，以精确 lease 修正刚创建的错误远端分支，并把 `v1.0` 指向正确根提交。将忽略规则收窄为 `/UI/`，只排除根目录临时 UI 资料；`src/ui/` 作为正式 React 源码纳入 Git。`.env.local`、`.rag-data/`、`dist/` 与虚拟环境继续被忽略。
 - **证据与下一切片**：云端 `Deploy static game to GitHub Pages #1` 真实失败日志已记录缺失模块，而不是被本地缓存掩盖。补齐 UI 源码后重新触发 Quality Gate 与 Pages；只有两者成功且存在 Pages URL 后才记录线上部署成功。素材来源台账仍有 102 项待 owner 确认，不以此仓库状态宣称素材可再分发。
+- **第二次远端反馈**：补齐 `src/ui/` 后 Pages 已通过 TypeScript 构建、静态产物检查，并在 `actions/configure-pages@v5` 处因仓库尚未启用 Pages 返回 `Get Pages site failed: Not Found`。工作流增加 `enablement: true`，使首次部署显式创建 Pages site；该行为仅配置本仓库的静态站点，不部署 Node/FastAPI 或传递任何密钥。
