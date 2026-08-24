@@ -1,0 +1,157 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const projectRoot = process.cwd();
+const sourceRoot = path.resolve(projectRoot, process.env.WORLD_BOOK_SOURCE ?? '../源/世界书');
+const outputFile = path.resolve(projectRoot, 'src/content/generated/worldbook.ts');
+
+const TOP_RULES = [
+  ['世界观', { constant: true, kind: 'world_rules', priority: 900 }],
+  ['剧本', { constant: true, kind: 'topic', priority: 800 }],
+  ['名录', { constant: true, kind: 'topic', priority: 750 }],
+  ['开局', { constant: true, kind: 'system', priority: 950 }],
+  ['initvar', { constant: false, kind: 'system', priority: 100, enabled: false, injectionTarget: 'writeback' }],
+];
+
+function walk(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    return entry.isDirectory() ? walk(full) : entry.isFile() && entry.name.endsWith('.md') ? [full] : [];
+  });
+}
+
+function clean(value) {
+  return value.trim().replace(/^['"]|['"]$/g, '').trim();
+}
+
+function parseList(value) {
+  const raw = clean(value);
+  if (!raw || /^\[\s*\]$/.test(raw) || /无/.test(raw)) return [];
+  return raw.replace(/^\[|\]$/g, '').split(/[,，、|]/).map(clean).filter(Boolean);
+}
+
+function parseMeta(text) {
+  const metadata = {};
+  for (const line of text.split(/\r?\n/)) {
+    if (!line.trimStart().startsWith('>')) continue;
+    const body = line.replace(/^\s*>\s*/, '');
+    for (const match of body.matchAll(/\*\*([^*]+)\*\*\s*:\s*([^|｜]+)/g)) metadata[clean(match[1])] = clean(match[2]);
+  }
+  const keys = parseList(metadata.keys ?? metadata.key ?? '');
+  return {
+    keys,
+    enabled: metadata.enabled !== 'false',
+    constant: metadata.constant === 'true',
+    logic: metadata.selective === 'false' ? 'all' : 'any',
+    position: metadata.position ?? 'before_char',
+    depth: Number(metadata.depth ?? 4) || 4,
+    insertionOrder: Number(metadata.insertion_order ?? 100) || 100,
+    comment: metadata.comment ?? '',
+  };
+}
+
+function titleOf(file, text) {
+  const heading = text.match(/^#\s+(.+)$/m)?.[1]?.trim();
+  return heading || path.basename(file, '.md').replace(/^\[[^\]]+\]/, '').replace(/^控制器_/, '').trim();
+}
+
+function bodyOf(text) {
+  const lines = text.split(/\r?\n/);
+  let seenHeading = false;
+  let seenMeta = false;
+  const body = [];
+  for (const line of lines) {
+    if (/^#\s+/.test(line)) { seenHeading = true; continue; }
+    if (!seenHeading) continue;
+    if (line.trimStart().startsWith('>')) { seenMeta = true; continue; }
+    if (!seenMeta && !line.trim()) continue;
+    body.push(line);
+  }
+  return body.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+function topRule(fileName) {
+  const lower = fileName.toLowerCase();
+  for (const [prefix, rule] of TOP_RULES) {
+    if (fileName.includes(`[${prefix}]`) || lower.startsWith(prefix.toLowerCase())) return rule;
+  }
+  if (fileName === 'mvu_update.md') return { constant: true, kind: 'system', priority: 1000, injectionTarget: 'writeback' };
+  return { constant: false, kind: 'custom', priority: 300 };
+}
+
+function sourceNote(relative, extra = '') {
+  return [`源文件：源/世界书/${relative.replaceAll('\\', '/')}`, '独立端迁移：保留原文并将 ST getwi 路由扁平化为可执行条目', extra].filter(Boolean);
+}
+
+const files = walk(sourceRoot).sort((a, b) => a.localeCompare(b, 'zh-CN'));
+const parsed = files.map((file) => {
+  const text = fs.readFileSync(file, 'utf8');
+  const relative = path.relative(sourceRoot, file);
+  return { file, relative, name: titleOf(file, text), text, body: bodyOf(text), meta: parseMeta(text) };
+});
+const byName = new Map(parsed.filter((item) => !item.relative.includes('控制器_')).map((item) => [item.name, item]));
+const entries = [];
+const consumedArchives = new Set();
+
+for (const item of parsed) {
+  const isController = path.basename(item.file).startsWith('控制器_');
+  if (isController) {
+    const person = path.basename(item.file, '.md').replace(/^控制器_/, '');
+    const archive = byName.get(person);
+    const keys = item.meta.keys.length ? item.meta.keys : [person];
+    entries.push({
+      id: `imported.controller.${person}`,
+      name: person,
+      enabled: item.meta.enabled,
+      constant: false,
+      keywords: keys,
+      logic: item.meta.logic,
+      content: archive?.body || item.body,
+      priority: 600,
+      kind: 'character',
+      contentMode: 'all',
+      injectionTarget: 'narrative',
+      source: 'imported',
+      sourceFile: item.relative,
+      sourceContent: item.body,
+      sourceMetadata: { position: item.meta.position, depth: item.meta.depth, insertionOrder: item.meta.insertionOrder, selective: item.meta.logic === 'all' },
+      safetyNotes: sourceNote(item.relative, archive ? `档案来源：${archive.relative}` : '未找到同名档案，保留控制器正文'),
+    });
+    if (archive) consumedArchives.add(archive.file);
+    continue;
+  }
+  const rule = item.relative.includes('人物') ? { constant: false, kind: 'character', priority: 50, enabled: false } : topRule(path.basename(item.file));
+  entries.push({
+    id: item.relative === 'mvu_update.md' ? 'imported.system.mvu-update' : `imported.${item.relative.replaceAll('\\', '/').replace(/\.md$/i, '').replace(/[^\w\u4e00-\u9fff-]+/g, '-').replace(/-+/g, '-')}`,
+    name: item.name,
+    enabled: rule.enabled ?? item.meta.enabled,
+    constant: rule.constant ?? item.meta.constant,
+    keywords: rule.constant ? [] : item.meta.keys,
+    logic: item.meta.logic,
+    content: item.body || item.text.trim(),
+    priority: rule.priority,
+    kind: rule.kind,
+    contentMode: 'all',
+    injectionTarget: rule.injectionTarget ?? 'narrative',
+    source: 'imported',
+    sourceFile: item.relative,
+    sourceMetadata: { position: item.meta.position, depth: item.meta.depth, insertionOrder: item.meta.insertionOrder, selective: item.meta.logic === 'all' },
+    safetyNotes: sourceNote(item.relative, consumedArchives.has(item.file) ? '档案已由控制器条目按需扁平化，默认禁用避免重复注入' : ''),
+  });
+}
+
+const book = {
+  id: 'imported-source-worldbook',
+  name: '源世界书 · 三国令基本盘',
+  description: `从源/世界书全量编译的独立端世界书（${files.length} 个源文件，${entries.length} 个可审查条目）。人物控制器已将 getwi() 路由转换为关键词条目，原始档案仍以禁用条目保留。`,
+  enabled: true,
+  exportable: true,
+  builtIn: true,
+  entries,
+};
+
+const output = `// generated from E:\\ST_project\\源\\世界书\n// do not edit manually; run: node scripts/importWorldbook.mjs\nimport type { LoreBook } from '../../storage/loreRepository';\n\nexport const IMPORTED_WORLD_BOOK = ${JSON.stringify(book, null, 2)} satisfies LoreBook;\n`;
+fs.mkdirSync(path.dirname(outputFile), { recursive: true });
+fs.writeFileSync(outputFile, output, 'utf8');
+console.log(`Imported ${files.length} source files into ${entries.length} lore entries.`);
+console.log(`Controllers: ${entries.filter((entry) => entry.id.includes('.controller.')).length}; archives preserved: ${entries.filter((entry) => entry.kind === 'character' && !entry.enabled).length}.`);

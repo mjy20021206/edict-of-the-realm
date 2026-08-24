@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "cardId": "edict-of-the-realm-media",
+  "limits": {
+    "eagerBytes": 30000000,
+    "lazyBytes": 250000000,
+    "eagerAssets": 12
+  }
+}

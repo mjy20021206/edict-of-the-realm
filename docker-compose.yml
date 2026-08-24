@@ -1,0 +1,27 @@
+services:
+  ai-gateway:
+    build:
+      context: ./services/ai-gateway
+    env_file:
+      - path: .env.local
+        required: false
+    environment:
+      RAG_PERSIST_DIRECTORY: /data/rag
+      AI_GATEWAY_TIMEOUT_SECONDS: ${AI_GATEWAY_TIMEOUT_SECONDS:-30}
+      AI_GATEWAY_MAX_RETRIES: ${AI_GATEWAY_MAX_RETRIES:-2}
+      AI_GATEWAY_RATE_LIMIT_REQUESTS: ${AI_GATEWAY_RATE_LIMIT_REQUESTS:-60}
+      AI_GATEWAY_RATE_LIMIT_WINDOW_SECONDS: ${AI_GATEWAY_RATE_LIMIT_WINDOW_SECONDS:-60}
+    ports:
+      - "127.0.0.1:8790:8790"
+    volumes:
+      - edict-rag-data:/data/rag
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8790/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  edict-rag-data:

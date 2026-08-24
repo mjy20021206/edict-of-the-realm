@@ -1,0 +1,12 @@
+[
+  {"id":"worldbook-yellow-turban","query":"184年黄巾起义的核心冲突是什么？","save_id":null,"expected_document_id":"imported.-剧本-184黄巾起义"},
+  {"id":"worldbook-opening","query":"自建势力开局要经过哪些步骤？","save_id":null,"expected_document_id":"imported.-开局-开局向导"},
+  {"id":"worldbook-hejin","query":"何进在184剧本的处境如何？","save_id":null,"expected_document_id":"imported.-剧本-184黄巾起义"},
+  {"id":"memory-luoyang","query":"我上回合在洛阳做了什么？","save_id":"save-a","expected_document_id":"memory-luoyang"},
+  {"id":"memory-isolation","query":"我和貂蝉约定的事情是什么？","save_id":"save-b","expected_document_id":"memory-save-b"},
+  {"id":"san14-tactic","query":"天下无双战法有什么效果？","save_id":null,"expected_document_id":"san14-tactic-tianxia"},
+  {"id":"san14-formation","query":"鱼鳞阵适合什么战斗？","save_id":null,"expected_document_id":"san14-formation-yulin"},
+  {"id":"san14-terrain","query":"森林地形对行军有什么影响？","save_id":null,"expected_document_id":"san14-terrain-forest"},
+  {"id":"scope-no-memory","query":"上回合发生了什么？","save_id":null,"expected_document_id":"world-public"},
+  {"id":"delete-document","query":"删除后的旧秘密还能查到吗？","save_id":"save-a","expected_document_id":"memory-deleted"}
+]

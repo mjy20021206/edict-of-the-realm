@@ -1,0 +1,96 @@
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const projectRoot = fileURLToPath(new URL('..', import.meta.url));
+const tsxCli = fileURLToPath(new URL('../node_modules/tsx/dist/cli.mjs', import.meta.url));
+const userInfoFallback = fileURLToPath(new URL('./node-userinfo-fallback.cjs', import.meta.url));
+const nodeOptions = [process.env.NODE_OPTIONS, `--require=${userInfoFallback}`].filter(Boolean).join(' ');
+const tests = [
+  'server/services/__tests__/embeddingService.test.ts',
+  'src/engine/memory/embeddingClient.test.ts',
+  'server/services/__tests__/agentModelService.test.ts',
+  'server/services/__tests__/pythonAiGatewayProxy.test.ts',
+  'server/services/__tests__/agentVisionCapability.test.ts',
+  'server/services/__tests__/agentVisionObservationService.test.ts',
+  'src/content/portrait.test.ts',
+  'src/content/officerCandidates.test.ts',
+  'src/content/cityGeography.test.ts',
+  'src/content/san14Data.test.ts',
+  'src/content/san14Officers.test.ts',
+  'src/content/san14OpeningCandidates.test.ts',
+  'src/engine/memory/memoryEngine.test.ts',
+  'src/engine/memory/memoryRagOutbox.test.ts',
+  'src/engine/memory/memoryRagSync.test.ts',
+  'src/engine/memory/memoryRagAudit.test.ts',
+  'src/engine/memory/memoryRagRepair.test.ts',
+  'src/engine/lore/loreRuntime.test.ts',
+  'src/engine/agent/advisorContextBroker.test.ts',
+  'src/engine/agent/advisorResultCache.test.ts',
+  'src/engine/agent/advisorPromptTrace.test.ts',
+  'src/engine/agent/advisorToolPolicy.test.ts',
+  'src/engine/agent/advisorAgent.test.ts',
+  'src/engine/agent/advisorDelivery.e2e.test.ts',
+  'src/engine/agent/agenticRagRouter.test.ts',
+  'src/engine/agent/agentRetriever.test.ts',
+  'src/engine/agent/agentSimulation.test.ts',
+  'src/engine/agent/agentProposal.test.ts',
+  'src/engine/agent/commitConfirmedAgentProposal.test.ts',
+  'src/ui/commands/commandRegistry.test.ts',
+  'src/engine/agent/agentContracts.test.ts',
+  'src/engine/agent/agentObservation.test.ts',
+  'src/engine/agent/observationQuestionDraft.test.ts',
+  'src/engine/llm/ServerAgentModelGateway.test.ts',
+  'src/engine/bridge/narrativeEngineBridge.test.ts',
+  'src/engine/enginePeriodSettlement.test.ts',
+  'src/engine/devActions.test.ts',
+  'src/engine/militaryActions.test.ts',
+  'src/engine/armyManagement.test.ts',
+  'src/engine/diplomacyActions.test.ts',
+  'src/engine/monthlySettlement.test.ts',
+  'src/engine/missionActions.test.ts',
+  'src/engine/state/patch.test.ts',
+  'src/engine/state/newGame.test.ts',
+  'src/engine/state/stateProjection.test.ts',
+  'src/engine/workflows/commitDevAction.test.ts',
+  'src/engine/workflows/commitMilitaryAction.test.ts',
+  'src/engine/workflows/commitArmyManagement.test.ts',
+  'src/engine/workflows/commitDiplomacyAction.test.ts',
+  'src/engine/workflows/commitMissionAction.test.ts',
+  'src/engine/workflows/commitMonthlySettlement.test.ts',
+  'src/engine/workflows/commitEnginePeriod.test.ts',
+  'src/storage/commitKernel.test.ts',
+  'src/storage/commandReconciliation.test.ts',
+  'src/storage/commandHistory.test.ts',
+  'src/storage/saveContract.test.ts',
+  'src/storage/settingsRepository.test.ts',
+  'src/storage/advisorRepository.test.ts',
+  'src/storage/openingDraftRepository.test.ts',
+  'src/storage/loreRepository.test.ts',
+  'src/storage/turnCommit.test.ts',
+  'src/ui/models/mapViewModel.test.ts',
+  'src/ui/models/mapProbeViewModel.test.ts',
+  'src/ui/models/advisorOrbState.test.ts',
+  'src/ui/maps/worldTerrain.test.ts',
+  'src/ui/maps/san14HexMap.test.ts',
+  'src/ui/maps/hexRegionDraft.test.ts',
+  'src/ui/maps/cityTerritoryDraft.test.ts',
+  'src/ui/models/saveViewModel.test.ts',
+  'src/engine/narrativeSegments.test.ts',
+  'src/engine/turn/runTurn.test.ts',
+  'src/engine/turn/turnDerivatives.test.ts',
+];
+
+for (const test of tests) {
+  const result = spawnSync(
+    process.execPath,
+    ['--require', userInfoFallback, tsxCli, test],
+    {
+      cwd: projectRoot,
+      stdio: 'inherit',
+      env: { ...process.env, NODE_OPTIONS: nodeOptions },
+    },
+  );
+
+  if (result.error) throw result.error;
+  if (result.status !== 0) process.exit(result.status ?? 1);
+}

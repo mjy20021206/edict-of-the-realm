@@ -1,0 +1,6252 @@
+{
+  "manifest": {
+    "source": "三国志14PK全资料V2.xlsx",
+    "sourcePath": "E:\\ST_project\\san14pk-helper-master\\三国志14PK全资料V2.xlsx",
+    "sourceSha256": "7d1b9721caab80acfb65f71ac88451c4382f001d4a98b994914392ac82b505b2",
+    "sourceBytes": 8271907,
+    "generatedBy": "generateSan14Reference.py",
+    "contractVersion": 1,
+    "sheets": {
+      "全武将": {
+        "rows": 3641,
+        "populatedRows": 3638,
+        "status": "available"
+      },
+      "连携": {
+        "rows": 1050,
+        "populatedRows": 1050,
+        "status": "available"
+      },
+      "战法说明": {
+        "rows": 248,
+        "populatedRows": 248,
+        "status": "available"
+      },
+      "个性说明": {
+        "rows": 169,
+        "populatedRows": 159,
+        "status": "available"
+      },
+      "政策说明": {
+        "rows": 49,
+        "populatedRows": 49,
+        "status": "available"
+      },
+      "阵型说明": {
+        "rows": 21,
+        "populatedRows": 21,
+        "status": "available"
+      },
+      "资金收入": {
+        "rows": 0,
+        "populatedRows": 0,
+        "status": "unavailable"
+      },
+      "军粮收入": {
+        "rows": 0,
+        "populatedRows": 0,
+        "status": "unavailable"
+      },
+      "交易": {
+        "rows": 17,
+        "populatedRows": 17,
+        "status": "available"
+      },
+      "地形": {
+        "rows": 30,
+        "populatedRows": 29,
+        "status": "available"
+      },
+      "设施": {
+        "rows": 17,
+        "populatedRows": 17,
+        "status": "available"
+      },
+      "主义": {
+        "rows": 19,
+        "populatedRows": 18,
+        "status": "available"
+      },
+      "名品": {
+        "rows": 134,
+        "populatedRows": 134,
+        "status": "available"
+      }
+    }
+  },
+  "formations": [
+    {
+      "name": "鱼鳞",
+      "description": "平衡的阵形，重视攻军与防御",
+      "type": "野战",
+      "cost": "-",
+      "ranged": "-",
+      "width3": 8000,
+      "width5": 15000,
+      "mobility": 14,
+      "armyAttack": 30,
+      "defense": 30,
+      "siege": 13,
+      "breach": 6
+    },
+    {
+      "name": "锋矢",
+      "description": "机动与攻军较高，容易发动战法",
+      "type": "游击",
+      "cost": "-",
+      "ranged": "-",
+      "width3": 11000,
+      "width5": 18000,
+      "mobility": 20,
+      "armyAttack": 45,
+      "defense": 18,
+      "siege": 13,
+      "breach": 8
+    },
+    {
+      "name": "雁行",
+      "description": "可远距，但防御低、无法捕获武将",
+      "type": "远攻",
+      "cost": "-",
+      "ranged": "O",
+      "width3": 9000,
+      "width5": 17000,
+      "mobility": 12,
+      "armyAttack": 30,
+      "defense": 12,
+      "siege": 25,
+      "breach": 5
+    },
+    {
+      "name": "方圆",
+      "description": "防御高但机动低、不会卷入单挑，适合持久战",
+      "type": "防御",
+      "cost": "-",
+      "ranged": "-",
+      "width3": 6000,
+      "width5": 14000,
+      "mobility": 13,
+      "armyAttack": 10,
+      "defense": 40,
+      "siege": 5,
+      "breach": 5
+    },
+    {
+      "name": "鹤翼",
+      "description": "地区压制专用",
+      "type": "压制",
+      "cost": "-",
+      "ranged": "-",
+      "width3": 3000,
+      "width5": 6000,
+      "mobility": 15,
+      "armyAttack": 15,
+      "defense": 30,
+      "siege": 10,
+      "breach": 10
+    },
+    {
+      "name": "强化鹤翼",
+      "description": "天竺Lv3",
+      "type": null,
+      "cost": null,
+      "ranged": null,
+      "width3": null,
+      "width5": null,
+      "mobility": 17,
+      "armyAttack": 15,
+      "defense": 30,
+      "siege": 13,
+      "breach": 15
+    },
+    {
+      "name": "长蛇",
+      "description": "于山岳和森林上时，能力*1.5（破城除外）",
+      "type": "山岳",
+      "cost": "-",
+      "ranged": "-",
+      "width3": 12000,
+      "width5": "-",
+      "mobility": 18,
+      "armyAttack": 21,
+      "defense": 21,
+      "siege": 10,
+      "breach": 10
+    },
+    {
+      "name": "长蛇（山林）",
+      "description": null,
+      "type": null,
+      "cost": null,
+      "ranged": null,
+      "width3": null,
+      "width5": null,
+      "mobility": 27,
+      "armyAttack": 31,
+      "defense": 31,
+      "siege": 15,
+      "breach": 10
+    },
+    {
+      "name": "锥行",
+      "description": "机动最高，但不能使用战法",
+      "type": "机动",
+      "cost": "-",
+      "ranged": "-",
+      "width3": "-",
+      "width5": "-",
+      "mobility": 26,
+      "armyAttack": 5,
+      "defense": 5,
+      "siege": 5,
+      "breach": 5
+    },
+    {
+      "name": "强化锥型",
+      "description": "安息Lv3",
+      "type": null,
+      "cost": null,
+      "ranged": null,
+      "width3": null,
+      "width5": null,
+      "mobility": 26,
+      "armyAttack": 5,
+      "defense": 25,
+      "siege": 5,
+      "breach": 5
+    },
+    {
+      "name": "井阑",
+      "description": "攻击守军专用",
+      "type": "攻城",
+      "cost": 500,
+      "ranged": "-",
+      "width3": 12000,
+      "width5": 20000,
+      "mobility": 9,
+      "armyAttack": 10,
+      "defense": 20,
+      "siege": 70,
+      "breach": 20
+    },
+    {
+      "name": "冲车",
+      "description": "攻击耐久专用",
+      "type": "攻城",
+      "cost": 500,
+      "ranged": "-",
+      "width3": 12000,
+      "width5": 20000,
+      "mobility": 10,
+      "armyAttack": 10,
+      "defense": 18,
+      "siege": 15,
+      "breach": 60
+    },
+    {
+      "name": "投石",
+      "description": "兼顾攻击守军与耐久",
+      "type": "攻城",
+      "cost": 500,
+      "ranged": "-",
+      "width3": 12000,
+      "width5": 20000,
+      "mobility": 12,
+      "armyAttack": 14,
+      "defense": 16,
+      "siege": 45,
+      "breach": 45
+    },
+    {
+      "name": "走舸",
+      "description": "基本船，无法于奔流中进军",
+      "type": "水上",
+      "cost": "-",
+      "ranged": "-",
+      "width3": 12000,
+      "width5": "-",
+      "mobility": 10,
+      "armyAttack": 16,
+      "defense": 14,
+      "siege": 2,
+      "breach": 2
+    },
+    {
+      "name": "蒙冲",
+      "description": "强化船，可于奔流中进军",
+      "type": "水上",
+      "cost": "-",
+      "ranged": "-",
+      "width3": 8000,
+      "width5": 15000,
+      "mobility": 20,
+      "armyAttack": 20,
+      "defense": 18,
+      "siege": 2,
+      "breach": 2
+    },
+    {
+      "name": "楼船",
+      "description": "能远距的最强船，可于奔流中进军",
+      "type": "水上",
+      "cost": "-",
+      "ranged": "O",
+      "width3": 3000,
+      "width5": 9000,
+      "mobility": 30,
+      "armyAttack": 28,
+      "defense": 24,
+      "siege": 2,
+      "breach": 2
+    },
+    {
+      "name": "四夷",
+      "description": "容易发动战法，于山或森林时能力*1.5（破城除外）",
+      "type": "猛击",
+      "cost": "-",
+      "ranged": "-",
+      "width3": 11000,
+      "width5": 18000,
+      "mobility": 26,
+      "armyAttack": 45,
+      "defense": 21,
+      "siege": 13,
+      "breach": 5
+    },
+    {
+      "name": "(PK)",
+      "description": "于野战上可压制敌人",
+      "type": null,
+      "cost": null,
+      "ranged": null,
+      "width3": null,
+      "width5": null,
+      "mobility": null,
+      "armyAttack": null,
+      "defense": null,
+      "siege": null,
+      "breach": null
+    },
+    {
+      "name": "输送",
+      "description": "输送队用的阵形",
+      "type": "运送",
+      "cost": "-",
+      "ranged": "-",
+      "width3": "-",
+      "width5": "-",
+      "mobility": 12,
+      "armyAttack": 1,
+      "defense": 1,
+      "siege": 1,
+      "breach": 1
+    },
+    {
+      "name": "输船",
+      "description": "输送队用的阵形",
+      "type": "运送",
+      "cost": "-",
+      "ranged": "-",
+      "width3": "-",
+      "width5": "-",
+      "mobility": 10,
+      "armyAttack": 1,
+      "defense": 1,
+      "siege": 1,
+      "breach": 1
+    }
+  ],
+  "terrain": [
+    {
+      "name": "都市",
+      "fire": "○",
+      "march": "◎",
+      "notes": "实际上无法通行",
+      "mobilityCost": 1.5
+    },
+    {
+      "name": "干道",
+      "fire": "○",
+      "march": "◎",
+      "notes": "-",
+      "mobilityCost": 1.5
+    },
+    {
+      "name": "府",
+      "fire": "○",
+      "march": "◎",
+      "notes": "-",
+      "mobilityCost": 1.5
+    },
+    {
+      "name": "港口",
+      "fire": "○",
+      "march": "◎",
+      "notes": "-",
+      "mobilityCost": 1.5
+    },
+    {
+      "name": "关隘",
+      "fire": "○",
+      "march": "◎",
+      "notes": "-",
+      "mobilityCost": 1.5
+    },
+    {
+      "name": "平地",
+      "fire": "○",
+      "march": "○",
+      "notes": "-",
+      "mobilityCost": 2.25
+    },
+    {
+      "name": "沙地",
+      "fire": "△",
+      "march": "○",
+      "notes": "-",
+      "mobilityCost": 3
+    },
+    {
+      "name": "浅滩",
+      "fire": "X",
+      "march": "△",
+      "notes": "-",
+      "mobilityCost": 3.75
+    },
+    {
+      "name": "湿地",
+      "fire": "△",
+      "march": "△",
+      "notes": "士气5天-1",
+      "mobilityCost": 3.75
+    },
+    {
+      "name": "森林",
+      "fire": "◎",
+      "march": "△",
+      "notes": "士气5天-1",
+      "mobilityCost": 4.5
+    },
+    {
+      "name": "密林",
+      "fire": "◎",
+      "march": "△",
+      "notes": "士气5天-1",
+      "mobilityCost": 5.25
+    },
+    {
+      "name": "山路",
+      "fire": "△",
+      "march": "△",
+      "notes": "士气5天-1",
+      "mobilityCost": 3.75
+    },
+    {
+      "name": "低山",
+      "fire": "○",
+      "march": "△",
+      "notes": "士气5天-1",
+      "mobilityCost": 4.5
+    },
+    {
+      "name": "中山",
+      "fire": "○",
+      "march": "△",
+      "notes": "士气5天-1",
+      "mobilityCost": 5.25
+    },
+    {
+      "name": "高山",
+      "fire": "△",
+      "march": "△",
+      "notes": "士气5天-2",
+      "mobilityCost": 6
+    },
+    {
+      "name": "河川",
+      "fire": "X",
+      "march": "△",
+      "notes": "-",
+      "mobilityCost": 4
+    },
+    {
+      "name": "大河",
+      "fire": "X",
+      "march": "○",
+      "notes": "-",
+      "mobilityCost": 3
+    },
+    {
+      "name": "奔流",
+      "fire": "X",
+      "march": "○",
+      "notes": "仅蒙冲、楼船可通行",
+      "mobilityCost": 2.5
+    },
+    {
+      "name": "(PK)",
+      "fire": null,
+      "march": null,
+      "notes": null,
+      "mobilityCost": null
+    },
+    {
+      "name": "毒沼",
+      "fire": "X",
+      "march": "△",
+      "notes": "士气5天-2",
+      "mobilityCost": 7.5
+    },
+    {
+      "name": "险山",
+      "fire": "X",
+      "march": "X",
+      "notes": "无法通行",
+      "mobilityCost": "-"
+    },
+    {
+      "name": "悬崖",
+      "fire": "X",
+      "march": "X",
+      "notes": "无法通行",
+      "mobilityCost": "-"
+    },
+    {
+      "name": "急流",
+      "fire": "X",
+      "march": "X",
+      "notes": "无法通行",
+      "mobilityCost": "-"
+    },
+    {
+      "name": "注：",
+      "fire": null,
+      "march": null,
+      "notes": null,
+      "mobilityCost": null
+    },
+    {
+      "name": "1. 在「河川」地形上依然是陆军，在大河上才会变成水军。",
+      "fire": null,
+      "march": null,
+      "notes": null,
+      "mobilityCost": null
+    },
+    {
+      "name": "2. 本「消耗机动」为在自领地、空白地、同盟地上的数值，如果在敌领地上，会变成约至少需2.5倍。而「无视ZOC」的相关个性，可在敌领地上依然保持原本的机动消耗。",
+      "fire": null,
+      "march": null,
+      "notes": null,
+      "mobilityCost": null
+    },
+    {
+      "name": "3. 「消耗机动」计算范例：如果某队机动为30，于街道上可走30/1.5=20格，不过有时会有±1格的情况。",
+      "fire": null,
+      "march": null,
+      "notes": null,
+      "mobilityCost": null
+    }
+  ],
+  "facilities": [
+    {
+      "name": "阵",
+      "category": "军事",
+      "days": 48,
+      "cost": 600,
+      "durability": 400,
+      "range": "-",
+      "effect1": "防御+10%",
+      "effect2": "耗粮-30%",
+      "effectRange": "1~2",
+      "unlock": "–",
+      "notes": "建设速度与政治、兵力、政策和个性有关，可以多队同时一起建设，也能够修复与拆除。"
+    },
+    {
+      "name": "砦",
+      "category": "军事",
+      "days": 42,
+      "cost": 1000,
+      "durability": 600,
+      "range": "-",
+      "effect1": "防御+25%",
+      "effect2": "耗粮-30%",
+      "effectRange": "1~2",
+      "unlock": "政策【开发设施】Lv7",
+      "notes": "可建设的地形：街道、平地、沙地、大河（限火船）"
+    },
+    {
+      "name": "箭楼",
+      "category": "军事",
+      "days": 21,
+      "cost": 300,
+      "durability": 300,
+      "range": "-",
+      "effect1": "自动攻击",
+      "effect2": "-",
+      "effectRange": "1~2",
+      "unlock": "–",
+      "notes": "军事类的设施需隔开来建设。"
+    },
+    {
+      "name": "投石台",
+      "category": "军事",
+      "days": 28,
+      "cost": 1200,
+      "durability": 400,
+      "range": "-",
+      "effect1": "自动攻击",
+      "effect2": "-",
+      "effectRange": "2~3",
+      "unlock": "政策【开发设施】Lv10",
+      "notes": "障碍类的设施可连在一起，无需隔开。"
+    },
+    {
+      "name": "军乐台",
+      "category": "军事",
+      "days": 21,
+      "cost": 500,
+      "durability": 300,
+      "range": "-",
+      "effect1": "士气1天+3",
+      "effect2": "-",
+      "effectRange": "1~2",
+      "unlock": "政策【开发设施】Lv4",
+      "notes": "陷阱类的设施仅能在自己领地内建设。"
+    },
+    {
+      "name": "石兵八阵",
+      "category": "军事",
+      "days": 21,
+      "cost": 1500,
+      "durability": 300,
+      "range": "-",
+      "effect1": "赋予混乱",
+      "effect2": "敌士气1天-2",
+      "effectRange": 1,
+      "unlock": "该武将有个性【石兵】",
+      "notes": null
+    },
+    {
+      "name": "土垒",
+      "category": "障碍",
+      "days": 22,
+      "cost": 500,
+      "durability": 500,
+      "range": "-",
+      "effect1": "-",
+      "effect2": "-",
+      "effectRange": "-",
+      "unlock": "–",
+      "notes": null
+    },
+    {
+      "name": "石墙",
+      "category": "障碍",
+      "days": 36,
+      "cost": 800,
+      "durability": 800,
+      "range": "-",
+      "effect1": "-",
+      "effect2": "-",
+      "effectRange": "-",
+      "unlock": "政策【开发设施】Lv2",
+      "notes": null
+    },
+    {
+      "name": "火陷阱",
+      "category": "陷阱",
+      "days": 15,
+      "cost": 500,
+      "durability": 15,
+      "range": 1,
+      "effect1": "着火",
+      "effect2": "赋予混乱",
+      "effectRange": "0~1",
+      "unlock": "–",
+      "notes": null
+    },
+    {
+      "name": "猛火陷阱",
+      "category": "陷阱",
+      "days": 30,
+      "cost": 800,
+      "durability": 30,
+      "range": 2,
+      "effect1": "着火",
+      "effect2": "赋予混乱",
+      "effectRange": "0~2",
+      "unlock": "政策【研究火计】Lv10",
+      "notes": null
+    },
+    {
+      "name": "火船",
+      "category": "陷阱",
+      "days": 20,
+      "cost": 500,
+      "durability": 20,
+      "range": 1,
+      "effect1": "着火",
+      "effect2": "赋予混乱",
+      "effectRange": "0~1",
+      "unlock": "政策【研究火计】Lv5",
+      "notes": null
+    },
+    {
+      "name": "陷阱",
+      "category": "陷阱",
+      "days": 20,
+      "cost": 500,
+      "durability": 20,
+      "range": 2,
+      "effect1": "伤害",
+      "effect2": "赋予止步",
+      "effectRange": "0~2",
+      "unlock": "–",
+      "notes": null
+    },
+    {
+      "name": "箭塔",
+      "category": "军事",
+      "days": 14,
+      "cost": 300,
+      "durability": 200,
+      "range": "-",
+      "effect1": "伤害",
+      "effect2": "-",
+      "effectRange": "1~2",
+      "unlock": "政策【研究地势】Lv10",
+      "notes": null
+    },
+    {
+      "name": "铁索",
+      "category": "障碍",
+      "days": 15,
+      "cost": 500,
+      "durability": 350,
+      "range": "-",
+      "effect1": "-",
+      "effect2": "-",
+      "effectRange": "-",
+      "unlock": "政策【研究地势】Lv2",
+      "notes": null
+    },
+    {
+      "name": "落石",
+      "category": "陷阱",
+      "days": 20,
+      "cost": 500,
+      "durability": 20,
+      "range": 2,
+      "effect1": "伤害",
+      "effect2": "赋予止步",
+      "effectRange": "0~2",
+      "unlock": "政策【研究地势】Lv5",
+      "notes": null
+    }
+  ],
+  "traits": [
+    {
+      "name": "奸雄",
+      "color": "金",
+      "effect": "3格内我军全能力+10%（船舰、兵器除外）",
+      "notes": "1. 关于可以抵抗士气下降值的意义：遇到士气降低的情况可以抵销一定的值，平时状态并不加士气。"
+    },
+    {
+      "name": "枭雄",
+      "color": "金",
+      "effect": "3格内敌军全能力-10%（船舰、兵器除外）",
+      "notes": "2. 范围型的个性对自己无效。"
+    },
+    {
+      "name": "洞察",
+      "color": "金",
+      "effect": "自己部队，以及身为太守时所在的据点免疫异常状态",
+      "notes": "3. 无视ZOC：于敌方领地上行走时消耗的机动力大约是已方势力（or同盟or未涂色）格的2.5倍，而无视ZOC便是无视这个消耗的设计（简单讲就是你走在敌人家就像走在自己家的意思）"
+    },
+    {
+      "name": "神眼",
+      "color": "金",
+      "effect": "3格内我军陷入异常状态的天数-50%",
+      "notes": "4. 包围效果：被2队以上的敌军邻接时，自己的输出会分散，也会受到更多伤害。而不受包围效果影响意指前者所述的情况将减轻。"
+    },
+    {
+      "name": "虚实",
+      "color": "金",
+      "effect": "3格内敌军陷入异常状态的的天数+20%",
+      "notes": "5. 正负效果可迭加，采相加而非相乘，比如30%+10%这样。正负最大值为50%。这是个性方面的，可再跟其他加成配合使用。"
+    },
+    {
+      "name": "火神",
+      "color": "金",
+      "effect": "自己部队，以及担任太守时所在的据点免疫火的影响 「火计」必定成功",
+      "notes": null
+    },
+    {
+      "name": "飞将",
+      "color": "金",
+      "effect": "于「大河」以外的所有地形中无视ZOC",
+      "notes": null
+    },
+    {
+      "name": "脱兔",
+      "color": "金",
+      "effect": "撤退时，自己部队机动+30%，无视ZOC",
+      "notes": null
+    },
+    {
+      "name": "任才",
+      "color": "金",
+      "effect": "若3格内我军有3队时，则自己部队全能力+20%",
+      "notes": null
+    },
+    {
+      "name": "神威",
+      "color": "金",
+      "effect": "若3格内敌军有3队时，则自己部队全能力+20%",
+      "notes": null
+    },
+    {
+      "name": "黄天",
+      "color": "金",
+      "effect": "回合开始时，回复3格内我军伤兵10%",
+      "notes": null
+    },
+    {
+      "name": "斗将",
+      "color": "金",
+      "effect": "自己部队免疫包围效果的影响",
+      "notes": null
+    },
+    {
+      "name": "矍铄",
+      "color": "金",
+      "effect": "到一定年龄时，自己部队全能力与单挑效果增加60+20%、65+25%、70+30%、80+35%、90+40%另，英雄集结黄忠直接+35%，其余人无效",
+      "notes": null
+    },
+    {
+      "name": "神将",
+      "color": "金",
+      "effect": "3格内我军的攻军、防御+30%",
+      "notes": null
+    },
+    {
+      "name": "卧龙",
+      "color": "金",
+      "effect": "异常状态战法必定成功，并且天数+30%。自己免疫异常状态。进入陷阱范围时可解除陷阱",
+      "notes": null
+    },
+    {
+      "name": "凤雏",
+      "color": "金",
+      "effect": "3格内敌军的异常状态战法成功率-30%",
+      "notes": null
+    },
+    {
+      "name": "神机",
+      "color": "金",
+      "effect": "3格内敌军的攻军、防御-30%",
+      "notes": null
+    },
+    {
+      "name": "疾走",
+      "color": "蓝",
+      "effect": "自己部队机动+30%（船舰、兵器除外）",
+      "notes": null
+    },
+    {
+      "name": "扫荡",
+      "color": "蓝",
+      "effect": "自己部队攻军+30%（船舰、兵器除外）",
+      "notes": null
+    },
+    {
+      "name": "远矢",
+      "color": "蓝",
+      "effect": "自己部队攻城+30%（船舰、兵器除外）",
+      "notes": null
+    },
+    {
+      "name": "坚守",
+      "color": "蓝",
+      "effect": "自己部队防御+30%（船舰、兵器除外）",
+      "notes": null
+    },
+    {
+      "name": "摧墙",
+      "color": "蓝",
+      "effect": "自己部队破城+30%（船舰、兵器除外）",
+      "notes": null
+    },
+    {
+      "name": "发明",
+      "color": "蓝",
+      "effect": "若自己部队的阵型为兵器，则攻城&破城+20%",
+      "notes": null
+    },
+    {
+      "name": "骁将",
+      "color": "蓝",
+      "effect": "3格内我军攻军+15%",
+      "notes": null
+    },
+    {
+      "name": "勇将",
+      "color": "蓝",
+      "effect": "3格内我军攻城+15%",
+      "notes": null
+    },
+    {
+      "name": "强将",
+      "color": "蓝",
+      "effect": "3格内我军防御+15%",
+      "notes": null
+    },
+    {
+      "name": "督将",
+      "color": "蓝",
+      "effect": "3格内我军破城+15%",
+      "notes": null
+    },
+    {
+      "name": "机智",
+      "color": "蓝",
+      "effect": "3格内敌军攻军-15%（船舰、兵器除外）",
+      "notes": null
+    },
+    {
+      "name": "诡计",
+      "color": "蓝",
+      "effect": "3格内敌军攻城-15%（船舰、兵器除外）",
+      "notes": null
+    },
+    {
+      "name": "妙算",
+      "color": "蓝",
+      "effect": "3格内敌军防御-15%（船舰、兵器除外）",
+      "notes": null
+    },
+    {
+      "name": "诈谋",
+      "color": "蓝",
+      "effect": "3格内敌军破城-15%（船舰、兵器除外）",
+      "notes": null
+    },
+    {
+      "name": "长驱",
+      "color": "蓝",
+      "effect": "自己部队士气下降值-20%",
+      "notes": null
+    },
+    {
+      "name": "求心",
+      "color": "蓝",
+      "effect": "3格内，我军可抵消士气下降值-10%",
+      "notes": null
+    },
+    {
+      "name": "威风",
+      "color": "蓝",
+      "effect": "3格内，敌军士气减少时多-10%",
+      "notes": null
+    },
+    {
+      "name": "奏乐",
+      "color": "蓝",
+      "effect": "回合开始时，自己部队3格内，友军士气+10",
+      "notes": null
+    },
+    {
+      "name": "幻术",
+      "color": "蓝",
+      "effect": "回合开始时，自己部队3格内，敌军士气-10",
+      "notes": null
+    },
+    {
+      "name": "一心",
+      "color": "蓝",
+      "effect": "自己部队受到攻击时，士气下降值-30%",
+      "notes": null
+    },
+    {
+      "name": "昂扬",
+      "color": "蓝",
+      "effect": "3格内我军击破敌军，则自己部队士气+10",
+      "notes": null
+    },
+    {
+      "name": "诗韵",
+      "color": "蓝",
+      "effect": "若3格内我军击破敌军，则范围内我军士气+10",
+      "notes": null
+    },
+    {
+      "name": "怒发",
+      "color": "蓝",
+      "effect": "若3格内我军被击破，则自己部队士气+10",
+      "notes": null
+    },
+    {
+      "name": "节约",
+      "color": "蓝",
+      "effect": "自己部队兵粮消耗-32%",
+      "notes": null
+    },
+    {
+      "name": "屯田",
+      "color": "蓝",
+      "effect": "3格内我军兵粮消耗-16%",
+      "notes": null
+    },
+    {
+      "name": "不屈",
+      "color": "蓝",
+      "effect": "粮道被切断时，自己部队士气下降值-10%",
+      "notes": null
+    },
+    {
+      "name": "泰然",
+      "color": "蓝",
+      "effect": "粮道被切断时，自己部队不会陷入异常状态",
+      "notes": null
+    },
+    {
+      "name": "守纪",
+      "color": "蓝",
+      "effect": "自己部队，以及担任太守时所在的据点免疫「混乱」",
+      "notes": null
+    },
+    {
+      "name": "果敢",
+      "color": "蓝",
+      "effect": "自己部队免疫「止步」",
+      "notes": null
+    },
+    {
+      "name": "沉着",
+      "color": "蓝",
+      "effect": "自己部队，以及担任太守时所在的据点免疫「挑拨」",
+      "notes": null
+    },
+    {
+      "name": "明镜",
+      "color": "蓝",
+      "effect": "3格内我军陷入「混乱」时天数-50%",
+      "notes": null
+    },
+    {
+      "name": "督厉",
+      "color": "蓝",
+      "effect": "3格内我军陷入「止步」时天数-50%",
+      "notes": null
+    },
+    {
+      "name": "谏止",
+      "color": "蓝",
+      "effect": "3格内我军陷入「挑拨」时天数-50%",
+      "notes": null
+    },
+    {
+      "name": "煽动",
+      "color": "蓝",
+      "effect": "3格内敌军陷入「混乱」的天数+20%",
+      "notes": null
+    },
+    {
+      "name": "封杀",
+      "color": "蓝",
+      "effect": "3格内敌军陷入「止步」的天数+20%",
+      "notes": null
+    },
+    {
+      "name": "言毒",
+      "color": "蓝",
+      "effect": "3格内敌军陷入「挑拨」的天数+20%",
+      "notes": null
+    },
+    {
+      "name": "火攻",
+      "color": "蓝",
+      "effect": "自己部队，以及担任太守时所在的据点受火影响-30%「火计」成功率+30%",
+      "notes": null
+    },
+    {
+      "name": "破陷",
+      "color": "蓝",
+      "effect": "若自己部队进入敌势力陷阱的效果范围，则解除该陷阱",
+      "notes": null
+    },
+    {
+      "name": "慎重",
+      "color": "蓝",
+      "effect": "受到敌势力陷阱的伤害-30%",
+      "notes": null
+    },
+    {
+      "name": "筑城",
+      "color": "蓝",
+      "effect": "自己部队对陷阱和设施的建设速度+60%",
+      "notes": null
+    },
+    {
+      "name": "英名",
+      "color": "蓝",
+      "effect": "编制部队时，扩大占领范围所需的士兵数-30%",
+      "notes": null
+    },
+    {
+      "name": "豪杰",
+      "color": "蓝",
+      "effect": "触发单挑率+30%",
+      "notes": null
+    },
+    {
+      "name": "一骑",
+      "color": "蓝",
+      "effect": "触发单挑率+30%，且于单挑中+30%优待",
+      "notes": null
+    },
+    {
+      "name": "调配",
+      "color": "蓝",
+      "effect": "输送时，最大吞吐量+20%",
+      "notes": null
+    },
+    {
+      "name": "运输",
+      "color": "蓝",
+      "effect": "输送阵形机动+30%",
+      "notes": null
+    },
+    {
+      "name": "使役",
+      "color": "蓝",
+      "effect": "于「府」地形中，自己部队全能力+10%",
+      "notes": null
+    },
+    {
+      "name": "再起",
+      "color": "蓝",
+      "effect": "于「府」地形中，回合开始时自己部队伤兵回复10%，但不能超过指挥上限",
+      "notes": null
+    },
+    {
+      "name": "水战",
+      "color": "蓝",
+      "effect": "于「大河」地形中，自己部队全能力+10%",
+      "notes": null
+    },
+    {
+      "name": "山战",
+      "color": "蓝",
+      "effect": "于低山、中山、高山、山路的相关地形中，自己部队全能力+10%",
+      "notes": null
+    },
+    {
+      "name": "林战",
+      "color": "蓝",
+      "effect": "于森林、密林地形中，自己部队全能力+10%",
+      "notes": null
+    },
+    {
+      "name": "乌桓",
+      "color": "蓝",
+      "effect": "于低山、中山、高山、山路的相关地形中，自己部队全能力+10%",
+      "notes": null
+    },
+    {
+      "name": "鲜卑",
+      "color": "蓝",
+      "effect": "于低山、中山、高山、山路的相关地形中，自己部队全能力+10%",
+      "notes": null
+    },
+    {
+      "name": "匈奴",
+      "color": "蓝",
+      "effect": "于低山、中山、高山、山路的相关地形中，自己部队全能力+10%",
+      "notes": null
+    },
+    {
+      "name": "羌氐",
+      "color": "蓝",
+      "effect": "于低山、中山、高山、山路的相关地形中，自己部队全能力+10%",
+      "notes": null
+    },
+    {
+      "name": "山越",
+      "color": "蓝",
+      "effect": "于森林、密林、湿地、浅滩、河川地形中，自己部队全能力+10%",
+      "notes": null
+    },
+    {
+      "name": "南中",
+      "color": "蓝",
+      "effect": "于森林、密林地形中，自己部队全能力+10%",
+      "notes": null
+    },
+    {
+      "name": "解毒",
+      "color": "蓝",
+      "effect": "免疫毒影响",
+      "notes": null
+    },
+    {
+      "name": "藤甲",
+      "color": "蓝",
+      "effect": "受到火以外的伤害减半，受到火的伤害*3",
+      "notes": null
+    },
+    {
+      "name": "石兵",
+      "color": "蓝",
+      "effect": "能够建设「石兵八阵」",
+      "notes": null
+    },
+    {
+      "name": "勇士",
+      "color": "蓝",
+      "effect": "令敌将负伤、战死的机率+10%",
+      "notes": null
+    },
+    {
+      "name": "俘获",
+      "color": "蓝",
+      "effect": "俘虏敌将机率+30%",
+      "notes": null
+    },
+    {
+      "name": "护卫",
+      "color": "蓝",
+      "effect": "3格内我军不会负伤、战死，若体力充沛，也会代行单挑",
+      "notes": null
+    },
+    {
+      "name": "血路",
+      "color": "蓝",
+      "effect": "3格内我军不会被俘虏",
+      "notes": null
+    },
+    {
+      "name": "强运",
+      "color": "蓝",
+      "effect": "自己部队不会负伤、战死，不会被俘虏",
+      "notes": null
+    },
+    {
+      "name": "地利",
+      "color": "蓝",
+      "effect": "于自势力所属的地区中，自己部队全能力+10%",
+      "notes": null
+    },
+    {
+      "name": "胆量",
+      "color": "蓝",
+      "effect": "兵3000以下时，自己部队全能力+10%",
+      "notes": null
+    },
+    {
+      "name": "倾国",
+      "color": "蓝",
+      "effect": "范围内敌军（男）全能力-10%",
+      "notes": null
+    },
+    {
+      "name": "才媛",
+      "color": "蓝",
+      "effect": "范围内敌军（男）陷入异常天数+20%",
+      "notes": null
+    },
+    {
+      "name": "支援",
+      "color": "蓝",
+      "effect": "3格内我军（男）全能力+10%",
+      "notes": null
+    },
+    {
+      "name": "殿军",
+      "color": "蓝",
+      "effect": "退却时，自己部队防御+30%",
+      "notes": null
+    },
+    {
+      "name": "名声",
+      "color": "蓝",
+      "effect": "若被任命为地区担当官，占领格数+10，被俘虏时赎金+10%",
+      "notes": null
+    },
+    {
+      "name": "振兴",
+      "color": "蓝",
+      "effect": "若被任命为地区担当官，开发度+30%",
+      "notes": null
+    },
+    {
+      "name": "法律",
+      "color": "蓝",
+      "effect": "若被任命为地区担当官，治安上升度+30%",
+      "notes": null
+    },
+    {
+      "name": "文化",
+      "color": "蓝",
+      "effect": "若被任命为地区担当，人口增加时多+30%",
+      "notes": null
+    },
+    {
+      "name": "征税",
+      "color": "蓝",
+      "effect": "若被任命为地区担当官，金钱收入+30%",
+      "notes": null
+    },
+    {
+      "name": "农政",
+      "color": "蓝",
+      "effect": "若被任命为地区担当官，兵粮收入+30%",
+      "notes": null
+    },
+    {
+      "name": "教化",
+      "color": "蓝",
+      "effect": "若被任命为地区担当官，士兵收入+30%",
+      "notes": null
+    },
+    {
+      "name": "能吏",
+      "color": "蓝",
+      "effect": "被任命为地区担当官时，所需的费用-30%",
+      "notes": null
+    },
+    {
+      "name": "招募",
+      "color": "蓝",
+      "effect": "若被任命为募兵担当官，士兵数+30%",
+      "notes": null
+    },
+    {
+      "name": "操练",
+      "color": "蓝",
+      "effect": "若被任命为训练担当官，士气+30%",
+      "notes": null
+    },
+    {
+      "name": "人脉",
+      "color": "蓝",
+      "effect": "登庸、探索所需的时间-50%",
+      "notes": null
+    },
+    {
+      "name": "眼力",
+      "color": "蓝",
+      "effect": "登庸、探索效果+30%",
+      "notes": null
+    },
+    {
+      "name": "论客",
+      "color": "蓝",
+      "effect": "外交效果30%",
+      "notes": null
+    },
+    {
+      "name": "策士",
+      "color": "蓝",
+      "effect": "计略效果30%",
+      "notes": null
+    },
+    {
+      "name": "抚慰",
+      "color": "蓝",
+      "effect": "所在都市不会出现盗匪",
+      "notes": null
+    },
+    {
+      "name": "亲乌",
+      "color": "蓝",
+      "effect": "所在都市不会出现乌桓。计略「埋伏之毒」会令乌桓出现",
+      "notes": null
+    },
+    {
+      "name": "亲鲜",
+      "color": "蓝",
+      "effect": "所在都市不会出现鲜卑。计略「埋伏之毒」会令鲜卑出现",
+      "notes": null
+    },
+    {
+      "name": "亲羌",
+      "color": "蓝",
+      "effect": "所在都市不会出现羌族。计略「埋伏之毒」会令羌族出现",
+      "notes": null
+    },
+    {
+      "name": "亲越",
+      "color": "蓝",
+      "effect": "所在都市不会出现山越。计略「埋伏之毒」会令山越出现",
+      "notes": null
+    },
+    {
+      "name": "亲南",
+      "color": "蓝",
+      "effect": "所在都市不会出现南中。计略「埋伏之毒」会令南中出现",
+      "notes": null
+    },
+    {
+      "name": "占术",
+      "color": "蓝",
+      "effect": "所在都市灾害机率-30%，丰收机率+30%",
+      "notes": null
+    },
+    {
+      "name": "坚牢",
+      "color": "蓝",
+      "effect": "所在都市反击伤害+30%",
+      "notes": null
+    },
+    {
+      "name": "修理",
+      "color": "蓝",
+      "effect": "所在都市耐久回复量+30%",
+      "notes": null
+    },
+    {
+      "name": "医术",
+      "color": "蓝",
+      "effect": "所在都市伤兵、伤病武将回复速度+30%",
+      "notes": null
+    },
+    {
+      "name": "筹措",
+      "color": "蓝",
+      "effect": "担任太守时，所在据点军粮消费-20%",
+      "notes": null
+    },
+    {
+      "name": "富豪",
+      "color": "蓝",
+      "effect": "所在都市获得收入时，额外获得金500",
+      "notes": null
+    },
+    {
+      "name": "米道",
+      "color": "蓝",
+      "effect": "所在都市获得收入时，额外获得兵粮1000",
+      "notes": null
+    },
+    {
+      "name": "王佐",
+      "color": "蓝",
+      "effect": "所在都市下的全地区开发度+30%",
+      "notes": null
+    },
+    {
+      "name": "监守",
+      "color": "蓝",
+      "effect": "担任太守时，所在据点的俘虏不会逃亡",
+      "notes": null
+    },
+    {
+      "name": "向导",
+      "color": "蓝",
+      "effect": "交易所需天数-10",
+      "notes": null
+    },
+    {
+      "name": "柱石",
+      "color": "蓝",
+      "effect": "所在都市下的全地区治安上升时+30%",
+      "notes": null
+    },
+    {
+      "name": "寡欲",
+      "color": "蓝",
+      "effect": "俸禄-50%",
+      "notes": null
+    },
+    {
+      "name": "强健",
+      "color": "蓝",
+      "effect": "负伤、生病机率-30%",
+      "notes": null
+    },
+    {
+      "name": "潜在",
+      "color": "蓝",
+      "effect": "获得经验+30%",
+      "notes": null
+    },
+    {
+      "name": "史官",
+      "color": "蓝",
+      "effect": "主义经验获得量+30%",
+      "notes": null
+    },
+    {
+      "name": "学者",
+      "color": "蓝",
+      "effect": "若君主与自己的主义相同，则每回合+100主义经验",
+      "notes": null
+    },
+    {
+      "name": "动员",
+      "color": "蓝",
+      "effect": "在官职的基础上，额外加成指挥士兵数1000",
+      "notes": null
+    },
+    {
+      "name": "智囊",
+      "color": "蓝",
+      "effect": "提案容易出现",
+      "notes": null
+    },
+    {
+      "name": "操舵",
+      "color": "蓝",
+      "effect": "率领船舰时，无视ZOC",
+      "notes": null
+    },
+    {
+      "name": "众望",
+      "color": "蓝",
+      "effect": "担任地域担当官时，可防止其他势力怀柔",
+      "notes": null
+    },
+    {
+      "name": "仁政",
+      "color": "蓝",
+      "effect": "担任太守时 ，该据点武将忠诚不掉",
+      "notes": null
+    },
+    {
+      "name": "灭火",
+      "color": "蓝",
+      "effect": "灭掉自己部队经过的土地的火",
+      "notes": null
+    },
+    {
+      "name": "粉碎",
+      "color": "蓝",
+      "effect": "对障碍物威力+200%",
+      "notes": null
+    },
+    {
+      "name": "特使",
+      "color": "蓝",
+      "effect": "交易时友好度+20",
+      "notes": null
+    },
+    {
+      "name": "看破",
+      "color": "蓝",
+      "effect": "自己部队不容易中「伪报」状态",
+      "notes": null
+    },
+    {
+      "name": "察觉",
+      "color": "蓝",
+      "effect": "解除自己部队以外，特定范围内对我方部队的「伪报」状态",
+      "notes": null
+    },
+    {
+      "name": "教唆",
+      "color": "蓝",
+      "effect": "提升自己部队对敌部队「伪报」的成功率",
+      "notes": null
+    },
+    {
+      "name": "掠夺",
+      "color": "蓝",
+      "effect": "击败敌军时可免费获得金100，粮500不(会导致敌势力金粮减少）",
+      "notes": null
+    },
+    {
+      "name": "辅佐",
+      "color": "蓝",
+      "effect": "除了对方是厌恶武将的情况，无视人际关系，容易加入连携",
+      "notes": null
+    },
+    {
+      "name": "慈悲",
+      "color": "蓝",
+      "effect": "敌我军士兵均容易易生还（伤兵+50%）",
+      "notes": null
+    },
+    {
+      "name": "金刚",
+      "color": "蓝",
+      "effect": "减少受到来自建筑的攻击损害",
+      "notes": null
+    },
+    {
+      "name": "莽撞",
+      "color": "红",
+      "effect": "无法于命令设定中选择『敌接近时「无视」』『自主撤退「许可」』",
+      "notes": null
+    },
+    {
+      "name": "胆小",
+      "color": "红",
+      "effect": "无法于命令设定中选择『敌接近时「攻击」』『自主撤退「不可」』",
+      "notes": null
+    },
+    {
+      "name": "功名",
+      "color": "红",
+      "effect": "无法于命令设定中选择『追击「不可」』『事后命令「撤退」』",
+      "notes": null
+    },
+    {
+      "name": "消沉",
+      "color": "红",
+      "effect": "若3格内我军被击破，自己部队士气-10",
+      "notes": null
+    },
+    {
+      "name": "浪费",
+      "color": "红",
+      "effect": "自己部队兵粮消耗+32%",
+      "notes": null
+    },
+    {
+      "name": "惊慌",
+      "color": "红",
+      "effect": "粮道被切断时，自己部队士气下降值+10%",
+      "notes": null
+    },
+    {
+      "name": "酒疯",
+      "color": "红",
+      "effect": "粮道被切断时，自己部队全能力-10%",
+      "notes": null
+    },
+    {
+      "name": "短虑",
+      "color": "红",
+      "effect": "自己部队，以及担任太守时所在的据点陷入异常天数+40%",
+      "notes": null
+    },
+    {
+      "name": "鲁莽",
+      "color": "红",
+      "effect": "自己部队，以及担任太守时所在的据点陷入混乱天数+40%",
+      "notes": null
+    },
+    {
+      "name": "优柔",
+      "color": "红",
+      "effect": "自己部队陷入「止步」时天数+40%",
+      "notes": null
+    },
+    {
+      "name": "暴躁",
+      "color": "红",
+      "effect": "自己部队，以及担任太守时所在的据点陷入挑拨天数+40%",
+      "notes": null
+    },
+    {
+      "name": "直率",
+      "color": "红",
+      "effect": "受到敌势力陷阱的伤害+30%",
+      "notes": null
+    },
+    {
+      "name": "恶名",
+      "color": "红",
+      "effect": "编制部队时，扩大占领范围所需的士兵数+30%",
+      "notes": null
+    },
+    {
+      "name": "贼徒",
+      "color": "红",
+      "effect": "于「府」地形中，回合开始时该地区治安-10",
+      "notes": null
+    },
+    {
+      "name": "傲慢",
+      "color": "红",
+      "effect": "3000兵以下时，自己部队全能力-10%",
+      "notes": null
+    },
+    {
+      "name": "懦弱",
+      "color": "红",
+      "effect": "退却时，自己部队全能力-10%",
+      "notes": null
+    },
+    {
+      "name": "贪婪",
+      "color": "红",
+      "effect": "俸禄+100%",
+      "notes": null
+    },
+    {
+      "name": "虚弱",
+      "color": "红",
+      "effect": "负伤、生病机率+30%",
+      "notes": null
+    },
+    {
+      "name": "轻率",
+      "color": "红",
+      "effect": "中「伪报」后，机动上升",
+      "notes": null
+    },
+    {
+      "name": "粗暴",
+      "color": "红",
+      "effect": "敌我军士兵均不易生还（伤兵-50%）",
+      "notes": null
+    }
+  ],
+  "tactics": [
+    {
+      "name": "奋战",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 10,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 12,
+      "notes": "1. 如果半径为空则为单体技能"
+    },
+    {
+      "name": "突击",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 8,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 12,
+      "notes": "2. 战法效果依据游戏中的说明，是指战法变成可以手动以后（官职上升后解锁），变成绿圈后的效果。"
+    },
+    {
+      "name": "突击",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标士气-5",
+      "cooldown": 12,
+      "notes": "3. 绿圈时发动战法的效果是9，黄圈为7，红圈是5，而不是说转到绿圈后你可以发动3个战法的意思。假设某战法游戏说效果是18天，但如果手动战法时是红圈满了就用，那么效果只有18/9*5=10天。"
+    },
+    {
+      "name": "奇袭",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 8,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 12,
+      "notes": "4. 如果该人战法无法手动，那么自动时的效果为相当于红圈满了以后随机发动。若计量未能转满至下一圈的颜色，则只有已转满的圈的比例的效果，也就是说未转满的那些颜色都将浪费掉。"
+    },
+    {
+      "name": "奇袭",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标混乱，1天",
+      "cooldown": 12,
+      "notes": "5. 不同的战法有不同的冷却(CD)天数，刚出城时也需CD。"
+    },
+    {
+      "name": "齐射",
+      "system": "远程",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": 4,
+      "radius": 1,
+      "effect": "范围伤害",
+      "cooldown": 12,
+      "notes": "6. 会影响到敌方的战法效果会跟敌方的武力或智力差距而增加或减少。武力差距的极限是67，差到68效果将会是最低或完全无效。智力差距的极限是73，比对方低74则完全无效。"
+    },
+    {
+      "name": "火矢",
+      "system": "远程",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "点火，6天",
+      "cooldown": 12,
+      "notes": "7. 与对方的武智差会影响伤害、天数或其他非%的效果，因此天数那些在用不同武将所发出的效果是不会相同的，武力每＞1，战法伤害+2%， 目前所知最大值可到3倍（比如「火矢」可点火6天＞最大值为18天）。而%是定值不会动的。"
+    },
+    {
+      "name": "连弩",
+      "system": "远程",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": 6,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 12,
+      "notes": "8. 兵力多寡会影响与伤害有关的战法。"
+    },
+    {
+      "name": "连弩",
+      "system": "远程",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标止步，1天",
+      "cooldown": 12,
+      "notes": "9. 「远程」类的战法可藉由「雁行阵」再+1射程。"
+    },
+    {
+      "name": "激励",
+      "system": "防御",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己及友军士气+15",
+      "cooldown": 12,
+      "notes": "10. 「锥行阵」不能挂战法。除此之外兵器类阵形只能挂同名的战法。"
+    },
+    {
+      "name": "激励",
+      "system": "防御",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己攻军+25%，10天",
+      "cooldown": 12,
+      "notes": "11. 当伤兵超过900时，进行治疗相关的战法时，回复的下限为900兵，但也不会超过该武将的指挥上限。"
+    },
+    {
+      "name": "铁壁",
+      "system": "防御",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己防御+50%，10天",
+      "cooldown": 12,
+      "notes": null
+    },
+    {
+      "name": "呐喊",
+      "system": "防御",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己破城+25%，10天",
+      "cooldown": 12,
+      "notes": null
+    },
+    {
+      "name": "呐喊",
+      "system": "防御",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标攻军-25%，7天",
+      "cooldown": 12,
+      "notes": null
+    },
+    {
+      "name": "牵制",
+      "system": "压制",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标攻城-25%，7天",
+      "cooldown": 12,
+      "notes": null
+    },
+    {
+      "name": "牵制",
+      "system": "压制",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标破城-25%，7天",
+      "cooldown": 12,
+      "notes": null
+    },
+    {
+      "name": "大喝",
+      "system": "压制",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标防御-25%，7天",
+      "cooldown": 12,
+      "notes": null
+    },
+    {
+      "name": "扰乱",
+      "system": "压制",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标机动-25%，7天",
+      "cooldown": 12,
+      "notes": null
+    },
+    {
+      "name": "业火",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "范围点火3天(不会烧自己)",
+      "cooldown": 12,
+      "notes": null
+    },
+    {
+      "name": "止步",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标止步，5天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "混乱",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标混乱，5天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "挑衅",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标挑衅，5天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "谩骂",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标士气-15",
+      "cooldown": 12,
+      "notes": null
+    },
+    {
+      "name": "谩骂",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标攻军-25%，7天",
+      "cooldown": 12,
+      "notes": null
+    },
+    {
+      "name": "鼓舞",
+      "system": "支援",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己及友军士气+15",
+      "cooldown": 12,
+      "notes": null
+    },
+    {
+      "name": "治疗",
+      "system": "支援",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己伤兵恢复31.2%",
+      "cooldown": 12,
+      "notes": null
+    },
+    {
+      "name": "镇静",
+      "system": "支援",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 2,
+      "effect": "解除自己及友军全异常",
+      "cooldown": 12,
+      "notes": null
+    },
+    {
+      "name": "井阑",
+      "system": "兵器",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": 4,
+      "radius": 1,
+      "effect": "范围伤害",
+      "cooldown": 12,
+      "notes": null
+    },
+    {
+      "name": "井阑",
+      "system": "兵器",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "范围伤害",
+      "cooldown": 12,
+      "notes": null
+    },
+    {
+      "name": "冲车",
+      "system": "兵器",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "据点耐久-244",
+      "cooldown": 12,
+      "notes": null
+    },
+    {
+      "name": "投石",
+      "system": "兵器",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": 4,
+      "radius": 1,
+      "effect": "敌军及周围耐久-144",
+      "cooldown": 12,
+      "notes": null
+    },
+    {
+      "name": "驱逐",
+      "system": "船",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 8,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 12,
+      "notes": null
+    },
+    {
+      "name": "猛攻",
+      "system": "船",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 10,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 12,
+      "notes": null
+    },
+    {
+      "name": "猛攻",
+      "system": "船",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标混乱，1天",
+      "cooldown": 12,
+      "notes": null
+    },
+    {
+      "name": "箭雨",
+      "system": "船",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 8,
+      "radius": 1,
+      "effect": "范围伤害",
+      "cooldown": 12,
+      "notes": null
+    },
+    {
+      "name": "豪气冲天",
+      "system": "压制",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己及友军士气+15",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "豪气冲天",
+      "system": "压制",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "敌军及周围攻军-25％，7天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "妙才连箭",
+      "system": "远程",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": 6,
+      "radius": 1,
+      "effect": "范围伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "妙才连箭",
+      "system": "远程",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己机动+10%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "八门金锁",
+      "system": "防御",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己及友军防御+50%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "力大无穷",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "力大无穷",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己防御+25%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "仁王伫立",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "仁王伫立",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标止步，2天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "辽来辽来",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "辽来辽来",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标攻军-50%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "身经百战",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "身经百战",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 2,
+      "effect": "解除自己及友军全异常",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "长驱直入",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 10,
+      "radius": 1,
+      "effect": "范围伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "长驱直入",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己防御+25%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "王佐之才",
+      "system": "支援",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 2,
+      "effect": "解除自己及友军全异常",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "王佐之才",
+      "system": "支援",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己及友军伤兵恢复31.2%",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "兵贵神速",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己及友军机动+10%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "兵贵神速",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "敌军及周围攻军-15%，7天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "虚诱掩杀",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标混乱，7天",
+      "cooldown": 22.5,
+      "notes": null
+    },
+    {
+      "name": "虚诱掩杀",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标止步，6天",
+      "cooldown": 22.5,
+      "notes": null
+    },
+    {
+      "name": "白马铁骑",
+      "system": "远程",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "白马铁骑",
+      "system": "远程",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标防御-50%，7天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "千方百计",
+      "system": "支援",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己及友军士气+15",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "千方百计",
+      "system": "支援",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 2,
+      "effect": "解除自己及友军全异常",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "黄须刚勇",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "黄须刚勇",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "敌军及周围士气-10",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "猛虎爪牙",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "猛虎爪牙",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己及友军攻军+15%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "虎啸风烈",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 10,
+      "radius": 1,
+      "effect": "范围伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "虎啸风烈",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己攻军+25%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "明察秋毫",
+      "system": "支援",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己及友军士气+15",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "明察秋毫",
+      "system": "支援",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 2,
+      "effect": "解除自己及友军全异常",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "文武双全",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "文武双全",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己攻军+25%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "极焰",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "范围点火6天(不会烧自己)",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "极焰",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标全能力-25%，7天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "苦肉之计",
+      "system": "压制",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标机动-50%，7天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "苦肉之计",
+      "system": "压制",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "点火，6天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "瞒天过海",
+      "system": "远程",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": 6,
+      "radius": 1,
+      "effect": "范围伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "瞒天过海",
+      "system": "远程",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标全能力-25%，7天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "锦帆强袭",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "锦帆强袭",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标混乱，2天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "驰突",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "驰突",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标士气-15",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "聪明刚毅",
+      "system": "防御",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己防御+50%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "聪明刚毅",
+      "system": "防御",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己士气+18",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "虎弓",
+      "system": "远程",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": 6,
+      "radius": 1,
+      "effect": "范围伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "虎弓",
+      "system": "远程",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己士气+18",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "机智奇策",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标全能力-50%，7天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "机智奇策",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": 8,
+      "radius": 1,
+      "effect": "范围伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "三百死士",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "三百死士",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标挑衅，2天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "疑城之计",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "疑城之计",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己士气+18",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "神威贯穿",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": 1,
+      "effect": "范围伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "神威贯穿",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "敌军及周围混乱，2天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "神弓",
+      "system": "远程",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": 10,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "神弓",
+      "system": "远程",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己攻军+25%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "明镜止水",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标全能力-50%，7天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "明镜止水",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "点火，6天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "连环之计",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标士气-10",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "连环之计",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "敌军及周围止步，6天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "足智多谋",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标混乱，7天",
+      "cooldown": 22.5,
+      "notes": null
+    },
+    {
+      "name": "足智多谋",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标止步，6天",
+      "cooldown": 22.5,
+      "notes": null
+    },
+    {
+      "name": "气焰万丈",
+      "system": "压制",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "敌军及周围攻军-50%，7天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "气焰万丈",
+      "system": "压制",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "敌军及周围士气-10",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "反骨刃",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "反骨刃",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标挑衅，2天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "忠勇义烈",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "忠勇义烈",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己士气+18",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "铁骑突",
+      "system": "压制",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标防御-50%，7天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "铁骑突",
+      "system": "压制",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 2,
+      "effect": "解除自己及友军全异常",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "龙骧勇战",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "龙骧勇战",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标止步，2天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "虎翼勇战",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "虎翼勇战",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标止步，2天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "倒山倾海",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 10,
+      "radius": 1,
+      "effect": "范围伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "倒山倾海",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "敌军及周围士气-10",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "酖毒",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": 6,
+      "radius": 1,
+      "effect": "范围伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "酖毒",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标全异常，3天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "不费吹灰",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "不费吹灰",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标防御-50%，7天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "犄角之计",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标止步，7天",
+      "cooldown": 22.5,
+      "notes": null
+    },
+    {
+      "name": "犄角之计",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标士气-15",
+      "cooldown": 22.5,
+      "notes": null
+    },
+    {
+      "name": "陷阵营",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "据点耐久-88",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "陷阵营",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己破城+25%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "袁门威望",
+      "system": "压制",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己全能力+50%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "袁门威望",
+      "system": "压制",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己士气+18",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "疾风怒涛",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "疾风怒涛",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "敌军及周围士气-10",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "疾风迅雷",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "疾风迅雷",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标攻军-50%，7天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "袁门荣光",
+      "system": "压制",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标全能力-50%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "袁门荣光",
+      "system": "压制",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标士气-15",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "白马义从",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "白马义从",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标止步，2天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "天边必杀",
+      "system": "防御",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己防御+50%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "天边必杀",
+      "system": "防御",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标士气-15",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "蛮王咆哮",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 10,
+      "radius": 1,
+      "effect": "范围伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "蛮王咆哮",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "敌军及周围士气-10",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "火神乱刃",
+      "system": "计略",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "点火，9天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "火神乱刃",
+      "system": "计略",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标士气15",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "神机妙算",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "敌军及周围全异常，5天",
+      "cooldown": 22.5,
+      "notes": null
+    },
+    {
+      "name": "神机妙算",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "敌军及周围士气-10",
+      "cooldown": 22.5,
+      "notes": null
+    },
+    {
+      "name": "强壮进军",
+      "system": "压制",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标混乱，3天",
+      "cooldown": 22.5,
+      "notes": null
+    },
+    {
+      "name": "强壮进军",
+      "system": "压制",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己机动+10%，10天",
+      "cooldown": 22.5,
+      "notes": null
+    },
+    {
+      "name": "精练策数",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": 5,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "精练策数",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标全能力-50%，7天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "勇往迈进",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "勇往迈进",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "敌军及周围混乱，2天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "不屈不挠",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己防御+50%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "不屈不挠",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标混乱，6天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "沉毅大略",
+      "system": "远程",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己攻军+50%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "沉毅大略",
+      "system": "远程",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 2,
+      "effect": "自己及友军解除全异常",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "深谋远虑",
+      "system": "压制",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "敌军及周围攻军-50%，7天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "深谋远虑",
+      "system": "压制",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "敌军及周围士气-10",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "太平要术",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "敌军及周围全异常，5天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "太平要术",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 2,
+      "effect": "自己及友军伤兵恢复62.4%",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "军神",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": 1,
+      "effect": "范围伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "军神",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己士气+25",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "万人敌",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 20,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "万人敌",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "敌军及周围止步，4天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "天下无双",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 20,
+      "radius": 1,
+      "effect": "范围伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "天下无双",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 2,
+      "effect": "敌军及周围士气-10",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "魏武之强",
+      "system": "计略",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己及友军全能力+50%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "魏武之强",
+      "system": "计略",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "敌军及周围全能力-50%，7天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "大器大德",
+      "system": "压制",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己及友军伤兵恢复62.4%",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "大器大德",
+      "system": "压制",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己及友军士气+15",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "单骑行",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "单骑行",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "敌军及周围混乱，4天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "神算鬼谋",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "敌军及周围全异常，5天",
+      "cooldown": 22.5,
+      "notes": null
+    },
+    {
+      "name": "神算鬼谋",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "敌军及周围全能力-50%，7天",
+      "cooldown": 22.5,
+      "notes": null
+    },
+    {
+      "name": "大虎雄略",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 2,
+      "effect": "解除自己及友军全异常",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "大虎雄略",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己及友军全能力+25%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "神火计",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "范围点火9天(不会烧自己)",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "神火计",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标全异常，9天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "倾国之舞",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "敌军及周围混乱，5天",
+      "cooldown": 22.5,
+      "notes": null
+    },
+    {
+      "name": "倾国之舞",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "敌军及周围止步，4天",
+      "cooldown": 22.5,
+      "notes": null
+    },
+    {
+      "name": "突骑",
+      "system": "支援",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己及友军机动+25%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "弓骑",
+      "system": "支援",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己及友军攻城+25%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "战车",
+      "system": "远程",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己及友军攻军+25%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "刚气",
+      "system": "防御",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己及友军防御+50%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "象兵",
+      "system": "防御",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己及友军破城+25%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "战象突击",
+      "system": "兵器",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "据点耐久-240",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "战象突击",
+      "system": "兵器",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": 15,
+      "radius": 1,
+      "effect": "范围伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "阿修罗阵",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": 12,
+      "radius": 1,
+      "effect": "范围伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "阿修罗阵",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标防御-50%，7天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "安息射法",
+      "system": "远程",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": 6,
+      "radius": 1,
+      "effect": "范围伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "安息射法",
+      "system": "远程",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "敌军及周围混乱，4天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "龟甲队列",
+      "system": "防御",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己及友军防御+50%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "龟甲队列",
+      "system": "防御",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己及友军伤兵恢复62.4%",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "确乎不动",
+      "system": "支援",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 2,
+      "effect": "解除自己及友军全异常",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "确乎不动",
+      "system": "支援",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己士气+18",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "奇计九条",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己士气+18",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "奇计九条",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标止步，6天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "铜墙铁壁",
+      "system": "防御",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己防御+50%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "铜墙铁壁",
+      "system": "防御",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标攻军-50%，7天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "叛转必杀",
+      "system": "压制",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己机动+10%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "叛转必杀",
+      "system": "压制",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己攻军+25%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "皎月弓",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": 10,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "皎月弓",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己防御+25%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "威灵三尖",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "威灵三尖",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标攻军-25%，7天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "机关利器",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标全能力-25%，7天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "机关利器",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标士气-10",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "乱射乱击",
+      "system": "防御",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标攻城-25%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "乱射乱击",
+      "system": "防御",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标破城-25%，7天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "玄鸟双簧",
+      "system": "计略",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标挑衅，5天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "玄鸟双簧",
+      "system": "计略",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标士气-15",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "五火之变",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "点火，9天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "五火之变",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标防御-50%，7天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "图南之翼",
+      "system": "压制",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己伤兵恢复62.4%",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "图南之翼",
+      "system": "压制",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标攻城-25%，7天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "震天动地",
+      "system": "压制",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "震天动地",
+      "system": "压制",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标机动-25%，7天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "功狗逆击",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "功狗逆击",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己士气+18",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "忠烈之鬼",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标止步，6天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "忠烈之鬼",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标攻城-25%，7天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "生杀自在",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标全能力-50%，7天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "生杀自在",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己士气+18",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "变幻狙击",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 15,
+      "radius": null,
+      "effect": "单体伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "变幻狙击",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己机动+10%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "中黄太乙",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标全能力-25%，7天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "中黄太乙",
+      "system": "计略",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标士气-5",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "万法归一",
+      "system": "支援",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 2,
+      "effect": "解除自己及友军全异常",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "万法归一",
+      "system": "支援",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己伤兵恢复62.4%",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "混水摸鱼",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标混乱，5天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "混水摸鱼",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标止步，4天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "十面埋伏",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己及友军防御+25%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "十面埋伏",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "敌军及周围士气-10",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "规略明练",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 2,
+      "effect": "解除自己及友军全异常",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "规略明练",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己士气+18",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "破竹之势",
+      "system": "压制",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己攻军+50%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "破竹之势",
+      "system": "压制",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己及友军机动+10%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "才气焕发",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标挑衅，2天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "才气焕发",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己及友军士气+18",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "万马奔腾",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": 10,
+      "radius": 1,
+      "effect": "范围伤害",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "万马奔腾",
+      "system": "攻击",
+      "attribute": "武",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己机动+10%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "纬武经文",
+      "system": "支援",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己及友军士气+15",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "纬武经文",
+      "system": "支援",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己攻军+25%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "天地通察",
+      "system": "支援",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己及友军士气+15",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "天地通察",
+      "system": "支援",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己防御+25%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "不战屈敌",
+      "system": "支援",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己士气+18",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "不战屈敌",
+      "system": "支援",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标士气-15",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "天衣无缝",
+      "system": "支援",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "自己及友军伤兵恢复31.2%",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "天衣无缝",
+      "system": "支援",
+      "attribute": "智",
+      "point": "O",
+      "damageFactor": null,
+      "radius": 1,
+      "effect": "敌军及周围士气-10",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "八俊之誉",
+      "system": "压制",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己伤兵恢复62.4%",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "八俊之誉",
+      "system": "压制",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己防御+25%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "以逸持劳",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "自己全能力+50%，10天",
+      "cooldown": 18,
+      "notes": null
+    },
+    {
+      "name": "以逸持劳",
+      "system": "计略",
+      "attribute": "智",
+      "point": "-",
+      "damageFactor": null,
+      "radius": null,
+      "effect": "目标士气-15",
+      "cooldown": 18,
+      "notes": null
+    }
+  ],
+  "policies": [
+    {
+      "category": "战斗",
+      "name": "强化鱼鳞",
+      "description": "鱼鳞阵效果＋",
+      "upgradeType": "阵形(%)",
+      "levels": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "notes": "1. 设置完政策后，下一回合才会生效。"
+    },
+    {
+      "category": "战斗",
+      "name": "强化锋矢",
+      "description": "锋矢阵效果＋",
+      "upgradeType": "阵形(%)",
+      "levels": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "notes": "2. 「扩张城墙」的耐久提高效果对「改革工法」无效，「改革工法」对于耐久相关的效果，仅看小城时的城防值（2000）。"
+    },
+    {
+      "category": "战斗",
+      "name": "强化雁行",
+      "description": "雁行阵效果＋",
+      "upgradeType": "阵形(%)",
+      "levels": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "notes": "3. 关于Lv与成本的关系：只要不是「全政策效果发挥」，就是Lv=cost。而「全政策效果发挥」的，为Lv+5=成本值。"
+    },
+    {
+      "category": "战斗",
+      "name": "强化方圆",
+      "description": "方圆阵效果＋",
+      "upgradeType": "阵形(%)",
+      "levels": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "notes": "4. 军师的成本为0。"
+    },
+    {
+      "category": "战斗",
+      "name": "强化鹤翼",
+      "description": "鹤翼阵效果＋",
+      "upgradeType": "阵形(%)",
+      "levels": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "notes": "5. 该武将主义若跟君主相同，则成本可-3。"
+    },
+    {
+      "category": "战斗",
+      "name": "强化长蛇",
+      "description": "长蛇阵效果＋",
+      "upgradeType": "阵形(%)",
+      "levels": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "notes": null
+    },
+    {
+      "category": "战斗",
+      "name": "强化锥行",
+      "description": "锥行阵效果＋",
+      "upgradeType": "阵形(%)",
+      "levels": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "notes": null
+    },
+    {
+      "category": "战斗",
+      "name": "强化兵器",
+      "description": "井阑、冲车、投石效果＋",
+      "upgradeType": "阵形(%)",
+      "levels": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "notes": null
+    },
+    {
+      "category": "战斗",
+      "name": "强化三军",
+      "description": "战斗全政策效果发挥",
+      "upgradeType": "阵形(%)",
+      "levels": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "notes": null
+    },
+    {
+      "category": "支援",
+      "name": "改革军制",
+      "description": "部队&都市士气上限＋",
+      "upgradeType": "直接加点",
+      "levels": [
+        1,
+        3,
+        5,
+        7,
+        10,
+        14,
+        18,
+        22,
+        25,
+        30
+      ],
+      "notes": null
+    },
+    {
+      "category": "支援",
+      "name": "改革兵站",
+      "description": "部队军粮消费量－",
+      "upgradeType": "减成(%)",
+      "levels": [
+        2,
+        4,
+        6,
+        8,
+        11,
+        14,
+        17,
+        20,
+        23,
+        26
+      ],
+      "notes": null
+    },
+    {
+      "category": "支援",
+      "name": "开发搬运",
+      "description": "输送队的机动、吞吐量＋",
+      "upgradeType": "加成(%)",
+      "levels": [
+        2,
+        4,
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        39,
+        44
+      ],
+      "notes": null
+    },
+    {
+      "category": "支援",
+      "name": "开发设施",
+      "description": "根据Lv解锁设施：",
+      "upgradeType": "见说明",
+      "levels": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ],
+      "notes": null
+    },
+    {
+      "category": "支援",
+      "name": "改革工法",
+      "description": "都市耐久回复量＋",
+      "upgradeType": "加成(%)",
+      "levels": [
+        3,
+        5,
+        7,
+        10,
+        15,
+        20,
+        25,
+        30,
+        40,
+        50
+      ],
+      "notes": null
+    },
+    {
+      "category": "支援",
+      "name": "文事武备",
+      "description": "发挥支持系全政策效果",
+      "upgradeType": "综合",
+      "levels": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ],
+      "notes": null
+    },
+    {
+      "category": "谋略",
+      "name": "研究火计",
+      "description": "火计效果＋",
+      "upgradeType": "见说明",
+      "levels": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ],
+      "notes": null
+    },
+    {
+      "category": "谋略",
+      "name": "研究地势",
+      "description": "落穴、投石台、箭楼伤害＋",
+      "upgradeType": "加成(%)",
+      "levels": [
+        3,
+        5,
+        7,
+        10,
+        15,
+        20,
+        25,
+        30,
+        40,
+        50
+      ],
+      "notes": null
+    },
+    {
+      "category": "谋略",
+      "name": "研究地势",
+      "description": "根据Lv解锁设施：",
+      "upgradeType": "见说明",
+      "levels": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ],
+      "notes": null
+    },
+    {
+      "category": null,
+      "name": "(PK)",
+      "description": "Lv2铁索",
+      "upgradeType": null,
+      "levels": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "notes": null
+    },
+    {
+      "category": "谋略",
+      "name": "研究墨守",
+      "description": "都市所造成的反击伤害＋",
+      "upgradeType": "加成(%)",
+      "levels": [
+        3,
+        5,
+        7,
+        10,
+        15,
+        20,
+        25,
+        30,
+        40,
+        50
+      ],
+      "notes": null
+    },
+    {
+      "category": "谋略",
+      "name": "侵略荒废",
+      "description": "影响经过的敌势力土地开发＋",
+      "upgradeType": "加成(%)",
+      "levels": [
+        3,
+        5,
+        7,
+        10,
+        15,
+        20,
+        25,
+        30,
+        40,
+        50
+      ],
+      "notes": null
+    },
+    {
+      "category": "谋略",
+      "name": "纵横术",
+      "description": "外交所需金粮－",
+      "upgradeType": "减成(%)",
+      "levels": [
+        3,
+        5,
+        7,
+        10,
+        15,
+        20,
+        25,
+        30,
+        40,
+        50
+      ],
+      "notes": null
+    },
+    {
+      "category": "谋略",
+      "name": "上兵伐谋",
+      "description": "谋略全政策效果发挥",
+      "upgradeType": "综合",
+      "levels": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ],
+      "notes": null
+    },
+    {
+      "category": "内政",
+      "name": "整备户籍",
+      "description": "已任命募兵担当官的都市士兵数＋",
+      "upgradeType": "加成(%)",
+      "levels": [
+        10,
+        13,
+        15,
+        17,
+        20,
+        24,
+        28,
+        32,
+        35,
+        40
+      ],
+      "notes": null
+    },
+    {
+      "category": "内政",
+      "name": "振兴区域",
+      "description": "已任命地区担当官的地区开发度＋",
+      "upgradeType": "加成(%)",
+      "levels": [
+        10,
+        13,
+        15,
+        17,
+        20,
+        24,
+        28,
+        32,
+        35,
+        40
+      ],
+      "notes": null
+    },
+    {
+      "category": "内政",
+      "name": "巡回区域",
+      "description": "已任命地区担当官的地区治安＋",
+      "upgradeType": "加成(%)",
+      "levels": [
+        10,
+        13,
+        15,
+        17,
+        20,
+        24,
+        28,
+        32,
+        35,
+        40
+      ],
+      "notes": null
+    },
+    {
+      "category": "内政",
+      "name": "三令五申",
+      "description": "已任命训练担当官的都市士气＋",
+      "upgradeType": "加成(%)",
+      "levels": [
+        10,
+        13,
+        15,
+        17,
+        20,
+        24,
+        28,
+        32,
+        35,
+        40
+      ],
+      "notes": null
+    },
+    {
+      "category": "内政",
+      "name": "扩张城墙",
+      "description": "都市耐久上限＋",
+      "upgradeType": "直接加点",
+      "levels": [
+        100,
+        150,
+        200,
+        250,
+        300,
+        400,
+        500,
+        650,
+        800,
+        1000
+      ],
+      "notes": null
+    },
+    {
+      "category": "内政",
+      "name": "经世济民",
+      "description": "内政全政策效果发挥",
+      "upgradeType": "综合",
+      "levels": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ],
+      "notes": null
+    },
+    {
+      "category": "人事",
+      "name": "贯彻政令",
+      "description": "命令书数量＋",
+      "upgradeType": "直接加点",
+      "levels": [
+        1,
+        3,
+        5,
+        7,
+        10,
+        14,
+        18,
+        22,
+        25,
+        30
+      ],
+      "notes": null
+    },
+    {
+      "category": "人事",
+      "name": "改善岁出",
+      "description": "地区、训练、募兵担任官的费用－",
+      "upgradeType": "减成(%)",
+      "levels": [
+        1,
+        3,
+        5,
+        7,
+        10,
+        14,
+        18,
+        22,
+        25,
+        30
+      ],
+      "notes": null
+    },
+    {
+      "category": "人事",
+      "name": "培育水军",
+      "description": "根据Lv解锁船舰：",
+      "upgradeType": "见说明",
+      "levels": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ],
+      "notes": null
+    },
+    {
+      "category": "人事",
+      "name": "太学",
+      "description": "麾下武将经验获得量＋",
+      "upgradeType": "加成(%)",
+      "levels": [
+        3,
+        5,
+        7,
+        10,
+        15,
+        20,
+        25,
+        30,
+        40,
+        50
+      ],
+      "notes": null
+    },
+    {
+      "category": "人事",
+      "name": "本草学",
+      "description": "伤病武将的回复概率＋",
+      "upgradeType": "加成(%)",
+      "levels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "notes": null
+    },
+    {
+      "category": "人事",
+      "name": "先从隗始",
+      "description": "人事全政策效果发挥",
+      "upgradeType": "综合",
+      "levels": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ],
+      "notes": null
+    }
+  ],
+  "doctrines": {
+    "types": [
+      {
+        "name": "王道",
+        "specialty": "万能",
+        "slots": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "name": "霸道",
+        "specialty": "支援",
+        "slots": [
+          5,
+          7,
+          2,
+          3,
+          3
+        ]
+      },
+      {
+        "name": "我道",
+        "specialty": "战斗",
+        "slots": [
+          7,
+          3,
+          3,
+          2,
+          5
+        ]
+      },
+      {
+        "name": "割据",
+        "specialty": "人事",
+        "slots": [
+          3,
+          2,
+          3,
+          5,
+          7
+        ]
+      },
+      {
+        "name": "名利",
+        "specialty": "谋略",
+        "slots": [
+          3,
+          5,
+          7,
+          3,
+          2
+        ]
+      },
+      {
+        "name": "礼教",
+        "specialty": "内政",
+        "slots": [
+          2,
+          3,
+          5,
+          7,
+          3
+        ]
+      }
+    ],
+    "levels": [
+      {
+        "level": 1,
+        "totalCost": 30,
+        "officeCount": 10,
+        "requiredPoints": 6000
+      },
+      {
+        "level": 2,
+        "totalCost": 35,
+        "officeCount": 11,
+        "requiredPoints": 6000
+      },
+      {
+        "level": 3,
+        "totalCost": 40,
+        "officeCount": 12,
+        "requiredPoints": 8000
+      },
+      {
+        "level": 4,
+        "totalCost": 45,
+        "officeCount": 13,
+        "requiredPoints": 10000
+      },
+      {
+        "level": 5,
+        "totalCost": 50,
+        "officeCount": 14,
+        "requiredPoints": 15000
+      },
+      {
+        "level": 6,
+        "totalCost": 55,
+        "officeCount": 15,
+        "requiredPoints": 20000
+      },
+      {
+        "level": 7,
+        "totalCost": 60,
+        "officeCount": 16,
+        "requiredPoints": 25000
+      },
+      {
+        "level": 8,
+        "totalCost": 65,
+        "officeCount": 17,
+        "requiredPoints": 30000
+      },
+      {
+        "level": 9,
+        "totalCost": 70,
+        "officeCount": 18,
+        "requiredPoints": 80000
+      },
+      {
+        "level": 10,
+        "totalCost": 80,
+        "officeCount": 20,
+        "requiredPoints": "-"
+      }
+    ],
+    "experienceNotes": [
+      "攻下都市+4000。",
+      "地域初次任免担任官正式进驻后+50。 （解任后重新任免无效）",
+      "击破武将后，（打掉的兵力-1）/200，舍小数点。敌方兵力不到200的话没有经验，兵力刚好削掉200时击破的话不用先-1，也就是说打败200兵的话经验是1，但400的话也是1，要401才会是2。",
+      "裁夺→事件，称霸XXX地方，称霸州+1000，称霸地方+2000。需手动触发"
+    ]
+  },
+  "trade": [
+    {
+      "country": "天竺Lv1",
+      "reward": "摩奴法论",
+      "effect": "名品。政治+10、寿命+10",
+      "notes": "2. 粮食和士兵尽量多一点，才不会中途粮食耗尽，或减低遇到危险的机率"
+    },
+    {
+      "country": "天竺Lv2",
+      "reward": "实利论",
+      "effect": "地区开发值+30%（大约）",
+      "notes": "3. 1个特使可以友好度+20"
+    },
+    {
+      "country": "天竺Lv3",
+      "reward": "迦楼罗阵术",
+      "effect": "鹤翼机动+50%、攻城+30%、破城+50%",
+      "notes": "4. 向导可以使该武将-10所需天数，但如果是复数武将一起出去，则以天数最多的武将为准，所以若希望武将多又天数短，每一个武将都需要有响导个性"
+    },
+    {
+      "country": "天竺Lv4",
+      "reward": "战象突击之书",
+      "effect": "限有「冲车」战法的武将可学",
+      "notes": "5. 有向导的武将，还可提高机率在路上风和日丽的情况，再度减少出使时间"
+    },
+    {
+      "country": "贵霜Lv1",
+      "reward": "佛典",
+      "effect": "名品。智力+10、寿命+10",
+      "notes": "6. 友好度至少要达950，才能获得该国全部技术"
+    },
+    {
+      "country": "贵霜Lv2",
+      "reward": "阿弥陀佛",
+      "effect": "延长战法效果「赋予异常状态」的效果时间",
+      "notes": "7. 外国技术中，Lv1给名品。Lv2与3给技能（拿到后直接生效）。Lv４给5本战法书，只有Lv４的东西可无限拿"
+    },
+    {
+      "country": "霜贵Lv3",
+      "reward": "转轮王输送术",
+      "effect": "运送阵形于山道、低山、中山、高山的栘动距离+20%",
+      "notes": "8. 友好度每季都会掉"
+    },
+    {
+      "country": "霜贵Lv4",
+      "reward": "阿修罗阵之书",
+      "effect": "全武将可学，依存武力",
+      "notes": null
+    },
+    {
+      "country": "安息Lv1",
+      "reward": "阿拉什弓",
+      "effect": "名品。武力+10、确实撤退",
+      "notes": null
+    },
+    {
+      "country": "安息Lv2",
+      "reward": "铁甲骑兵",
+      "effect": "具伤害效果的战法威力提升",
+      "notes": null
+    },
+    {
+      "country": "安息Lv3",
+      "reward": "波斯骑兵术",
+      "effect": "锥行防御*5",
+      "notes": null
+    },
+    {
+      "country": "安息Lv4",
+      "reward": "安息射法之书",
+      "effect": "全武将可学，依存智力",
+      "notes": null
+    },
+    {
+      "country": "大秦Lv1",
+      "reward": "战术论",
+      "effect": "名品。统率+10、确实撤退",
+      "notes": null
+    },
+    {
+      "country": "大秦Lv2",
+      "reward": "古罗马军团",
+      "effect": "发动战法的间隔-30%（大约）",
+      "notes": null
+    },
+    {
+      "country": "大秦Lv3",
+      "reward": "弹射术",
+      "effect": "投石射程+1",
+      "notes": null
+    },
+    {
+      "country": "大秦Lv4",
+      "reward": "龟甲队列之书",
+      "effect": "全武将可学，依存智力",
+      "notes": null
+    }
+  ],
+  "items": [
+    {
+      "name": "赤兔马",
+      "category": "名马",
+      "effect": "确实撤退",
+      "value": 30,
+      "notes": "1. 一共124个名品，但奇书与地图被设为找不到，就算改出来也没有效果"
+    },
+    {
+      "name": "的卢",
+      "category": "名马",
+      "effect": "确实撤退",
+      "value": 15,
+      "notes": "2. 本作不在武将身上的名品仅能藉由探索找到，无法藉由与商人交易获得"
+    },
+    {
+      "name": "爪黄飞电",
+      "category": "名马",
+      "effect": "确实撤退",
+      "value": 10,
+      "notes": "3. 玉玺与铜雀不可转让"
+    },
+    {
+      "name": "绝影",
+      "category": "名马",
+      "effect": "确实撤退",
+      "value": 10,
+      "notes": "4. 价值=可上升忠诚度"
+    },
+    {
+      "name": "白龙",
+      "category": "名马",
+      "effect": "确实撤退",
+      "value": 5,
+      "notes": "5. 若某人持有不可转让的名品，但打仗时被俘虏了，那么名品会变成把他俘虏的人持有"
+    },
+    {
+      "name": "大宛马",
+      "category": "名马",
+      "effect": "确实撤退",
+      "value": 5,
+      "notes": "   6. 若持有名品的人死亡，名品会被转到关系人身上（夫妻、义兄弟、子女等），若关系人都死亡（或未登场），则转到君主，君主死亡换后继者，若国家因无后继者而灭亡，则随机分散到原势力的各个区域，并且变成未发现状态。此时要确认名品所在地只能藉由van修改器来调查（详见名品修改教学）"
+    },
+    {
+      "name": "果下马",
+      "category": "名马",
+      "effect": "确实撤退",
+      "value": 5,
+      "notes": "7. 若该名品于该剧本初期无人持有，则可发现地点都一样，下面有列出各剧本各区域可以找到的名品（或持有人），其中标「洛阳」就是指占领洛阳后就可以找到的意思，若是标「洛阳(野王)」则表示你要占领洛阳都市圈中的「野王」才能找到，不过不用先占领洛阳，只是说野王的预设都市圈是洛阳，你如果是在晋阳然后去占领野王，也是可以找到的，府有占领即可，不需要涂满。"
+    },
+    {
+      "name": "白马",
+      "category": "名马",
+      "effect": "确实撤退",
+      "value": 5,
+      "notes": "8. 有些名品只能等「持有人」登场后才会出现。比如「典论」在黄巾之乱时就被设定为曹丕持有，必需等到曹丕登场才会一起出现。"
+    },
+    {
+      "name": "凉州马",
+      "category": "名马",
+      "effect": "确实撤退",
+      "value": 5,
+      "notes": "9. 「玉玺」非常难找出来，比什么斩蛇剑、干将莫邪还难，如果该剧本无人持有基本上可以放弃，虽然军师会一直跟你说洛阳有逸品。可能还有其它隐藏设定影响能够挖到玉玺出现的机率。"
+    },
+    {
+      "name": "四轮车",
+      "category": "名马",
+      "effect": "确实撤退",
+      "value": 5,
+      "notes": "10. 本作军师智力得100以上，建言才有价值，想找到名品需先注意此点，然后如果军师说找得到，而且在选择探索的武将时，「推荐军师」字段打圈的话，才有可能找到，"
+    },
+    {
+      "name": "斩蛇剑",
+      "category": "剑",
+      "effect": "武力+10",
+      "value": 30,
+      "notes": "11. 在有人持有玉玺的剧本中若想拿到玉玺，必需于野战亲自俘虏该君主，或者让该君主于守城战中被抓才行（打到势力灭亡最能保证获得）。若该君主被其他手下俘虏，玉玺会变成他的又不能没收，这设定很奇怪，所以需要注意一下。"
+    },
+    {
+      "name": "七星宝刀",
+      "category": "剑",
+      "effect": "武力+7",
+      "value": 25,
+      "notes": null
+    },
+    {
+      "name": "倚天剑",
+      "category": "剑",
+      "effect": "武力+5",
+      "value": 20,
+      "notes": null
+    },
+    {
+      "name": "青釭剑",
+      "category": "剑",
+      "effect": "武力+5",
+      "value": 20,
+      "notes": null
+    },
+    {
+      "name": "雌雄一对剑",
+      "category": "剑",
+      "effect": "武力+3",
+      "value": 15,
+      "notes": null
+    },
+    {
+      "name": "干将",
+      "category": "剑",
+      "effect": "武力+3",
+      "value": 15,
+      "notes": null
+    },
+    {
+      "name": "莫耶",
+      "category": "剑",
+      "effect": "武力+3",
+      "value": 15,
+      "notes": null
+    },
+    {
+      "name": "古锭刀",
+      "category": "刀",
+      "effect": "武力+3",
+      "value": 15,
+      "notes": null
+    },
+    {
+      "name": "神刀",
+      "category": "刀",
+      "effect": "武力+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "百辟刀",
+      "category": "刀",
+      "effect": "武力+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "吴钩",
+      "category": "刀",
+      "effect": "武力+1",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "锯齿刀",
+      "category": "刀",
+      "effect": "武力+1",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "环首刀",
+      "category": "刀",
+      "effect": "武力+1",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "青龙偃月刀",
+      "category": "偃月刀",
+      "effect": "武力+5",
+      "value": 20,
+      "notes": null
+    },
+    {
+      "name": "三尖刀",
+      "category": "长柄刀",
+      "effect": "武力+3",
+      "value": 15,
+      "notes": null
+    },
+    {
+      "name": "凤嘴刀",
+      "category": "长柄刀",
+      "effect": "武力+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "眉尖刀",
+      "category": "长柄刀",
+      "effect": "武力+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "大杆刀",
+      "category": "长柄刀",
+      "effect": "武力+1",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "大刀",
+      "category": "长柄刀",
+      "effect": "武力+1",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "蛇矛",
+      "category": "蛇矛",
+      "effect": "武力+5",
+      "value": 20,
+      "notes": null
+    },
+    {
+      "name": "铁脊蛇矛",
+      "category": "蛇矛",
+      "effect": "武力+3",
+      "value": 15,
+      "notes": null
+    },
+    {
+      "name": "方天画戟",
+      "category": "方天戟",
+      "effect": "武力+1",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "双铁戟",
+      "category": "戟",
+      "effect": "武力+1",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "金马槊",
+      "category": "戟",
+      "effect": "武力+1",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "枣木槊",
+      "category": "戟",
+      "effect": "武力+8",
+      "value": 25,
+      "notes": null
+    },
+    {
+      "name": "三丈矛",
+      "category": "戟",
+      "effect": "武力+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "蚩尤斧",
+      "category": "斧",
+      "effect": "武力+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "大斧",
+      "category": "斧",
+      "effect": "武力+5",
+      "value": 20,
+      "notes": null
+    },
+    {
+      "name": "铁鞭",
+      "category": "鞭",
+      "effect": "武力+3",
+      "value": 15,
+      "notes": null
+    },
+    {
+      "name": "铁锁",
+      "category": "打击",
+      "effect": "武力+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "铁蒺藜骨朵",
+      "category": "打击",
+      "effect": "武力+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "蒺藜棒",
+      "category": "打击",
+      "effect": "武力+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "流星锤",
+      "category": "打击",
+      "effect": "武力+1",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "铁瓜锤",
+      "category": "打击",
+      "effect": "武力+1",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "铁锤",
+      "category": "打击",
+      "effect": "武力+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "铜锤",
+      "category": "打击",
+      "effect": "武力+1",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "飞锤",
+      "category": "打击",
+      "effect": "武力+1",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "飞刀",
+      "category": "暗器",
+      "effect": "武力+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "短戟",
+      "category": "暗器",
+      "effect": "武力+1",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "手戟",
+      "category": "暗器",
+      "effect": "武力+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "梅花袖箭",
+      "category": "暗器",
+      "effect": "武力+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "袖箭",
+      "category": "暗器",
+      "effect": "武力+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "养由基弓",
+      "category": "弓",
+      "effect": "武力+5",
+      "value": 20,
+      "notes": null
+    },
+    {
+      "name": "李广弓",
+      "category": "弓",
+      "effect": "武力+3",
+      "value": 15,
+      "notes": null
+    },
+    {
+      "name": "宝雕弓",
+      "category": "弓",
+      "effect": "武力+1",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "东胡飞弓",
+      "category": "弓",
+      "effect": "武力+1",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "貊弓",
+      "category": "弓",
+      "effect": "武力+1",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "檀弓",
+      "category": "弓",
+      "effect": "武力+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "孙子兵法书",
+      "category": "兵书",
+      "effect": "统率+10",
+      "value": 30,
+      "notes": null
+    },
+    {
+      "name": "六韬",
+      "category": "兵书",
+      "effect": "统率+7",
+      "value": 25,
+      "notes": null
+    },
+    {
+      "name": "三略",
+      "category": "兵书",
+      "effect": "统率+7",
+      "value": 25,
+      "notes": null
+    },
+    {
+      "name": "司马法",
+      "category": "兵书",
+      "effect": "统率+5",
+      "value": 20,
+      "notes": null
+    },
+    {
+      "name": "吴子",
+      "category": "兵书",
+      "effect": "统率+5",
+      "value": 20,
+      "notes": null
+    },
+    {
+      "name": "孙膑兵法",
+      "category": "兵书",
+      "effect": "统率+3",
+      "value": 15,
+      "notes": null
+    },
+    {
+      "name": "尉缭子",
+      "category": "兵书",
+      "effect": "统率+3",
+      "value": 15,
+      "notes": null
+    },
+    {
+      "name": "墨子",
+      "category": "兵书",
+      "effect": "统率+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "魏公子兵法",
+      "category": "兵书",
+      "effect": "统率+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "孟德新书",
+      "category": "兵书",
+      "effect": "统率+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "兵法二十四篇",
+      "category": "兵书",
+      "effect": "统率+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "韩非子",
+      "category": "政书",
+      "effect": "政治+10",
+      "value": 30,
+      "notes": null
+    },
+    {
+      "name": "管子",
+      "category": "政书",
+      "effect": "政治+7",
+      "value": 25,
+      "notes": null
+    },
+    {
+      "name": "商君书",
+      "category": "政书",
+      "effect": "政治+7",
+      "value": 25,
+      "notes": null
+    },
+    {
+      "name": "晏子春秋",
+      "category": "政书",
+      "effect": "政治+5",
+      "value": 20,
+      "notes": null
+    },
+    {
+      "name": "周书阴符",
+      "category": "政书",
+      "effect": "政治+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "四民月令",
+      "category": "政书",
+      "effect": "政治+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "盐铁论",
+      "category": "政书",
+      "effect": "政治+1",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "春秋左氏传",
+      "category": "史书",
+      "effect": "政治+5",
+      "value": 20,
+      "notes": null
+    },
+    {
+      "name": "史记",
+      "category": "史书",
+      "effect": "政治+5",
+      "value": 20,
+      "notes": null
+    },
+    {
+      "name": "汉书",
+      "category": "史书",
+      "effect": "政治+3",
+      "value": 15,
+      "notes": null
+    },
+    {
+      "name": "战国策",
+      "category": "史书",
+      "effect": "政治+3",
+      "value": 15,
+      "notes": null
+    },
+    {
+      "name": "吕氏春秋",
+      "category": "史书",
+      "effect": "政治+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "吴越春秋",
+      "category": "史书",
+      "effect": "政治+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "列女传",
+      "category": "史书",
+      "effect": "政治+1",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "淮南子",
+      "category": "史书",
+      "effect": "政治+1",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "老子",
+      "category": "经书",
+      "effect": "智力+10",
+      "value": 30,
+      "notes": null
+    },
+    {
+      "name": "庄子",
+      "category": "经书",
+      "effect": "智力+5",
+      "value": 20,
+      "notes": null
+    },
+    {
+      "name": "论语",
+      "category": "经书",
+      "effect": "智力+5",
+      "value": 20,
+      "notes": null
+    },
+    {
+      "name": "诗经",
+      "category": "经书",
+      "effect": "智力+5",
+      "value": 20,
+      "notes": null
+    },
+    {
+      "name": "书经",
+      "category": "经书",
+      "effect": "智力+3",
+      "value": 15,
+      "notes": null
+    },
+    {
+      "name": "易经",
+      "category": "经书",
+      "effect": "智力+3",
+      "value": 15,
+      "notes": null
+    },
+    {
+      "name": "礼记",
+      "category": "经书",
+      "effect": "智力+3",
+      "value": 15,
+      "notes": null
+    },
+    {
+      "name": "论语集解",
+      "category": "论文",
+      "effect": "智力+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "典论",
+      "category": "论文",
+      "effect": "智力+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "博奕论",
+      "category": "论文",
+      "effect": "智力+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "时要论",
+      "category": "论文",
+      "effect": "智力+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "治论",
+      "category": "论文",
+      "effect": "智力+2",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "辩道论",
+      "category": "论文",
+      "effect": "智力+1",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "干象历注",
+      "category": "论文",
+      "effect": "智力+1",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "孝经传",
+      "category": "论文",
+      "effect": "智力+1",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "仇国论",
+      "category": "论文",
+      "effect": "智力+1",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "青囊书",
+      "category": "医书",
+      "effect": "寿命+10",
+      "value": 30,
+      "notes": null
+    },
+    {
+      "name": "太平清领道",
+      "category": "医书",
+      "effect": "寿命+10",
+      "value": 30,
+      "notes": null
+    },
+    {
+      "name": "伤寒杂病论",
+      "category": "医书",
+      "effect": "寿命+10",
+      "value": 30,
+      "notes": null
+    },
+    {
+      "name": "遁甲天书",
+      "category": "奇书",
+      "effect": "无效",
+      "value": 30,
+      "notes": null
+    },
+    {
+      "name": "太平要术书",
+      "category": "奇书",
+      "effect": "无效",
+      "value": 30,
+      "notes": null
+    },
+    {
+      "name": "山海经",
+      "category": "奇书",
+      "effect": "无效",
+      "value": 25,
+      "notes": null
+    },
+    {
+      "name": "西蜀地形图",
+      "category": "地图",
+      "effect": "无效",
+      "value": 20,
+      "notes": null
+    },
+    {
+      "name": "平蛮指掌图",
+      "category": "地图",
+      "effect": "无效",
+      "value": 20,
+      "notes": null
+    },
+    {
+      "name": "大克鼎",
+      "category": "宝物",
+      "effect": "-",
+      "value": 15,
+      "notes": null
+    },
+    {
+      "name": "毛公鼎",
+      "category": "宝物",
+      "effect": "-",
+      "value": 15,
+      "notes": null
+    },
+    {
+      "name": "大盂鼎",
+      "category": "宝物",
+      "effect": "-",
+      "value": 15,
+      "notes": null
+    },
+    {
+      "name": "饕餮纹鼎",
+      "category": "宝物",
+      "effect": "-",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "涂漆鼎",
+      "category": "宝物",
+      "effect": "-",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "鎏金博山炉",
+      "category": "宝物",
+      "effect": "-",
+      "value": 20,
+      "notes": null
+    },
+    {
+      "name": "加彩博山炉",
+      "category": "宝物",
+      "effect": "-",
+      "value": 10,
+      "notes": null
+    },
+    {
+      "name": "青铜博山炉",
+      "category": "宝物",
+      "effect": "-",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "白羽扇",
+      "category": "宝物",
+      "effect": "-",
+      "value": 20,
+      "notes": null
+    },
+    {
+      "name": "羽扇",
+      "category": "宝物",
+      "effect": "-",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "神兽砚",
+      "category": "宝物",
+      "effect": "-",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "长信宫灯",
+      "category": "宝物",
+      "effect": "-",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "牛灯",
+      "category": "宝物",
+      "effect": "-",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "青釉谷仓罐",
+      "category": "宝物",
+      "effect": "-",
+      "value": 5,
+      "notes": null
+    },
+    {
+      "name": "玉玺",
+      "category": "玉玺",
+      "effect": "魅力直接100",
+      "value": 50,
+      "notes": null
+    },
+    {
+      "name": "铜雀",
+      "category": "铜雀",
+      "effect": "-",
+      "value": 40,
+      "notes": null
+    },
+    {
+      "name": "萨州三国志",
+      "category": "宝物",
+      "effect": "寿命+10",
+      "value": 20,
+      "notes": null
+    },
+    {
+      "name": "摩奴法论",
+      "category": "政书",
+      "effect": "政治+10",
+      "value": 30,
+      "notes": null
+    },
+    {
+      "name": "(PK)",
+      "category": null,
+      "effect": "寿命+10",
+      "value": null,
+      "notes": null
+    },
+    {
+      "name": "佛典",
+      "category": "论文",
+      "effect": "智力+10",
+      "value": 30,
+      "notes": null
+    },
+    {
+      "name": "(PK)",
+      "category": null,
+      "effect": "寿命+10",
+      "value": null,
+      "notes": null
+    },
+    {
+      "name": "阿拉什弓",
+      "category": "弓",
+      "effect": "武力+10",
+      "value": 30,
+      "notes": null
+    },
+    {
+      "name": "(PK)",
+      "category": null,
+      "effect": "确实撤退",
+      "value": null,
+      "notes": null
+    },
+    {
+      "name": "战术论",
+      "category": "兵书",
+      "effect": "统率+10",
+      "value": 30,
+      "notes": null
+    },
+    {
+      "name": "(PK)",
+      "category": null,
+      "effect": "确实撤退",
+      "value": null,
+      "notes": null
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import { createMemoryRagOutboxJob, createMemoryRagRemovalJob, isMemoryRagJobReady, markMemoryRagDelivered, scheduleMemoryRagRetry } from './memoryRagOutbox.ts';
+import { createMemoryRecord } from './memoryEngine.ts';
+
+const committed = createMemoryRecord({ id: 'save-a#memory-4', saveId: 'save-a', turn: 4, playerInput: '巡察粮仓', narrative: '洛阳粮仓已整顿。', createdAt: 1, sourceRevision: 4, sourceFactId: 'save-a#fact-4' });
+const job = createMemoryRagOutboxJob(committed, 100);
+assert.ok(job);
+assert.equal(job.key, 'memory-rag-outbox:save-a:4');
+assert.equal(isMemoryRagJobReady(job, 100), true);
+const retry = scheduleMemoryRagRetry(job, new Error('gateway offline'), 100);
+assert.equal(retry.attempts, 1);
+assert.equal(retry.nextAttemptAt, 5_100);
+assert.equal(isMemoryRagJobReady(retry, 5_099), false);
+assert.equal(markMemoryRagDelivered(retry, 5_100).status, 'delivered');
+const removal = createMemoryRagRemovalJob('save-a', committed.id, 100);
+assert.ok(removal);
+assert.equal(removal.key, 'memory-rag-removal:save-a:save-a#memory-4');
+assert.equal(removal.operation, 'delete-document');
+const draft = createMemoryRecord({ id: 'draft', saveId: 'save-a', turn: 5, playerInput: '未提交', narrative: '草稿' });
+assert.equal(createMemoryRagOutboxJob(draft), undefined);
+console.log('memoryRagOutbox: all pass');

@@ -1,0 +1,1758 @@
+{
+  "schemaVersion": 1,
+  "cardId": "edict-of-the-realm-media",
+  "provenance": {
+    "status": "pending-owner-review",
+    "note": "Hashes prove local bytes only; they do not prove copyright or redistribution rights."
+  },
+  "assets": [
+    {
+      "id": "asset-advisor-orb-kongming-0d98ba114d",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/advisor-orb-kongming.png"
+      },
+      "bytes": 1835391,
+      "sha256": "b08e790068269680ace4708098a5a1cb117faf8d83b059fd482ef00e30b21b2f",
+      "preload": "eager",
+      "lifetime": "card",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-bg-aedad21685",
+      "kind": "video",
+      "source": {
+        "type": "local",
+        "path": "public/bg.mp4"
+      },
+      "bytes": 5841164,
+      "sha256": "939205e7e5f199a5aa3677c027bdfdf4cb86c9d64db2cf783fdc77090e96130a",
+      "preload": "lazy",
+      "lifetime": "card",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-bgm-0c2962d22d",
+      "kind": "audio",
+      "source": {
+        "type": "local",
+        "path": "public/bgm.mp3"
+      },
+      "bytes": 6226151,
+      "sha256": "82cc27ad8f263bb6a57685399e9cd8333ee973b71fe917be00957d5df207935f",
+      "preload": "lazy",
+      "lifetime": "card",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-bu-lian-shi-portrait-9fdf3b6a54",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.bu-lian-shi/portrait.png"
+      },
+      "bytes": 2495208,
+      "sha256": "e9f1a70f35b29073de9337f34243f40967ccff662450c38d0354a772a4cb712d",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-cao-cao-portrait-fe9d7e32f3",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.cao-cao/portrait.png"
+      },
+      "bytes": 1730294,
+      "sha256": "3ff86fca57d295dc706d3845d576b1558900f0f1c459ffe7c215b529e5000d65",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-cao-chong-portrait-c9fed9e910",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.cao-chong/portrait.png"
+      },
+      "bytes": 1725232,
+      "sha256": "24705f1c813edfb4ec36dfbb9316883ab5d1c28dea9c1d91bacf415a0a74f20f",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-cao-xiu-portrait-2ed7a0671b",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.cao-xiu/portrait.png"
+      },
+      "bytes": 2378983,
+      "sha256": "a1d35894e6ea782fabf7d65424e40f52ea8d23231f292e801e03680047dccf23",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-cao-zhen-portrait-910abf77ca",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.cao-zhen/portrait.png"
+      },
+      "bytes": 1784582,
+      "sha256": "503da32ca0c082bc6c3314cce0d420ecf132d6533052821888ae5f8b09447951",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-chen-gong-portrait-88ef67e211",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.chen-gong/portrait.png"
+      },
+      "bytes": 2168532,
+      "sha256": "4d637a4fc2e5ec3ea1a78f2f502dbc180ce74e3d189a39569a801bb2c808ca64",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-cheng-pu-portrait-ca1d12ceee",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.cheng-pu/portrait.png"
+      },
+      "bytes": 1715601,
+      "sha256": "ea2436d4f10047a04e3a677de5c466a9fa9d19a4a0647ab36c30d7a565b42278",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-da-qiao-portrait-cfb067988e",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.da-qiao/portrait.png"
+      },
+      "bytes": 2490103,
+      "sha256": "173b7739a4f5ba94c19b86896bef6e5782730eaebfaaaf16eee4943b1c15211e",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-deng-ai-portrait-109dd20914",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.deng-ai/portrait.png"
+      },
+      "bytes": 1799707,
+      "sha256": "5debdcd28bfc675e68e7d58d3a8bbdc74e62b7e334f1a489a1cb3efa459421ce",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-diao-chan-portrait-2026502b9b",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.diao-chan/portrait.png"
+      },
+      "bytes": 2321554,
+      "sha256": "ce906811319dbe9b1637313ca95aaba4e875c38c3bd9a8c46ea3fd94eae0a74d",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-ding-yuan-avatar-c776d75b4d",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.ding-yuan/avatar.png"
+      },
+      "bytes": 425232,
+      "sha256": "4156ec6d51a29ae37b350de3db63ecc63c19792eed3a5287afde3805556c2951",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-ding-yuan-portrait-bc57d29185",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.ding-yuan/portrait.png"
+      },
+      "bytes": 1678168,
+      "sha256": "05978f19d2708b77ff1a5118f9bc6959d70975b236e9dec455dba819756cbc03",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-dong-zhuo-avatar-441c4a7875",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.dong-zhuo/avatar.png"
+      },
+      "bytes": 429050,
+      "sha256": "3cfbf66e7264fce306e43bb1c6b3d03d9fb52ba2f50dcb789e4c2de1593d8554",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-dong-zhuo-portrait-4667be786b",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.dong-zhuo/portrait.png"
+      },
+      "bytes": 1922050,
+      "sha256": "af685ec74170f62b47831f1d6b08c9333a4065929d027b331e6a2b0c01422f29",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-fa-zheng-portrait-9e2ce9c1ed",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.fa-zheng/portrait.png"
+      },
+      "bytes": 2676786,
+      "sha256": "99c943ac35182eb28213bd71a263fa9e399ee55171a8db10ef4daef221af687e",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-gan-ning-portrait-a99acd6d91",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.gan-ning/portrait.png"
+      },
+      "bytes": 2324514,
+      "sha256": "712fa8e514603828838c328f178f36981d0d4a5002b36c254b0ffd7f3a296f00",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-gongsun-yuan-portrait-f45dc8257f",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.gongsun-yuan/portrait.png"
+      },
+      "bytes": 1936291,
+      "sha256": "68d691cfe6144974d3bac88f8b5a35fdd0bd06c2fb35475d84cf9dafb624c5f6",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-gongsun-zan-avatar-baf6fd09d4",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.gongsun-zan/avatar.png"
+      },
+      "bytes": 287630,
+      "sha256": "653c1fa89e7b01e1bd51af504f406f69f1e52e18950f085f1984559c79e313ef",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-gongsun-zan-portrait-276d150e6e",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.gongsun-zan/portrait.png"
+      },
+      "bytes": 2113178,
+      "sha256": "1e24099172397cb7fa11f0eb561356baab2ab31c709606b70748cb59ac8b719f",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-guan-yu-portrait-6e228d7730",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.guan-yu/portrait.png"
+      },
+      "bytes": 2053127,
+      "sha256": "3286b6d179fad31c408813af7c2e98caceab062e61e063389be99d3df3e69a96",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-guojia-portrait-f76a2c9d27",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.guojia/portrait.png"
+      },
+      "bytes": 5229744,
+      "sha256": "afe7f201009a808314642024706ec4feecbf5ee30a56b9bab886510ed9aa18af",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-he-jin-avatar-9f65af8eb9",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.he-jin/avatar.png"
+      },
+      "bytes": 372091,
+      "sha256": "2353eb156e07c8e7d7cd8d9787af138b2aa91492ba8de2b7a88b6dcdec49ddfc",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-he-jin-portrait-fe091ea586",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.he-jin/portrait.png"
+      },
+      "bytes": 1811999,
+      "sha256": "1b8881391c88b1d3a2095e8c4365be9da463cdad3d341a3eea12fcb79c52d280",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-huang-gai-portrait-a1fa914350",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.huang-gai/portrait.png"
+      },
+      "bytes": 2492970,
+      "sha256": "d69d43b30f9c9796a36cac3048aae9aedbf56737b77443ae48683c37841b0cf8",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-huang-zhong-portrait-26472fde58",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.huang-zhong/portrait.png"
+      },
+      "bytes": 1836545,
+      "sha256": "f98c7d20bab8e3b09bd23d47c42b6dfd4cecd0e0374b4d98d4a741398354a338",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-jia-xu-portrait-75b1622483",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.jia-xu/portrait.png"
+      },
+      "bytes": 4930683,
+      "sha256": "b98320e81a00ac7c81d07f705eb8538e332a77c46886664bc1683ef974fe2892",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-jiang-wei-portrait-dd081d9d4b",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.jiang-wei/portrait.png"
+      },
+      "bytes": 2572933,
+      "sha256": "248801d36fb522469fd624056fc764ceec5fca584191f8f5abcb6645bec8fb36",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-kan-ze-portrait-0cf5e108a5",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.kan-ze/portrait.png"
+      },
+      "bytes": 2001065,
+      "sha256": "6ac5b639c05b14a4e62a6dcc20e7e892092d24180fa11f8b6765e71be5f11a64",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-le-jin-portrait-b57c890077",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.le-jin/portrait.png"
+      },
+      "bytes": 2434132,
+      "sha256": "07b46db3bf5180f09277db6620a03bc1388c587a372346d2dee8e071a0e92e55",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-li-ru-portrait-e756225481",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.li-ru/portrait.png"
+      },
+      "bytes": 1944497,
+      "sha256": "0a9c1216738bfbede9b271501d52858b0f6514e5bcb6399e7e39207ff6742082",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-liu-bei-portrait-3836b2fd17",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.liu-bei/portrait.png"
+      },
+      "bytes": 1682361,
+      "sha256": "38d71c89bc600194f02237d3f32a57e93eb3cd8a7c25df18c26ded0fa7cefef2",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-liu-shan-portrait-ced1423a46",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.liu-shan/portrait.png"
+      },
+      "bytes": 2849649,
+      "sha256": "486705561346f638ff81678c86108a1ff1cc2328b6ba933bd3c3d496972c3157",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-liu-yan-avatar-380fea45e7",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.liu-yan/avatar.png"
+      },
+      "bytes": 244052,
+      "sha256": "3c90882af52b0bd0eb4594f900ea9bd55c4f47b356d7a5f6d149fe8525b00b49",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-liu-yan-portrait-0fc2d7bbe7",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.liu-yan/portrait.png"
+      },
+      "bytes": 1721382,
+      "sha256": "e645b1b7644a6d4ac171e7f89976fb79d2a6aed1c309c2850e8ad2b002dee7ee",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-lu-bu-portrait-96175667aa",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.lu-bu/portrait.png"
+      },
+      "bytes": 2515190,
+      "sha256": "0fa4ed8e120a3be8ede8b87ef48b7576dc7539473f47c4460d234a366d0f61a6",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-lu-meng-portrait-da914db817",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.lu-meng/portrait.png"
+      },
+      "bytes": 2229778,
+      "sha256": "963eb0b69b6549df6e5416099ed2980a16bba09eec2c8e991cf641483207777f",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-lu-su-portrait-acbc629f8d",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.lu-su/portrait.png"
+      },
+      "bytes": 2001365,
+      "sha256": "80086a46a259c9765d4a377517636037303813b7b665416a9d5d044d226b8772",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-lu-xun-portrait-d5423c630e",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.lu-xun/portrait.png"
+      },
+      "bytes": 2388809,
+      "sha256": "f317ec504052b97f2d6aead4e3fb1325913e6b1f53bed2bda01b068ecd994ce7",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-ma-chao-portrait-6f4501213d",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.ma-chao/portrait.png"
+      },
+      "bytes": 2140448,
+      "sha256": "22bb71b2d081c4485655898fc4744d713aa6d118540047d4820cac81cd808270",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-ma-teng-avatar-e0099995d5",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.ma-teng/avatar.png"
+      },
+      "bytes": 182957,
+      "sha256": "0d2af4e27e5106ade4c89e9b490e60777b82605f18b437093e744a0de127ffba",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-ma-teng-portrait-e337ff747d",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.ma-teng/portrait.png"
+      },
+      "bytes": 1743211,
+      "sha256": "9523656fcb64ec43c7ecf5c5868cbfec9d378ec1aae321b07ba9e4009b989287",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-pang-de-portrait-a0b5637263",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.pang-de/portrait.png"
+      },
+      "bytes": 2504418,
+      "sha256": "a1e912404838ad75ccad374c27177303bf65e2180b6135d7f11a29bbd3281fec",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-shen-pei-portrait-ddaad065ed",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.shen-pei/portrait.png"
+      },
+      "bytes": 1938400,
+      "sha256": "8b347ea27c9ce21bd69680301a289b49836716da0e3498ab80698d942c3c3a0e",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-shi-xie-avatar-29ceb8e38a",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.shi-xie/avatar.png"
+      },
+      "bytes": 270433,
+      "sha256": "855e5d9803fdec9dfc0ecb6abde82a9d90aede9740bc254559d8bbf30c3faf9e",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-shi-xie-portrait-32eb1ba92e",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.shi-xie/portrait.png"
+      },
+      "bytes": 1635915,
+      "sha256": "0ed693eccec887d53c280b0aa98c928d987ef5bb4c96165152c2bd965d66f225",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-si-ma-yi-portrait-144f6e66f2",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.si-ma-yi/portrait.png"
+      },
+      "bytes": 1392851,
+      "sha256": "56c4b11e52e98c9f1f9db8a89f9f0fdb5ae7dba68cbeaf2bdd7a2bb10a319fdb",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-sun-ce-portrait-fe4b10c586",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.sun-ce/portrait.png"
+      },
+      "bytes": 1878455,
+      "sha256": "543cf4ca3851e85935395964f08aede37e0a19280e3cb0ce58abcd9f96484ebe",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-sun-jian-avatar-d7f716e935",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.sun-jian/avatar.png"
+      },
+      "bytes": 774164,
+      "sha256": "99d58ecd8f17d8583bbba0454bd1225aa478f565b4141b25f6710aae79af9dd4",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-sun-jian-portrait-ab450ab3ef",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.sun-jian/portrait.png"
+      },
+      "bytes": 2517497,
+      "sha256": "94cc5ae41ec20eef08b511f4dc43ea6700d8ee538f31e3d87992b0ca29fe8753",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-sun-quan-portrait-01726ce47d",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.sun-quan/portrait.png"
+      },
+      "bytes": 1902368,
+      "sha256": "c01092abfcca1d53ebe1ef4872ea1643d6c01ccbe425cacfdc412f7c817e9200",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-sun-shang-xiang-portrait-57f9e9e83f",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.sun-shang-xiang/portrait.png"
+      },
+      "bytes": 2141315,
+      "sha256": "bdb801e9c345d8b9421b51f81dbbba468db2500a65b4f402e4173b732b1d6566",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-tai-shi-ci-portrait-9c670db318",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.tai-shi-ci/portrait.png"
+      },
+      "bytes": 2576806,
+      "sha256": "853bc8024086486424a65b74608f3ef1abbb51bb7f4bfbfa066fffc84eac2e72",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-wang-yuan-ji-portrait-ed1a923450",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.wang-yuan-ji/portrait.png"
+      },
+      "bytes": 1830452,
+      "sha256": "d297c39610a790e7ecac5792fd2f908efe7e711fdf270a40280bed8c01ee8abc",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-wei-yan-portrait-2710818d20",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.wei-yan/portrait.png"
+      },
+      "bytes": 1607210,
+      "sha256": "d429aa6ec6ba8f5c258c35af7f7e8144cd2ae80f643d1021082598037a6f2fb4",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-wen-chou-portrait-282ff05b76",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.wen-chou/portrait.png"
+      },
+      "bytes": 1703979,
+      "sha256": "8a45f21414818a7dfff62f98b403003ca6f01449561b39e25930b8a61710b790",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-wen-yang-portrait-bfd3c73356",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.wen-yang/portrait.png"
+      },
+      "bytes": 2741073,
+      "sha256": "d703df9690e81adb513fb482625859f37ad85974ad86c248c55cba73b85daceb",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-xia-hou-dun-portrait-63d4c1b28c",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.xia-hou-dun/portrait.png"
+      },
+      "bytes": 6463870,
+      "sha256": "524ba22801e26d7b09515641f3bb07db7419011417abd951ad23a26e0b460813",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-xia-hou-yuan-portrait-4c241ed6a6",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.xia-hou-yuan/portrait.png"
+      },
+      "bytes": 6763722,
+      "sha256": "23243ae89305def9e4b681979bf0183cf038705723f57c5f28db0f63d3f1913f",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-xiao-qiao-portrait-ed92cdc36f",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.xiao-qiao/portrait.png"
+      },
+      "bytes": 2433975,
+      "sha256": "9db38ba842ec0a4f4bc676e47a285a3e259f14a28294676d2d3dffca7c11e03c",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-xu-chu-portrait-626b44be49",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.xu-chu/portrait.png"
+      },
+      "bytes": 2088402,
+      "sha256": "d407bb617a93832b9ced1bd6e83106c50b6c7cda453e3ef85f9f522095bc8c98",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-xu-huang-portrait-9556040e61",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.xu-huang/portrait.png"
+      },
+      "bytes": 2161268,
+      "sha256": "dead2b1f9d3a6018a97515f20f535b67a9b60703ddbe4f3fd055c4986c2f7b75",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-xu-shu-portrait-cf035e6be7",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.xu-shu/portrait.png"
+      },
+      "bytes": 1561380,
+      "sha256": "51fef34cbe880dab32993a7332b673971cc7f0ee384f7f6735cc37f95d396446",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-xun-yu-portrait-057efea0b3",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.xun-yu/portrait.png"
+      },
+      "bytes": 5462805,
+      "sha256": "d7ab85bfa44ce497a7c36095edf24a07eef05caf7d46c2d2a693bf73ec90df04",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-yan-liang-portrait-09d644b6cb",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.yan-liang/portrait.png"
+      },
+      "bytes": 2165120,
+      "sha256": "1bbb9a20d8a157bdb2b71abcaf111c7b86c485bf157a95952397b1abecda846f",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-yuan-shao-portrait-8183cd8a29",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.yuan-shao/portrait.png"
+      },
+      "bytes": 2267370,
+      "sha256": "c8beeab37e0f55bb55d27c17842965034b7b2b8448ab35dde253506505eaa7e3",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-yuan-shu-portrait-601c57ba5d",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.yuan-shu/portrait.png"
+      },
+      "bytes": 2548419,
+      "sha256": "841dbb49338310362e0fbbb3d21dc28e29effae963b1de289cd5c39f44f1aee9",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-zhang-bao-portrait-949bfb59f8",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.zhang-bao/portrait.png"
+      },
+      "bytes": 2178254,
+      "sha256": "e3120d9b138564d7b94f6ba0a9a75a58cab4978e7c3ceaa044831cd5c11431df",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-zhang-fei-portrait-3449ded965",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.zhang-fei/portrait.png"
+      },
+      "bytes": 2298875,
+      "sha256": "787119c23343cb582154f3fc31f38706fcd73dec431bce4039530036859d01bc",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-zhang-he-portrait-085d30e0be",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.zhang-he/portrait.png"
+      },
+      "bytes": 1630147,
+      "sha256": "63b3bc938fb5e9765651a9216419612985fe720819787f3090c4b04ad4697dfb",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-zhang-hong-portrait-caf173d3ab",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.zhang-hong/portrait.png"
+      },
+      "bytes": 2048706,
+      "sha256": "676b1d1c592ceb8aad0515b7db454fd028335457bcfbd4bbea215648657597ac",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-zhang-jiao-avatar-c92bf367cf",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.zhang-jiao/avatar.png"
+      },
+      "bytes": 549576,
+      "sha256": "db61ed08ac163527724e516f487b676099bf2e2cd6021844a32d84691d52e654",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-zhang-jiao-portrait-534180d7c2",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.zhang-jiao/portrait.png"
+      },
+      "bytes": 2402398,
+      "sha256": "d7e395338c696625c0d7ce50f83fcf25c2b5d0869c5db3a91af1aaba2fdc2f68",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-zhang-liao-portrait-0985428d23",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.zhang-liao/portrait.png"
+      },
+      "bytes": 1899319,
+      "sha256": "922b10d7f787c3cd910c758c6feb5746f25f665accf8f5d25e49a57f0efa0eda",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-zhang-zhao-portrait-768f61a726",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.zhang-zhao/portrait.png"
+      },
+      "bytes": 1869249,
+      "sha256": "1dd4fb261c0210be6f75fb335c76f4e14aa5b2fbf8ad7d07a98b00dde50bf42d",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-zhao-yun-portrait-ef91522611",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.zhao-yun/portrait.png"
+      },
+      "bytes": 2981763,
+      "sha256": "f636de2c97389b41715d467f41ed53434c969d428c34e533c14fa3ee98b87c63",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-zhou-cang-portrait-73c4392f29",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.zhou-cang/portrait.png"
+      },
+      "bytes": 1720317,
+      "sha256": "0eda82fb322c970c5686ce8712751e9192a06e920c1cc2c635bfb0589f417947",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-zhou-tai-portrait-982bec6355",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.zhou-tai/portrait.png"
+      },
+      "bytes": 2265191,
+      "sha256": "56fd5b95ea19bfc804e992f87776a5ba717c16fd38d8c7e0ad919b90e8ff0827",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-zhou-yu-portrait-3b39f511f5",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.zhou-yu/portrait.png"
+      },
+      "bytes": 2046841,
+      "sha256": "ba9e6228dba8da85bee6faf2b0133163e664028e7c0fa00e7c775833f7138a03",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-zhu-ge-ke-portrait-5a359e6cc3",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.zhu-ge-ke/portrait.png"
+      },
+      "bytes": 2232436,
+      "sha256": "39a8941898bc27689db9a5fbc1b7384ed21f8a955b097a16147357774e066196",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-zhu-ge-liang-portrait-4d1aab8d93",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.zhu-ge-liang/portrait.png"
+      },
+      "bytes": 1104898,
+      "sha256": "03559d663a79f039e15760e1974959a46138bfc86037adad49739b625d1c1aec",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-characters-officer-zhu-rong-portrait-5583eb6e75",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/characters/officer.zhu-rong/portrait.png"
+      },
+      "bytes": 3034538,
+      "sha256": "9c60cbce0fd03ba580d5aa82f6b4ce56d900981c119f82c6c59b2c52b753ed99",
+      "preload": "on-demand",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-favicon-15d62bd9ef",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/favicon.svg"
+      },
+      "bytes": 9522,
+      "sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66",
+      "preload": "eager",
+      "lifetime": "card",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-hub-bg-7ff2e72853",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/hub-bg.png"
+      },
+      "bytes": 2810373,
+      "sha256": "cb6afdf10565fe93972d7f3f3914d3ec8c24391cc417585a2796770d1449d7d5",
+      "preload": "eager",
+      "lifetime": "card",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-icons-dc01e49368",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/icons.svg"
+      },
+      "bytes": 5031,
+      "sha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a",
+      "preload": "eager",
+      "lifetime": "card",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-main-bg-d06b68ffb5",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/main-bg.png"
+      },
+      "bytes": 3730724,
+      "sha256": "1b425a17a21fc94998894cfac36b33226900f3b4968f4178d6e0e4619a8a68cf",
+      "preload": "eager",
+      "lifetime": "card",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-portraits-84f8f18d53",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/portraits/曹操.png"
+      },
+      "bytes": 1245547,
+      "sha256": "ff0ef11f33a67fd669a6c509be1b2a2c8f3b48b3328ce1110598e031dc2832e6",
+      "preload": "lazy",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-portraits-b7e4e20312",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/portraits/丁原.png"
+      },
+      "bytes": 2005864,
+      "sha256": "ea574beb030bb720e2a03cb5d8ddeb33b1434e5f8739106a2c392664f5d1b305",
+      "preload": "lazy",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-portraits-f35c15091f",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/portraits/郭嘉.png"
+      },
+      "bytes": 3213784,
+      "sha256": "e669677151289e30c118d3e4302aa3874a0ef1474e8a483573735ecc239e480a",
+      "preload": "lazy",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-portraits-6e9ac9008f",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/portraits/何进.png"
+      },
+      "bytes": 372091,
+      "sha256": "2353eb156e07c8e7d7cd8d9787af138b2aa91492ba8de2b7a88b6dcdec49ddfc",
+      "preload": "lazy",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-portraits-685e4ffcf6",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/portraits/李儒.png"
+      },
+      "bytes": 1145843,
+      "sha256": "9347d065cc4c43f1f3e0c0fa1b339ef6fd97ac8857f6df1bae48563ff5302aad",
+      "preload": "lazy",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-portraits-a7cbf05495",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/portraits/刘备.png"
+      },
+      "bytes": 1204109,
+      "sha256": "6ef68a17ec37cc387a13c07a4d2aed233ade2f247d263beebace50042a73ccdf",
+      "preload": "lazy",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-portraits-7cc85091a0",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/portraits/孙权.png"
+      },
+      "bytes": 1419672,
+      "sha256": "1059fd47ce7d86d166e892b8ed207354645f98e25f8e8cb9f389eafb69a8fd27",
+      "preload": "lazy",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-portraits-c2b844b717",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/portraits/张角.png"
+      },
+      "bytes": 549576,
+      "sha256": "db61ed08ac163527724e516f487b676099bf2e2cd6021844a32d84691d52e654",
+      "preload": "lazy",
+      "lifetime": "chat",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-scenario-bg-93debd47ca",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/scenario-bg.png"
+      },
+      "bytes": 2897283,
+      "sha256": "076b66a1b9789151b518e009c9fab89cb4217365398835f4182eef885e3e0877",
+      "preload": "eager",
+      "lifetime": "card",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-sounds-ui-click-return-a6dfc1cb42",
+      "kind": "audio",
+      "source": {
+        "type": "local",
+        "path": "public/sounds/ui/click_return.wav"
+      },
+      "bytes": 204738,
+      "sha256": "5d62472fa1f3607b52076b5dcaca3a9980ef5a1ddaaa5da7164f9e5afd011297",
+      "preload": "on-demand",
+      "lifetime": "message",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-sounds-ui-click-51ae274251",
+      "kind": "audio",
+      "source": {
+        "type": "local",
+        "path": "public/sounds/ui/click.wav"
+      },
+      "bytes": 578186,
+      "sha256": "0461c2a349c9f88f2ca1beb161509ae2a6eefc39eeeddf255c9e5dbd71eef602",
+      "preload": "on-demand",
+      "lifetime": "message",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-swords-4fcfc8e3ef",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/swords.png"
+      },
+      "bytes": 63719,
+      "sha256": "b2edcbf6d59c3d9884706470d590ca9ea79b2d73d20375f3ec5433fc3aac8c11",
+      "preload": "eager",
+      "lifetime": "card",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-title-en-0a691a8ed2",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/title-en.png"
+      },
+      "bytes": 438904,
+      "sha256": "2c7b1cbcdafddad73407ee22bca1881c4b91eed764996d4db9890c79ce1c5983",
+      "preload": "eager",
+      "lifetime": "card",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    },
+    {
+      "id": "asset-title-e944d99448",
+      "kind": "image",
+      "source": {
+        "type": "local",
+        "path": "public/title.png"
+      },
+      "bytes": 690279,
+      "sha256": "986eaeebc4f922da51ba7dae20cbd90b2e2eb6429f6922304bc810ff8a9b7c73",
+      "preload": "eager",
+      "lifetime": "card",
+      "fallbackAssetId": null,
+      "provenance": {
+        "status": "unverified",
+        "note": "Source/license must be reviewed before public redistribution."
+      }
+    }
+  ],
+  "audio": {
+    "bgm": [
+      "asset-bgm-0c2962d22d"
+    ],
+    "ambient": [],
+    "settings": {
+      "bgm": {
+        "enabled": true,
+        "mode": "repeat_one",
+        "muted": false,
+        "volume": 40
+      }
+    }
+  }
+}
