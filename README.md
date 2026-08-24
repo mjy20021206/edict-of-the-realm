@@ -1,64 +1,82 @@
 # Edict Of The Realm
 
-> v1.0 draft · A browser-based Three Kingdoms narrative strategy RPG.
+> 一个运行在浏览器中的三国叙事策略 RPG。玩家既能用回合制规则经营势力，也能在叙事层自由推进人物与事件。
 
-**Release status:** private review candidate. The source-code license is present,
-but public redistribution remains blocked until every bundled media asset has a
-confirmed provenance and license. See [media provenance review](docs/deployment/media-provenance-review.md).
+[在线游玩](https://mjy20021206.github.io/edict-of-the-realm/) · [查看源码](https://github.com/mjy20021206/edict-of-the-realm) · [当前版本 v1.0](https://github.com/mjy20021206/edict-of-the-realm/tree/v1.0)
 
-`Edict Of The Realm` combines a deterministic strategy layer with a player-directed narrative layer. It is built as an independent React application: saved state, formula settlement, prompt assembly, worldbook editing, memory retrieval and the strategist assistant each have explicit frontend boundaries rather than relying on a SillyTavern runtime.
+无需安装。正式存档、世界书、提示词配置与记忆都保留在玩家自己的浏览器中；没有账号系统，也不会把玩家存档上传到本项目服务器。
 
-## Current playable scope
+## 项目概览
 
-- Start a scenario as a ruler, officer or custom character.
-- Manage a local playthrough with deterministic money, grain, city, military and turn state.
-- Use the narrative screen, prompt studio, variable studio, worldbook editor and memory studio.
-- Save and restore playthroughs with IndexedDB.
-- Access the strategist assistant through its floating in-game phone shell.
-- Inspect SAN14-derived officer abilities and tactic descriptions.
+`Edict Of The Realm` 将三层体验放在同一套独立 Web 应用中：
 
-The strategic map and sandbox are deliberately shown as **not open** in v1.0 while the 3D hex-grid implementation is rebuilt. The source prototype is retained but has no public player entry point.
+- **策略层**：以旬为单位结算钱粮、城池、势力、军队和角色状态；每次行动都有明确的状态变更与回执。
+- **叙事层**：玩家通过对话推进事件，世界书、提示词、变量与长期记忆共同约束剧情，不依赖 SillyTavern 运行时。
+- **军师助手**：以悬浮球与游戏内手机呈现。它只能提出结构化建议，任何会改变正式状态的动作都需要玩家确认。
 
-## Technology
+当前 v1.0 已提供可游玩的开局、存档、叙事与系统工作台。战略地图与沙盘仍处于 3D 六边形网格重构阶段，前端入口会明确标记为未开放。
 
-| Area | Choice |
+## 核心能力
+
+| 模块 | 当前能力 |
 | --- | --- |
-| Web client | React 19, TypeScript, Vite, Tailwind CSS |
-| Game domain | deterministic TypeScript rules, command/receipt flow, schema-driven state |
-| Persistence | browser IndexedDB with revision-aware save contracts |
-| Memory / RAG | committed summary pipeline plus Chroma vector index, scope filters and optional remote embeddings |
-| Strategist | LangChain tools, LangGraph orchestration, structured proposal and explicit state commit |
-| Optional API | Node.js compatibility proxy plus Python FastAPI AI Gateway |
-| 3D research | Three.js, React Three Fiber, Drei, `@loyalj/hex-world` |
+| 开局与人物 | 君主、武将与自定义角色开局；SAN14 资料的属性、个性、战法与头像/立绘映射。 |
+| 回合与状态 | 确定性的钱粮、城市、军队与回合结算；命令、状态修补与结算回执可追溯。 |
+| 叙事工作台 | 提示词、变量、世界书和记忆都有独立编辑入口，并与游玩界面共享同一份存档状态。 |
+| 存档 | 基于 IndexedDB 的本地存档、版本修订与回档保护；换浏览器或清理站点数据前需要自行备份。 |
+| 记忆与检索 | 即时记忆由本地索引保障可用；已确认的摘要可异步同步到 Chroma 派生索引，并带有 outbox、重试、水位与修复机制。 |
+| 军师助手 | LangGraph 编排、LangChain/Zod 工具边界、可检索 SAN14 静态资料，以及“建议后确认”的状态提交方式。 |
+| 部署 | GitHub Actions 完成构建、测试与静态资源检查；GitHub Pages 提供可直接游玩的浏览器版本。 |
 
-## Local development
+## 直接游玩
 
-Requires Node.js 22+ and npm 10+.
+打开 [线上版本](https://mjy20021206.github.io/edict-of-the-realm/) 即可进入主菜单。
+
+首次进入可以新开一局，也可以在同一浏览器中继续本地存档。模型接口并非游玩的前置条件：不开启模型时，开局、状态、存档和各编辑器仍可使用；接入模型后才会生成新的叙事内容或军师回答。
+
+> 提示：静态网页无法安全托管项目方模型密钥。公开版要求玩家自行在本地配置兼容接口；项目的 Node/FastAPI AI Gateway 用于本地或独立服务端部署，不随 GitHub Pages 一起运行。
+
+## 技术架构
+
+| 层级 | 实现 |
+| --- | --- |
+| 前端 | React 19、TypeScript、Vite、Tailwind CSS、Lucide。 |
+| 游戏内核 | TypeScript 确定性规则、Schema 状态、命令与回执流、回合结算工作流。 |
+| 本地持久化 | IndexedDB、revision-aware 存档契约、命令历史与记忆 outbox。 |
+| RAG | Chroma 向量索引、来源与可见性过滤、离线结构验证与可选远程 Embedding。 |
+| Agent | LangGraph 状态编排、LangChain/Zod 工具契约、结构化建议与玩家确认提交。 |
+| 服务端扩展 | Node 同源代理 + Python FastAPI AI Gateway；Pydantic 校验、异步 provider 调用、超时、重试和归一化错误。 |
+| 3D 探索 | Three.js、React Three Fiber、Drei 与 `@loyalj/hex-world`。 |
+
+这套分层的重点不是让模型直接改游戏数据：模型和检索只能读取受控上下文、生成建议或摘要；真正的状态变化仍经过游戏内核与存档提交链路。
+
+## 本地运行
+
+环境要求：Node.js 22+、npm 10+。
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open `http://127.0.0.1:5173/`. The development command starts Vite and the optional Node API at `127.0.0.1:8787`.
+打开 `http://127.0.0.1:5173/`。开发命令会启动 Vite 与可选 Node API；不配置模型或 Embedding 时，前端会以本地可用能力运行。
 
-Copy `.env.example` to `.env.local` only when testing a remote embedding or strategist model provider. Do not commit `.env.local`, provider keys or player data.
-
-## Quality checks
+常用检查：
 
 ```bash
 npm run lint
 npm run typecheck
 npm test
-npm run build
 npm run check
+npm run build:pages
+npm run pages:check
 ```
 
-`npm run check` is the local merge gate: lint, frontend/server type checks, core tests and a production build. With server-side strategist variables configured, `npm run verify:agent:model` performs a separate real-provider acceptance check without writing player saves.
+`npm run check` 是本地质量门禁：它会执行 lint、前后端类型检查、核心测试、AI Gateway 测试、素材台账一致性检查和生产构建。
 
-## Python AI Gateway
+## AI Gateway 与 RAG
 
-`services/ai-gateway` is a standalone FastAPI service used to demonstrate production-facing AI API practices: Pydantic contracts, async `httpx` provider calls, request IDs, input limits, retries, timeouts and normalized errors. It is a derived-data boundary and does not own or mutate game saves.
+`services/ai-gateway` 是可独立运行的 FastAPI 服务，用于承接远程模型和 Embedding：
 
 ```powershell
 cd services/ai-gateway
@@ -69,57 +87,67 @@ pytest
 uvicorn app.main:app --host 127.0.0.1 --port 8790
 ```
 
-See [AI Gateway notes](services/ai-gateway/README.md), [engineering checklist](docs/engineering/AI_ENGINEERING_CHECKLIST.md) and [learning note](docs/learning/01-ai-gateway.md). `npm run test:gateway` runs the Python tests after the first local setup.
+它不拥有游戏存档。游戏的权威状态始终在浏览器 IndexedDB；Gateway 只保存可从已确认摘要重新生成的 Chroma 派生索引。详细边界见：
 
-The RAG index is intentionally derived data. Generate the current worldbook/SAN14 corpus with `npm run rag:export`, then run `npm run rag:bootstrap:offline` for an offline structural demo or use the configured Embedding provider for semantic-quality indexing. See the [RAG data contract](docs/engineering/RAG_DATA_CONTRACT.md).
+- [AI Gateway 说明](services/ai-gateway/README.md)
+- [RAG 数据契约](docs/engineering/RAG_DATA_CONTRACT.md)
+- [工具调用契约](docs/engineering/TOOL_CALLING_CONTRACT.md)
+- [Agent 架构说明](docs/architecture/agent.md)
 
-The existing strategist uses LangGraph orchestration and LangChain/Zod tools, while all state-changing advice remains a player-confirmed proposal. Its current JSON planner is documented honestly as distinct from provider-native Function Calling in the [tool calling contract](docs/engineering/TOOL_CALLING_CONTRACT.md). Container boundaries and deployment limits are in the [AI Gateway deployment guide](docs/deployment/ai-gateway.md).
+## 部署与质量
 
-For the full local path, run Node on `8787` and FastAPI on `8790`, then set `AI_GATEWAY_URL=http://127.0.0.1:8790` in `.env.local`. The browser still calls same-origin `/api/*`; Node forwards only model and embedding requests to Python, which owns provider calls and derived Chroma storage. Without this variable, the existing Node provider path remains active.
+GitHub Pages 的静态构建已上线：[https://mjy20021206.github.io/edict-of-the-realm/](https://mjy20021206.github.io/edict-of-the-realm/)。
 
-## GitHub Pages draft
+每次推送 `main` 都会触发：
 
-The project is prepared for a static GitHub Pages deployment:
+1. Web 检查：lint、TypeScript、核心测试与生产构建。
+2. AI Gateway 检查：Python 测试。
+3. 发布安全检查：敏感文件扫描、素材台账、Pages 构建与相对路径验证。
+4. Pages 部署：上传静态 artifact 并发布浏览器版本。
 
-```bash
-npm run build:pages
-npm run preview
+部署证据与边界记录在 [GitHub Pages 部署说明](docs/deployment/github-pages.md) 和 [工程证据日志](docs/engineering/EVIDENCE_LOG.md)。
+
+## 项目结构
+
+```text
+src/
+  app/                 React 应用与全局样式
+  engine/              回合、状态、记忆、叙事、Agent 与策略规则
+  storage/             IndexedDB 存档、命令历史与同步 outbox
+  content/             剧本、人物、SAN14 资料与世界书内容
+  ui/                  屏幕、组件、工作台与地图原型
+server/                Node 同源 API 与 AI Gateway 代理
+services/ai-gateway/   FastAPI、Chroma、Provider 适配与测试
+docs/                  架构、学习记录、验收证据与部署文档
+scripts/               资料导入、RAG 导出、发布与真实运行验收
 ```
 
-The Pages workflow is in `.github/workflows/deploy-pages.yml`. It publishes only the static browser build, so it cannot run the Node API or keep remote provider keys. Browser-side play, local saves, deterministic rules and editor screens remain playable; agent model proxy and remote embedding endpoints require a separately deployed backend.
+## 版本与路线
 
-Before creating the public repository, review the exact procedure and release limits in [GitHub Pages draft](docs/deployment/github-pages.md).
+### v1.0
 
-Use `npm run public:check` before every public push. It scans tracked and unignored new files, rejects key-shaped values and sensitive filenames, then flags oversized release candidates for review; it complements but does not replace the [open-source release checklist](docs/deployment/open-source-release-checklist.md).
+- 独立 React 游戏外壳、开局流程、叙事界面和本地存档闭环。
+- 世界书、提示词、变量、记忆与军师助手的编辑和运行边界。
+- 确定性势力/城市/军队状态结算与 SAN14 资料档案。
+- GitHub Actions 质量门禁与 GitHub Pages 静态上线。
 
-Run `npm run media:provenance:check` during normal development to verify that
-the rights ledger still matches the media hashes. Run
-`npm run media:provenance:strict` only for a release candidate; it must fail
-until every bundled asset has an owner-confirmed redistribution decision.
+### 下一阶段
 
-## Source layout
+- 完成 3D 六边形战略地图的地理分区与城池范围编辑。
+- 将策略层的结算结果更紧密地投影到叙事层。
+- 完成独立 AI Gateway 的安全部署与模型配置体验。
+- 审核、替换或取得公开再分发所需的媒体授权。
 
-The GitHub repository boundary is this directory, not the larger research workspace. See [repository layout](docs/architecture/repository-layout.md) for ownership, English folder naming and dependency direction. Existing system design records remain in [architecture](docs/architecture/).
+## 数据、隐私与授权
 
-## License boundary
+- 玩家存档与大多数配置保留在本地浏览器 IndexedDB；清理站点数据会删除本地存档。
+- `.env.local`、模型密钥、临时 RAG 数据和虚拟环境均被 Git 忽略，不应提交。
+- 源码使用 [MIT License](LICENSE)。该许可证不自动覆盖人物立绘、背景、音频、视频或 SAN14 派生资料。
+- 当前媒体台账仍有 102 项待项目所有者确认来源与再分发授权，详见 [媒体来源台账](docs/deployment/media-provenance-review.md)。
 
-Source code is released under the MIT License in [LICENSE](LICENSE). That file
-does not clear bundled portraits, backgrounds, audio, video, or SAN14-derived
-data for redistribution. Each asset must be confirmed in the [provenance
-ledger](docs/deployment/media-provenance-review.json) before a public release.
+## 相关文档
 
-## Release notes
-
-**v1.0 (draft for review)**
-
-- Project identity renamed to `Edict Of The Realm`.
-- Static hosting path handling added for GitHub Pages.
-- Map and sandbox locked until the 3D hex-grid rewrite is ready.
-- Deployment workflow and public-release documentation added.
-
-## Review items
-
-- Choose the public GitHub repository name and visibility.
-- Confirm license/provenance for every included art, audio and SAN14-derived data asset.
-- Decide whether v1.0 is a public playtest or a private demonstration.
-- Choose the later hosting target for Node API, remote embeddings and the strategist model gateway.
+- [架构总览](docs/architecture/project-structure.md)
+- [记忆、变量与提示词审计](docs/architecture/memory-variable-prompt-audit.md)
+- [工程检查清单](docs/engineering/AI_ENGINEERING_CHECKLIST.md)
+- [开源发布检查清单](docs/deployment/open-source-release-checklist.md)

@@ -201,3 +201,10 @@
 - **云端证据**：`Deploy static game to GitHub Pages #4`（run `32682177826`，commit `bcc8321`）成功，deploy job 用时 58 秒，发布 artifact `github-pages` 为 197 MB、SHA-256 `f123f25088b3e9a07e0d2a16e79f74c56dd0a76c903d00a3d2051021eabe96bd`。此前 `Quality Gate #2`、`#3` 成功，证明独立仓库能够在 GitHub-hosted runner 上完成真实检查。
 - **浏览器证据**：访问 `https://mjy20021206.github.io/edict-of-the-realm/`，页面标题为 `Edict Of The Realm`，首屏可见“新局 / 创角开局 / 读档 / 系统设置”等入口，浏览器控制台 error 数为 0。仓库根、子路径静态资源与部署链路闭环。
 - **仍存边界与下一切片**：GitHub Pages 只交付静态客户端；Node/FastAPI AI Gateway、远程模型和 Embedding 仍需独立后端和 Secret Manager。媒体台账仍有 102 项 `needs-owner-confirmation`，素材授权未完成前不得把当前公开仓库表述为素材再分发已获完整授权。下一步应先完成媒体权利审查或替换，再进行性能拆包与独立后端部署。
+
+## 2026-08-24 · 中文 README 结构重整
+
+- **开工三格**：目标是让公开仓库首页准确说明可玩的范围、技术边界和复现路径；红线是不将静态 Pages 写成后端 AI 部署、不把待授权素材写成可自由再分发、不复制参考项目的内容；验收是中文 README 的在线入口、能力、架构、运行、部署、版本与授权信息均与当前仓库一致。
+- **参考与决策**：参考开源叙事应用首页的“先游玩、后说明”的层级，并独立撰写。README 首屏提供线上地址与源码，随后用表格区分策略层、叙事层、Agent、RAG 和部署；技术细节下沉到已有契约与架构文档。
+- **版本边界**：本次为 `main` 上的文档澄清，不移动已固定的 `v1.0` 标签。下一次包含 README 正式修订、功能或修复的对外版本应发布为新的 `v1.0.1`，并配套 changelog 与 GitHub Release。
+- **下一切片**：建立 `CHANGELOG.md` 与 `v1.0.1` Release 模板，确保后续版本在 GitHub Releases、tag compare、线上链接和验收证据之间可直接追溯。
