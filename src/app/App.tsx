@@ -486,7 +486,7 @@ function App() {
             <p>登录</p>
           </div>
         </div>
-        <p className="text-xs text-white/50 tracking-wider mt-2 text-center select-none" style={{ fontFamily: "'Cinzel', serif" }}>版本号：v1.0.1</p>
+        <p className="text-xs text-white/50 tracking-wider mt-2 text-center select-none" style={{ fontFamily: "'Cinzel', serif" }}>版本号：v1.0.2</p>
       </div>
     </div>
   );

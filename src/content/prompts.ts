@@ -103,8 +103,28 @@ export function compileStateSummary(state: GameState): string {
 }
 
 // ===== 编译消息列表 =====
-// mode 'A'：system = 身份+规则+状态摘要（一次调用含变量协议）
-// mode 'B'：system = 叙述器 prompt+状态摘要（不产变量块，解析器单独调）
+// 装配顺序对齐 independent-narrative-app「Prompt 组装与上下文预算」基线：
+//   身份（安全+职责+世界核心）-> 状态摘要 -> 世界书注入 -> 记忆 -> 输出协议（末置，离生成最近）。
+// 总预算守卫：按 contextSize 派生 system 预算（预留一半给历史与输出）；身份/状态/协议为不变量不裁，
+// 记忆按行裁、世界书按完整条目从尾部裁（选择顺序即优先级序，尾部为低优先/低加成条目）。
+const OUTPUT_REQUIREMENT_B = '【输出要求】只输出叙事正文，不要输出任何变量更新标签或 JSONPatch。变量状态由系统另行解析。';
+
+function fitBlock(block: string, remaining: number, byLine: boolean): { text: string; used: number } {
+  if (!block) return { text: '', used: 0 };
+  if (block.length <= remaining) return { text: block, used: block.length };
+  if (remaining <= 0) return { text: '', used: 0 };
+  if (byLine) {
+    const lines = block.split('\n');
+    while (lines.length && lines.join('\n').length > remaining) lines.pop();
+    const text = lines.join('\n');
+    return { text, used: text.length };
+  }
+  const parts = block.split('\n\n');
+  while (parts.length && parts.join('\n\n').length > remaining) parts.pop();
+  const text = parts.join('\n\n');
+  return { text, used: text.length };
+}
+
 export function compileMessages(
   state: GameState,
   history: LlmMessage[],
@@ -113,19 +133,26 @@ export function compileMessages(
   memoryContext = '',
   promptOverride?: string,
   loreContext = '',
+  contextSize?: number,
 ): LlmMessage[] {
-  // 未定制时按主角身份类型动态装配身份段；promptOverride（用户定制保存过的 profile）整段生效。
+  // 未定制时按主角身份类型动态装配身份段；promptOverride（用户定制保存过的 profile）整段生效，
+  // 此时输出协议由用户 prompt 自带，运行时不再追加。
   const identity = promptOverride ?? compileIdentityPrompt(state.主角.身份类型);
-  const sys = mode === 'B'
-    ? `${identity}
+  const protocol = promptOverride ? '' : (mode === 'B' ? OUTPUT_REQUIREMENT_B : UPDATE_RULES);
+  const stateSummary = compileStateSummary(state);
 
-【输出要求】只输出叙事正文，不要输出任何变量更新标签或 JSONPatch。变量状态由系统另行解析。`
-    : `${identity}
+  const systemBudget = contextSize && Number.isFinite(contextSize) && contextSize > 0
+    ? Math.floor(contextSize * 4 * 0.5)
+    : Number.POSITIVE_INFINITY;
+  let remaining = systemBudget - identity.length - stateSummary.length - protocol.length - 8;
+  if (remaining < 0) remaining = 0;
+  const memory = fitBlock(memoryContext, remaining, true);
+  remaining -= memory.used;
+  const lore = fitBlock(loreContext, remaining, false);
 
-${UPDATE_RULES}`;
   const system: LlmMessage = {
     role: 'system',
-    content: `${sys}\n\n${compileStateSummary(state)}${loreContext ? `\n\n${loreContext}` : ''}${memoryContext ? `\n\n${memoryContext}` : ''}`,
+    content: [identity, stateSummary, lore.text, memory.text, protocol].filter(Boolean).join('\n\n'),
   };
   return [system, ...history, { role: 'user', content: playerInput }];
 }

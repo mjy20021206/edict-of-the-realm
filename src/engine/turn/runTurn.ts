@@ -55,7 +55,7 @@ async function runModeA(params: RunTurnParams): Promise<RunTurnResult> {
   const { state, playerInput, gateway, config, route, signal, onDelta, timeoutMs, memoryContext, loreContext } = params;
   const history = limitHistory(params.history, config.contextSize);
 
-  const messages = compileMessages(state, history, playerInput, 'A', memoryContext, params.promptProfile?.mainPrompt, loreContext);
+  const messages = compileMessages(state, history, playerInput, 'A', memoryContext, params.promptProfile?.mainPrompt, loreContext, config.contextSize);
   const genResult = await gateway.generate({
     config, messages,
     temperature: route.temperature,
@@ -75,7 +75,7 @@ async function runModeB(params: RunTurnParams): Promise<RunTurnResult> {
   const history = limitHistory(params.history, config.contextSize);
 
   // 1. 叙述器：流式产正文（不要求产变量块）
-  const narrMessages = compileMessages(state, history, playerInput, 'B', memoryContext, params.promptProfile?.narrativePrompt, loreContext);
+  const narrMessages = compileMessages(state, history, playerInput, 'B', memoryContext, params.promptProfile?.narrativePrompt, loreContext, config.contextSize);
   const narrResult = await gateway.generate({
     config, messages: narrMessages,
     temperature: route.temperature,

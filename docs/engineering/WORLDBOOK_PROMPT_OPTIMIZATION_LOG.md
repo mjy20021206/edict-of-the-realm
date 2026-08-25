@@ -82,6 +82,23 @@
 
 ## 切片验收记录（后续追加）
 
+### 2026-08-25 · 路线确认 + 内容包版本升级 + Prompt 装配对齐
+
+- **路线确认**（读齐 TavernWeave 与 independent-narrative-app 相关分册后对照）：
+  - 世界书管线已达 skill「轻量路径上限」：模式过滤/扫描深度/命中计分/分池预算/Trace 齐；**分组/互斥/概率/冷却与有界递归记为明确不做**（单主角沙盘用不上，防反复纠结）。
+  - 前后端交互线健康：网关超时/取消/有界重试/错误归一/多供应商/attemptId 全有，浏览器直连为主 + Node->Python 服务端增强的分层自洽，**维持不动**。
+  - 发现真缺陷与两处基线偏差 -> 本轮两片。
+- **切片 1 · 内容包版本升级**（skill：Host Foundation §2「内容版本与升级路径」）：
+  - **缺陷**：`attachImportedWorldbook` 只在存档缺书时附加--旧版本存档的内置世界书被**永久锁死**，121 条/39 城/路由/去重全部到不了老存档。
+  - 变更：`importWorldbook.mjs` 对条目身份字段（id/content/keywords/priority/路由/类型）计算 FNV 内容指纹写入 `book.version`（内容一变自动变，不靠人肉记版本号）；`loreRepository.ts` 新增 `mergeBuiltInBook`（按条目 ID 合并：新条目进入、内容修正传播、**用户 enabled 开关保留**、**书内自建条目不丢**、书级 enabled 保留）与 `syncImportedWorldbook`（同版本零成本直通）；`loadLoreProfile` 走版本同步。
+  - 测试：loreRepository.test.ts 新增合并升级断言（版本取内置、开关保留、自建不丢、normalize 存取往返保版本、内置书必须带指纹）。
+- **切片 2 · Prompt 装配对齐**（skill：runtime-prompt-assembly 基线顺序与预算不变量）：
+  - **偏差 1**：变量协议原在 system 开头（身份之后），基线要求输出协议**末置**（离生成最近，LLM 对贴近输出的指令遵循度更高）。已改：装配顺序为 身份 -> 状态摘要 -> 世界书 -> 记忆 -> 输出协议。
+  - **偏差 2**：各层预算（状态 1800t/世界书 12000 字/记忆 1400 字）独立无总闸，小上下文模型可能静默超窗。已改：`compileMessages` 新增 `contextSize` 参数派生 system 总预算（预留一半给历史与输出）；身份/状态/协议为不变量不裁，记忆按行裁、世界书按完整条目从尾部裁（选择顺序即优先序）；用户定制 profile 不追加协议（其 prompt 自带）。
+  - `runTurn` 两处调用传入 `config.contextSize`。
+  - 测试：prompts.test.ts 新增协议末置、身份先于状态、预算内条目保留/超预算整条裁剪/裁剪不碰协议不变量断言（预算测试用固定长度探针动态构造，不依赖对身份段长度的猜测）。
+- **状态**：✅ 验收通过（typecheck/lint/test/build 全绿；生成件核验 `version: "v1.yrxj2s"`）。
+
 ### 2026-08-24 · 世界书检索计分与分池预算（P2 #14）
 
 - **依据收据**：skill=`tavern-card-builder`（lorebook-and-prompts §2 routing / §4 prompt budget）；对应记忆切片的同构思想--priority 回答"作者觉得谁重要"，命中计分回答"此刻在谈谁"。

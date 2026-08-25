@@ -55,4 +55,18 @@ assert.ok(officerSystem.includes('一员武将') && !officerSystem.includes('一
 const customNarrator = compileMessages(stateWith({ 姓名: '陈默', 身份类型: '自定义' }), [], '上路', 'B')[0].content;
 assert.ok(customNarrator.includes('自闯前程') && customNarrator.includes('【输出要求】'), '模式B 默认装配自定义身份+输出要求');
 
+// 装配顺序与总预算守卫（runtime-prompt-assembly 基线：输出协议末置、超预算按优先序整条裁剪）
+const tailSystem = compileMessages(stateWith({ 姓名: '曹操', 身份类型: '君主' }), [], '进兵', 'A')[0].content;
+assert.ok(tailSystem.trimEnd().endsWith('禁止把剧情正文写入 patch。'), '模式A 变量协议应末置（离生成最近）');
+assert.ok(tailSystem.indexOf('【叙事口吻】') < tailSystem.indexOf('【当前状态'), '身份先于状态摘要');
+
+const guardState = stateWith({ 姓名: '曹操', 身份类型: '君主' });
+const fixedLen = compileMessages(guardState, [], '进', 'A', '', undefined, '', 1)[0].content.length;
+const guardLore = `【世界书命中】\n${'甲'.repeat(200)}\n\n${'乙'.repeat(200)}`;
+const guardContext = Math.ceil((fixedLen + 8 + 300) / 2); // 剩余额度恰好容纳一条
+const guarded = compileMessages(guardState, [], '进', 'A', '', undefined, guardLore, guardContext);
+assert.ok(guarded[0].content.includes('甲甲甲'), '预算内的高优先条目保留');
+assert.ok(!guarded[0].content.includes('乙乙乙'), '超预算条目按优先序从尾部整条裁剪');
+assert.ok(guarded[0].content.trimEnd().endsWith('禁止把剧情正文写入 patch。'), '裁剪不得碰输出协议不变量');
+
 console.log('prompts: opening narrative tests passed');

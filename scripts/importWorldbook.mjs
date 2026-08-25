@@ -177,8 +177,24 @@ for (const item of parsed) {
   });
 }
 
+// 内容包版本指纹：对内置书的内容身份字段（id/内容/关键词/优先级/路由等）计算稳定哈希。
+// 运行时据此判断存档中的内置书是否落后，触发条目级合并升级（用户开关与自建条目保留）。
+function contentFingerprint(bookEntries) {
+  const identity = bookEntries.map((entry) => [
+    entry.id, entry.content, entry.keywords.join('|'), entry.priority,
+    entry.constant, entry.injectionTarget, entry.scenarioId ?? null, entry.kind, entry.contentMode,
+  ]);
+  let hash = 2166136261;
+  for (const char of JSON.stringify(identity)) {
+    hash ^= char.codePointAt(0);
+    hash = Math.imul(hash, 16777619);
+  }
+  return `v1.${(hash >>> 0).toString(36)}`;
+}
+
 const book = {
   id: 'imported-source-worldbook',
+  version: contentFingerprint(entries),
   name: '源世界书 · 三国令基本盘',
   description: `从源/世界书全量编译的独立端世界书（${files.length} 个源文件，${entries.length} 个条目；${archiveOnlyFiles.length} 个档案本体已由控制器扁平化去重，不入产物，原件见 源/世界书/人物/）。迁移变换：{{user}}->你、人物势力归属段改为按剧本判定、[剧本]/[名录]条目按剧本年份路由、[开局]向导等设计文档默认禁用。`,
   enabled: true,
@@ -191,4 +207,4 @@ const output = `// generated from E:\\ST_project\\源\\世界书\n// do not edit
 fs.mkdirSync(path.dirname(outputFile), { recursive: true });
 fs.writeFileSync(outputFile, output, 'utf8');
 console.log(`Imported ${files.length} source files into ${entries.length} lore entries.`);
-console.log(`Controllers: ${entries.filter((entry) => entry.id.includes('.controller.')).length}; archives deduplicated out of bundle: ${archiveOnlyFiles.length}.`);
+console.log(`Controllers: ${entries.filter((entry) => entry.id.includes('.controller.')).length}; archives deduplicated out of bundle: ${archiveOnlyFiles.length}; book version: ${book.version}.`);

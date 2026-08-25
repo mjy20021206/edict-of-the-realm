@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { defaultLoreProfile, exportLoreProfile, normalizeLoreProfile } from './loreRepository';
+import { defaultLoreProfile, exportLoreProfile, mergeBuiltInBook, normalizeLoreProfile, type LoreBook } from './loreRepository';
 
 const defaults = defaultLoreProfile();
 assert.equal(defaults.version, 1);
@@ -40,6 +40,29 @@ assert.equal(normalized.entries[0].injectionTarget, 'narrative');
 assert.equal(normalized.entries[0].source, 'imported');
 assert.deepEqual(normalized.entries[0].safetyNotes, ['仅限成人角色']);
 assert.equal(JSON.parse(exportLoreProfile(normalized)).entries[0].content, '朝廷旧事');
+
+// 内容包版本升级：旧版存档合并到当前内置书（内容修正传播、用户开关保留、自建条目不丢）
+const builtIn = defaults.worldbooks[0];
+const staleBook: LoreBook = {
+  ...builtIn,
+  version: 'v1.stale',
+  enabled: false,
+  entries: [
+    { ...builtIn.entries[0], content: '旧内容', enabled: false },
+    { id: 'user-extra', name: '我的条目', enabled: true, constant: false, keywords: ['自定义'], content: '用户自建内容', priority: 100, kind: 'custom', contentMode: 'all', injectionTarget: 'all', source: 'user' },
+  ],
+};
+const upgradedBook = mergeBuiltInBook(builtIn, staleBook);
+assert.equal(upgradedBook.version, builtIn.version, '升级后版本取内置书版本');
+assert.equal(upgradedBook.entries.length, builtIn.entries.length + 1, '用户自建条目保留在书内');
+const mergedFirst = upgradedBook.entries.find((entry) => entry.id === builtIn.entries[0].id);
+assert.ok(mergedFirst && mergedFirst.content !== '旧内容' && mergedFirst.enabled === false, '同 ID 条目：内容修正传播且用户开关保留');
+assert.ok(upgradedBook.entries.some((entry) => entry.id === 'user-extra'), '用户自建条目不丢');
+
+// normalize 保留版本指纹（存取往返不丢失升级标记）
+const versioned = normalizeLoreProfile({ worldbooks: [{ id: 'imported-source-worldbook', version: 'v1.abc', name: 'x', entries: [{ id: 'e', name: 'E', content: '正文' }] }] });
+assert.equal(versioned.worldbooks[0].version, 'v1.abc');
+assert.ok((defaultLoreProfile().worldbooks[0].version ?? '').startsWith('v1.'), '内置书必须携带版本指纹');
 
 const nested = normalizeLoreProfile({
   worldbooks: [{ id: 'custom', name: '自定义', entries: [{ id: 'x', name: 'X', content: '正文', keywords: ['甲', '乙'], logic: 'all' }] }],

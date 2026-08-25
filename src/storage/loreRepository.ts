@@ -7,6 +7,8 @@ export const GLOBAL_LORE_KEY = 'lore:global';
 
 export interface LoreBook {
   id: string;
+  /** 内容包版本指纹：内置书内容变更时自动变化，用于检测存档中的旧书并合并升级。 */
+  version?: string;
   name: string;
   description: string;
   enabled: boolean;
@@ -107,6 +109,7 @@ function normalizeBook(input: unknown, index: number): LoreBook | null {
   const entries = rawEntries.map(normalizeEntry).filter((entry): entry is LoreEntry => entry !== null).slice(0, 500);
   return {
     id,
+    version: typeof value.version === 'string' ? value.version.trim().slice(0, 40) : undefined,
     name,
     description: typeof value.description === 'string' ? value.description.trim().slice(0, 500) : '',
     enabled: value.enabled !== false,
@@ -164,10 +167,23 @@ export function normalizeLoreProfile(input: unknown): LoreProfile {
   };
 }
 
-function attachImportedWorldbook(profile: LoreProfile): LoreProfile {
-  if (profile.worldbooks.some((book) => book.id === IMPORTED_WORLD_BOOK.id)) return profile;
-  const importedBook: LoreBook = { ...IMPORTED_WORLD_BOOK, entries: cloneEntries(IMPORTED_WORLD_BOOK.entries) };
-  const worldbooks = [...profile.worldbooks, importedBook];
+/**
+ * 内置书合并升级（内容包版本路径）：以最新内置书为准，按条目 ID 合并--
+ * 新增条目进入、内容修正传播；同 ID 条目保留用户的 enabled 开关；
+ * 用户在书内自建（内置书没有）的条目原样保留。返回的版本取内置书版本。
+ */
+export function mergeBuiltInBook(builtIn: LoreBook, stored: LoreBook): LoreBook {
+  const storedById = new Map(stored.entries.map((entry) => [entry.id, entry]));
+  const builtInIds = new Set(builtIn.entries.map((entry) => entry.id));
+  const mergedEntries = builtIn.entries.map((entry) => {
+    const storedEntry = storedById.get(entry.id);
+    return storedEntry ? { ...entry, enabled: storedEntry.enabled } : entry;
+  });
+  const userExtras = stored.entries.filter((entry) => !builtInIds.has(entry.id));
+  return { ...builtIn, version: builtIn.version, entries: cloneEntries([...mergedEntries, ...userExtras]) };
+}
+
+function refreshProfileWorldbooks(profile: LoreProfile, worldbooks: LoreBook[]): LoreProfile {
   return {
     ...profile,
     worldbooks,
@@ -175,9 +191,28 @@ function attachImportedWorldbook(profile: LoreProfile): LoreProfile {
   };
 }
 
+function attachImportedWorldbook(profile: LoreProfile): LoreProfile {
+  if (profile.worldbooks.some((book) => book.id === IMPORTED_WORLD_BOOK.id)) return profile;
+  const importedBook: LoreBook = { ...IMPORTED_WORLD_BOOK, entries: cloneEntries(IMPORTED_WORLD_BOOK.entries) };
+  return refreshProfileWorldbooks(profile, [...profile.worldbooks, importedBook]);
+}
+
+// 版本指纹不同 -> 条目级合并升级；相同 -> 原样返回（零成本路径）。书级 enabled 同样保留用户设置。
+function syncImportedWorldbook(profile: LoreProfile): LoreProfile {
+  const stored = profile.worldbooks.find((book) => book.id === IMPORTED_WORLD_BOOK.id);
+  if (!stored) return attachImportedWorldbook(profile);
+  if (stored.version === IMPORTED_WORLD_BOOK.version) return profile;
+  const upgraded: LoreBook = { ...mergeBuiltInBook(IMPORTED_WORLD_BOOK, stored), enabled: stored.enabled };
+  return refreshProfileWorldbooks(
+    profile,
+    profile.worldbooks.map((book) => (book.id === upgraded.id ? upgraded : book)),
+  );
+}
+
 export async function loadLoreProfile(): Promise<LoreProfile> {
   const record = await dbGet<LoreRecord>('meta', GLOBAL_LORE_KEY);
-  return record ? attachImportedWorldbook(normalizeLoreProfile(record.value)) : defaultLoreProfile();
+  // 内置书走版本同步：旧版本存档合并升级到当前内置书（用户开关与自建条目保留）。
+  return record ? syncImportedWorldbook(normalizeLoreProfile(record.value)) : defaultLoreProfile();
 }
 
 export async function saveLoreProfile(profile: LoreProfile): Promise<LoreProfile> {

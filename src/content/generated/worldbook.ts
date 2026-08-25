@@ -4,6 +4,7 @@ import type { LoreBook } from '../../storage/loreRepository';
 
 export const IMPORTED_WORLD_BOOK = {
   "id": "imported-source-worldbook",
+  "version": "v1.yrxj2s",
   "name": "源世界书 · 三国令基本盘",
   "description": "从源/世界书全量编译的独立端世界书（186 个源文件，121 个条目；65 个档案本体已由控制器扁平化去重，不入产物，原件见 源/世界书/人物/）。迁移变换：{{user}}->你、人物势力归属段改为按剧本判定、[剧本]/[名录]条目按剧本年份路由、[开局]向导等设计文档默认禁用。",
   "enabled": true,
