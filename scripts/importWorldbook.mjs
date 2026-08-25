@@ -109,15 +109,21 @@ const parsed = files.map((file) => {
   const relative = path.relative(sourceRoot, file);
   return { file, relative, name: titleOf(file, text), text, body: bodyOf(text), meta: parseMeta(text) };
 });
-const byName = new Map(parsed.filter((item) => !item.relative.includes('控制器_')).map((item) => [item.name, item]));
+// 档案按「文件名基名」建索引（控制器与档案的稳定关联键是文件名，不是标题--
+// 如 控制器_张合.md / 张合.md 的正文标题却是「张郃」，按标题配对会漏）。
+const archiveByFile = new Map(parsed.filter((item) => !item.relative.includes('控制器_')).map((item) => [path.basename(item.file, '.md'), item]));
 const entries = [];
-const consumedArchives = new Set();
+// 两遍扫描：先收集被控制器消费的档案（文件排序上档案在控制器之前，单遍会漏判），
+// 再在生成条目时跳过它们。档案本体与控制器条目内容完全重复，不入产物；
+// 权威原件仍在 源/世界书/人物/，可随时重导入复现。
+const consumedArchives = new Set(parsed.filter((item) => path.basename(item.file).startsWith('控制器_')).map((item) => archiveByFile.get(path.basename(item.file, '.md').replace(/^控制器_/, ''))?.file).filter(Boolean));
+const archiveOnlyFiles = [];
 
 for (const item of parsed) {
   const isController = path.basename(item.file).startsWith('控制器_');
   if (isController) {
     const person = path.basename(item.file, '.md').replace(/^控制器_/, '');
-    const archive = byName.get(person);
+    const archive = archiveByFile.get(person);
     const keys = item.meta.keys.length ? item.meta.keys : [person];
     entries.push({
       id: `imported.controller.${person}`,
@@ -137,10 +143,16 @@ for (const item of parsed) {
       sourceMetadata: { position: item.meta.position, depth: item.meta.depth, insertionOrder: item.meta.insertionOrder, selective: item.meta.logic === 'all' },
       safetyNotes: sourceNote(item.relative, archive ? `档案来源：${archive.relative}；迁移变换：{{user}}->你，势力归属段改为按剧本判定` : '未找到同名档案，保留控制器正文；迁移变换：{{user}}->你，势力归属段改为按剧本判定'),
     });
-    if (archive) consumedArchives.add(archive.file);
     continue;
   }
   const rule = item.relative.includes('人物') ? { constant: false, kind: 'character', priority: 50, enabled: false } : topRule(path.basename(item.file));
+  // 去重（lorebook-and-prompts §4「Deduplicate before shortening」）：已被控制器扁平化的档案本体
+  // 不入产物——内容与控制器条目完全重复，bundle 白背 ~200KB；权威原件仍在 源/世界书/人物/，
+  // 可随时重导入复现。
+  if (consumedArchives.has(item.file)) {
+    archiveOnlyFiles.push(item.relative);
+    continue;
+  }
   const scenarioId = rule.scenario ? scenarioIdOf(path.basename(item.file)) : null;
   const extraNote = rule.scenario
     ? (scenarioId ? `剧本路由：仅 ${scenarioId} 周目注入` : '未识别到剧本年份，条目禁用避免跨剧本误注入')
@@ -161,14 +173,14 @@ for (const item of parsed) {
     source: 'imported',
     sourceFile: item.relative,
     sourceMetadata: { position: item.meta.position, depth: item.meta.depth, insertionOrder: item.meta.insertionOrder, selective: item.meta.logic === 'all' },
-    safetyNotes: sourceNote(item.relative, [consumedArchives.has(item.file) ? '档案已由控制器条目按需扁平化，默认禁用避免重复注入' : '', extraNote].filter(Boolean).join('；')),
+    safetyNotes: sourceNote(item.relative, extraNote),
   });
 }
 
 const book = {
   id: 'imported-source-worldbook',
   name: '源世界书 · 三国令基本盘',
-  description: `从源/世界书全量编译的独立端世界书（${files.length} 个源文件，${entries.length} 个可审查条目）。人物控制器已将 getwi() 路由转换为关键词条目，原始档案仍以禁用条目保留；迁移变换：{{user}}->你、人物势力归属段改为按剧本判定、[剧本]/[名录]条目按剧本年份路由、[开局]向导等设计文档默认禁用。`,
+  description: `从源/世界书全量编译的独立端世界书（${files.length} 个源文件，${entries.length} 个条目；${archiveOnlyFiles.length} 个档案本体已由控制器扁平化去重，不入产物，原件见 源/世界书/人物/）。迁移变换：{{user}}->你、人物势力归属段改为按剧本判定、[剧本]/[名录]条目按剧本年份路由、[开局]向导等设计文档默认禁用。`,
   enabled: true,
   exportable: true,
   builtIn: true,
@@ -179,4 +191,4 @@ const output = `// generated from E:\\ST_project\\源\\世界书\n// do not edit
 fs.mkdirSync(path.dirname(outputFile), { recursive: true });
 fs.writeFileSync(outputFile, output, 'utf8');
 console.log(`Imported ${files.length} source files into ${entries.length} lore entries.`);
-console.log(`Controllers: ${entries.filter((entry) => entry.id.includes('.controller.')).length}; archives preserved: ${entries.filter((entry) => entry.kind === 'character' && !entry.enabled).length}.`);
+console.log(`Controllers: ${entries.filter((entry) => entry.id.includes('.controller.')).length}; archives deduplicated out of bundle: ${archiveOnlyFiles.length}.`);

@@ -75,13 +75,22 @@ function scanText(history: LlmMessage[], playerInput: string, scanDepth: number)
 export function selectLore({ entries, history, playerInput, maxChars, contentMode = 'safe', target = 'all', scenarioId, scanDepth }: SelectLoreParams): LoreSelection {
   const haystack = scanText(history, playerInput, scanDepth ?? DEFAULT_SCAN_DEPTH);
   const budget = Math.max(0, Math.floor(maxChars));
-  const candidates: Array<{ entry: LoreEntry; matchedKeywords: string[]; cost: number }> = [];
+  const candidates: Array<{ entry: LoreEntry; matchedKeywords: string[]; cost: number; matchStrength: number }> = [];
   const traceById = new Map<string, LoreTraceItem>();
 
   for (const entry of entries) {
     const content = entry.content.trim();
     const keywords = entry.keywords.map((keyword) => keyword.trim()).filter(Boolean);
-    const matchedKeywords = keywords.filter((keyword) => haystack.includes(normalize(keyword)));
+    // 命中计分：每个命中关键词按出现次数累计（首次提及也算 1），反映"本回合对话强度"。
+    const keywordHits = keywords.map((keyword) => {
+      const normalizedKeyword = normalize(keyword);
+      let count = 0;
+      let index = haystack.indexOf(normalizedKeyword);
+      while (index !== -1) { count += 1; index = haystack.indexOf(normalizedKeyword, index + normalizedKeyword.length); }
+      return { keyword, count };
+    });
+    const matchedKeywords = keywordHits.filter((hit) => hit.count > 0).map((hit) => hit.keyword);
+    const matchStrength = keywordHits.reduce((sum, hit) => sum + hit.count, 0);
     const matches = entry.logic === 'all'
       ? keywords.length > 0 && matchedKeywords.length === keywords.length
       : matchedKeywords.length > 0;
@@ -124,36 +133,60 @@ export function selectLore({ entries, history, playerInput, maxChars, contentMod
       });
       continue;
     }
-    candidates.push({ entry, matchedKeywords, cost });
+    candidates.push({ entry, matchedKeywords, cost, matchStrength });
   }
 
+  // 排序键：常驻优先 -> (作者优先级 + 命中强度加成) -> 稳定 id。
+  // 命中加成：首次命中免费，此后每个命中信号 +100，封顶 +400--正在谈论的对象可翻越
+  // 一个优先级档（城市 500 + 强命中 > 人物 600 + 单次提及），但不至于压倒全部作者意图。
+  const boostOf = (candidate: { entry: LoreEntry; matchStrength: number }) => Math.min(400, Math.max(0, (candidate.matchStrength - 1) * 100));
   candidates.sort((left, right) =>
     Number(right.entry.constant) - Number(left.entry.constant)
-    || right.entry.priority - left.entry.priority
+    || (right.entry.priority + boostOf(right)) - (left.entry.priority + boostOf(left))
     || left.entry.id.localeCompare(right.entry.id),
   );
 
+  // 分池预算：常驻条目最多占用总预算的一半，剩余（含常驻未用完的部分）全部留给
+  // 关键词条目--正在谈论的人物/城市不再被常驻内容挤出 prompt。
+  const constantBudgetCap = Math.floor(budget * 0.5);
+
   const selected: LoreEntry[] = [];
-  let usedChars = 0;
+  let constantUsed = 0;
+  let conditionalUsed = 0;
   for (const candidate of candidates) {
-    const separatorCost = selected.length === 0 ? 0 : 2;
-    if (usedChars + separatorCost + candidate.cost > budget) {
-      traceById.set(candidate.entry.id, {
-        entryId: candidate.entry.id, entryName: candidate.entry.name, status: 'budget-dropped',
-        matchedKeywords: candidate.matchedKeywords, estimatedChars: candidate.cost,
-        reason: `剩余预算 ${Math.max(0, budget - usedChars)} 字符，不足以保留完整条目`,
-      });
-      continue;
+    const separatorCost = (constantUsed + conditionalUsed) === 0 ? 0 : 2;
+    if (candidate.entry.constant) {
+      if (constantUsed + candidate.cost > constantBudgetCap) {
+        traceById.set(candidate.entry.id, {
+          entryId: candidate.entry.id, entryName: candidate.entry.name, status: 'budget-dropped',
+          matchedKeywords: candidate.matchedKeywords, estimatedChars: candidate.cost,
+          reason: `常驻池预算 ${constantBudgetCap} 字符，不足以保留完整条目`,
+        });
+        continue;
+      }
+      constantUsed += candidate.cost;
+    } else {
+      if (constantUsed + conditionalUsed + separatorCost + candidate.cost > budget) {
+        traceById.set(candidate.entry.id, {
+          entryId: candidate.entry.id, entryName: candidate.entry.name, status: 'budget-dropped',
+          matchedKeywords: candidate.matchedKeywords, estimatedChars: candidate.cost,
+          reason: `剩余预算 ${Math.max(0, budget - constantUsed - conditionalUsed)} 字符，不足以保留完整条目`,
+        });
+        continue;
+      }
+      conditionalUsed += separatorCost + candidate.cost;
     }
     selected.push(candidate.entry);
-    usedChars += separatorCost + candidate.cost;
     traceById.set(candidate.entry.id, {
       entryId: candidate.entry.id, entryName: candidate.entry.name, status: 'selected',
       matchedKeywords: candidate.matchedKeywords, estimatedChars: candidate.cost,
-      reason: candidate.entry.constant ? '常驻条目' : `命中：${candidate.matchedKeywords.join('、')}`,
+      reason: candidate.entry.constant
+        ? '常驻条目'
+        : `命中：${candidate.matchedKeywords.join('、')}（强度${candidate.matchStrength}${boostOf(candidate) > 0 ? `，加成+${boostOf(candidate)}` : ''}）`,
     });
   }
 
+  const usedChars = constantUsed + conditionalUsed;
   return {
     context: selected.map((entry) => entry.content.trim()).join('\n\n'),
     selectedIds: selected.map((entry) => entry.id),

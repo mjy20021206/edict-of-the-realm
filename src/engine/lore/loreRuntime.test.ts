@@ -65,4 +65,23 @@ const recentHistory = [...longHistory.slice(1), { role: 'assistant' as const, co
 const freshMention = selectLore({ entries, history: recentHistory, playerInput: '继续', maxChars: 200 });
 assert.ok(freshMention.selectedIds.includes('luoyang'), '窗口内的新提及应触发条目');
 
+// 命中计分：同优先级下，多次谈论的对象优先于单次提及（排序键 = priority + 命中强度加成）
+const scoringEntries: LoreEntry[] = [
+  { id: 'hero-a', name: '张辽', enabled: true, constant: false, keywords: ['张辽', '文远'], content: '辽'.repeat(100), priority: 600 },
+  { id: 'hero-b', name: '关羽', enabled: true, constant: false, keywords: ['关羽'], content: '羽'.repeat(100), priority: 600 },
+];
+const scoringHistory = [{ role: 'assistant' as const, content: '张辽立于阵前。文远与张辽对视，张辽开口。' }];
+const scoring = selectLore({ entries: scoringEntries, history: scoringHistory, playerInput: '再说说关羽', maxChars: 120 });
+assert.deepEqual(scoring.selectedIds, ['hero-a'], '多次谈论的对象应挤掉单次提及的同优先级条目');
+assert.match(scoring.trace.find((item) => item.entryId === 'hero-a')?.reason ?? '', /强度4，加成\+300/, '选中原因应携带命中强度与加成');
+
+// 分池预算：常驻条目最多吃一半预算，为关键词条目保底（正在谈的内容不被常驻挤出）
+const poolEntries: LoreEntry[] = [
+  { id: 'big-constant', name: '超限常驻', enabled: true, constant: true, keywords: [], content: '常'.repeat(90), priority: 1000 },
+  { id: 'small-hit', name: '洛阳', enabled: true, constant: false, keywords: ['洛阳'], content: '洛'.repeat(10), priority: 200 },
+];
+const pooled = selectLore({ entries: poolEntries, history: [], playerInput: '洛阳现状如何', maxChars: 100 });
+assert.ok(pooled.selectedIds.includes('small-hit'), '关键词条目应获得常驻池之外的保底预算');
+assert.equal(pooled.trace.find((item) => item.entryId === 'big-constant')?.status, 'budget-dropped', '超出常驻池上限的条目应被裁剪');
+
 console.log('loreRuntime tests passed');
